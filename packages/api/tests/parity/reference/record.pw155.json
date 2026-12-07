@@ -1,0 +1,761 @@
+[
+  {
+    "l": 0,
+    "id": 753,
+    "name": "A_MD00",
+    "addonText": "Ataque físico +2",
+    "addonIds": [],
+    "pieceIds": [],
+    "relations": [],
+    "fieldsSummary": "5 set of 6"
+  },
+  {
+    "l": 90,
+    "id": 28623,
+    "name": "Poeira Catastrófica",
+    "addonText": null,
+    "addonIds": [
+      2327,
+      2328,
+      2329,
+      2330,
+      2331
+    ],
+    "pieceIds": [
+      28506,
+      28594,
+      28578,
+      28586,
+      28602,
+      28615
+    ],
+    "relations": [],
+    "fieldsSummary": "15 set of 27"
+  },
+  {
+    "l": 40,
+    "id": 2241,
+    "name": "Produtos à Venda",
+    "addonText": null,
+    "addonIds": [],
+    "pieceIds": [],
+    "relations": [
+      {
+        "label": "Sells",
+        "rows": [
+          {
+            "id": 192,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 228,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 229,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 231,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 232,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 233,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 246,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 361,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 364,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 367,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 368,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 373,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 375,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 343,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 345,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 349,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 285,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 282,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 275,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 195,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 197,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 199,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 201,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 2036,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 206,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 212,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 214,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 215,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 220,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 223,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 224,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 255,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 260,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 269,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 352,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 357,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 360,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 1944,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 21352,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 1041,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 1042,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 1946,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 21353,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 25987,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 25988,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 25989,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 25990,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 25991,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 25997,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 25998,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 25999,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 26000,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 1039,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 1038,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 21203,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 386,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 387,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 388,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 389,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 390,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 391,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 380,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 381,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 382,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 383,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 384,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 385,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 410,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 411,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 1947,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 26001,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 36,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 20,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 21,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 22,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 147,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 148,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 67,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 68,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 69,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 70,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 123,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 124,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 57,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 58,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 59,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 60,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 19,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 158,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 156,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 37,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 39,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 40,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 41,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 151,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 47,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 48,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 49,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 50,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 162,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 164,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 6,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 12,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 28,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 29,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 129,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 130,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 87,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 101,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 102,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 103,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 136,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 138,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 119,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 120,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 121,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 173,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 175,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 176,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 185,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 186,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 187,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 189,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 100,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 181,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 180,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 88,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 89,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 90,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 131,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 132,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 109,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 110,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 111,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 112,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 143,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 144,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 11,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 177,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 178,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 179,
+            "amount": 0,
+            "chance": ""
+          },
+          {
+            "id": 190,
+            "amount": 0,
+            "chance": ""
+          }
+        ]
+      }
+    ],
+    "fieldsSummary": "152 set of 1059"
+  }
+]

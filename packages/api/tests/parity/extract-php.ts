@@ -162,7 +162,76 @@ async function item() {
   return out;
 }
 
-const pages: Record<string, () => Promise<unknown>> = { home, items, item };
+/** Uma busca: o redirecionamento (se houver) ou os ids de cada painel. */
+async function searchPage(q: string) {
+  const res = await fetch(`${PHP}/?ds=${DS}&p=search&q=${encodeURIComponent(q)}`, { redirect: 'manual' });
+  const location = res.headers.get('location');
+  if (location) {
+    const p = new URLSearchParams(location.split('?')[1]);
+    return { q, redirect: { p: p.get('p'), id: Number(p.get('id')) } };
+  }
+  const $ = load(await res.text());
+  const section = (title: string) => $('section.panel').filter((_, s) => $(s).find('h2').first().text().trim().startsWith(title));
+  const rowIds = (title: string) =>
+    section(title)
+      .find('table.grid tbody tr')
+      .map((_, tr) => linkId($(tr).find('a').first().attr('href')))
+      .get();
+  return {
+    q,
+    items: rowIds('Items'),
+    itemsTotal: number(section('Items').find('h2 .n').first().text()) || 0,
+    quests: rowIds('Quests'),
+    others: section('Monsters, NPCs')
+      .find('table.grid tbody tr')
+      .map((_, tr) => {
+        const href = $(tr).find('a').first().attr('href') ?? '';
+        const p = new URLSearchParams(href.split('?')[1]);
+        return { p: p.get('p'), l: p.get('l') === null ? null : Number(p.get('l')), id: Number(p.get('id')) };
+      })
+      .get(),
+  };
+}
+
+async function search() {
+  const out: unknown[] = [];
+  for (const q of ['12', '1', '1004', 'Espada', 'Espada de']) out.push(await searchPage(q));
+  return out;
+}
+
+/** Registro genérico: texto do addon, addons/conjunto (ids) e relações (rótulo → ids, quantidades, chances). */
+async function recordPage(l: number, id: number) {
+  const $ = await html(`p=rec&l=${l}&id=${id}`);
+  return {
+    l,
+    id,
+    name: $('h1').first().text().trim(),
+    addonText: $('section.panel h2').first().next('p.note').length ? $('section.panel h2').first().text().trim() : null,
+    addonIds: $('section.addons a.addon').map((_, a) => linkId($(a).attr('href'))).get(),
+    pieceIds: $('section.addons .setpieces a.item').map((_, a) => linkId($(a).attr('href'))).get(),
+    relations: $('section.panel')
+      .filter((_, s) => $(s).children('.mats').length > 0 && !$(s).hasClass('addons'))
+      .map((_, s) => ({
+        label: $(s).find('h2').first().clone().children().remove().end().text().trim(),
+        rows: $(s)
+          .find('.mat')
+          .map((__, m) => ({
+            id: linkId($(m).find('a').attr('href')),
+            amount: number($(m).find('.amt').text()) || 0,
+            chance: $(m).find('.chance').text().trim(),
+          }))
+          .get(),
+      }))
+      .get(),
+    fieldsSummary: $('section.panel details summary h2 .n').last().text().trim(),
+  };
+}
+
+async function record() {
+  return [await recordPage(0, 753), await recordPage(90, 28623), await recordPage(40, 2241)];
+}
+
+const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record };
 const name = process.argv[2] ?? '';
 if (!pages[name]) throw new Error(`Página desconhecida: "${name}". Use uma de: ${Object.keys(pages).join(', ')}`);
 const target = join(here, 'reference', `${name}.${DS}.json`);

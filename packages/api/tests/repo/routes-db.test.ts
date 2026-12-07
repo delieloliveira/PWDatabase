@@ -69,6 +69,17 @@ withDb('rota do detalhe do item', () => {
   test('item inexistente → 404 item', async () =>
     expect((await app.inject('/pw155/items/99999999')).json()).toEqual({ code: 'NOT_FOUND', entity: 'item', id: '99999999' }));
   test('id não numérico → 400', async () => expect((await app.inject('/pw155/items/abc')).statusCode).toBe(400));
+  test('GET /pw155/search?q=12 → redirecionamento para o item', async () =>
+    expect((await app.inject('/pw155/search?q=12')).json()).toEqual({ redirect: { kind: 'item', id: 12 } }));
+  test('GET /pw155/search?q=Espada → itens, quests e registros', async () => {
+    const body = (await app.inject('/pw155/search?q=Espada')).json();
+    expect(body.items.total).toBe(297);
+    expect(body.quests.rows.length).toBe(100);
+  });
+  test('GET /pw155/records/40/2241 → loja com relações', async () =>
+    expect((await app.inject('/pw155/records/40/2241')).json().relations[0].rel).toBe('sell'));
+  test('GET /pw155/records/3/12 → redirecionamento para o item', async () =>
+    expect((await app.inject('/pw155/records/3/12')).json()).toEqual({ redirect: { kind: 'item', id: 12 } }));
   test('GET /pw155/classes: as 12 classes do Data set com o nome do banco', async () => {
     const res = await app.inject('/pw155/classes');
     expect(res.json()).toHaveLength(12);

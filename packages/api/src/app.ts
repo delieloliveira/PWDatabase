@@ -6,6 +6,7 @@ import type { DatasetReader } from './datasets/reader.js';
 import type { DatasetInfo } from './datasets/registry.js';
 import { DatabaseError, NotFoundError, datasetRoutes } from './routes/datasets.routes.js';
 import { itemsRoutes } from './routes/items.routes.js';
+import { searchRoutes } from './routes/search.routes.js';
 import type { DatasetRepo } from './repo/repo.js';
 
 export interface BuildAppOptions {
@@ -57,6 +58,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   if (opts.repo) {
     const content = { datasets: opts.datasets, repo: opts.repo };
     await app.register(itemsRoutes, content);
+    await app.register(searchRoutes, content);
   }
   return app;
 }
