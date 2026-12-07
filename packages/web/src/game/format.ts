@@ -1,10 +1,14 @@
 // Formatação de valores do jogo, porte dos helpers de site/inc/app.php e spawns.php. Os números saem no
 // idioma ativo; as regras de casas decimais são as do PHP.
 
-/** round() do PHP: meio para longe do zero, com pré-arredondamento (1.005 → 1.01). */
+/**
+ * round() do PHP: meio para longe do zero, com o pré-arredondamento a 15 dígitos significativos que o PHP faz
+ * (29.104999999999997 → 29.105 → 29.11). Sem ele, probabilidades reais como 0,29105 sairiam diferentes.
+ */
 function phpRound(v: number, digits: number): number {
-  const sign = v < 0 ? -1 : 1;
-  return sign * Number(Math.round(Number(Math.abs(v) + 'e' + digits)) + 'e-' + digits);
+  const f = 10 ** digits;
+  const t = Number((Math.abs(v) * f).toPrecision(15));
+  return (Math.sign(v) * Math.round(t)) / f;
 }
 
 const formats = new Map<string, Intl.NumberFormat>();

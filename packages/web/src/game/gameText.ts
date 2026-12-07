@@ -49,9 +49,10 @@ export function parseGameText(raw: string, opts: { readable?: boolean } = {}): G
 
   for (let i = 0; i < text.length; ) {
     const char = text[i]!;
-    if (char === '\n') {
+    if (char === '\n' || char === '\r') {
+      // quebras reais, como o nl2br do PHP: \r\n conta como uma
       newLine();
-      i += 1;
+      i += char === '\r' && text[i + 1] === '\n' ? 2 : 1;
       continue;
     }
     if (char === '\\' && i + 1 < text.length) {

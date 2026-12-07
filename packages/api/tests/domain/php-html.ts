@@ -12,8 +12,9 @@ export function decode(s: string): string {
 
 /** round() do PHP (meio para longe do zero, com o "pré-arredondamento" que evita 1.005 → 1.00). */
 export function phpRound(v: number, digits: number): number {
-  const sign = v < 0 ? -1 : 1;
-  return sign * Number(Math.round(Number(Math.abs(v) + 'e' + digits)) + 'e-' + digits);
+  const f = 10 ** digits;
+  const t = Number((Math.abs(v) * f).toPrecision(15));
+  return (Math.sign(v) * Math.round(t)) / f;
 }
 
 export function numberFormat(v: number, digits = 0): string {

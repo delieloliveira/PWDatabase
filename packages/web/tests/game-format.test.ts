@@ -24,6 +24,40 @@ test.each(golden.respawn as [number, string][])('respawn(%s) = "%s"', (s, want) 
 
 test.each(golden.readable as [string, string][])('readableColor(%s) = %s', (hex, want) => expect(readableColor(hex)).toBe(want));
 
+/** O HTML do pwtext() do PHP no mesmo formato do helper `html` abaixo: `<#cor>texto`, linhas com `|`. */
+function phpTokens(html: string): string {
+  let color: string | null = null;
+  let out = '';
+  for (const m of html.matchAll(/<span style="color:#([0-9a-f]{6})">|<\/span>|<br>\r?\n|([^<]+)/g)) {
+    if (m[1]) color = `#${m[1]}`;
+    else if (m[0] === '</span>') color = null;
+    else if (m[0].startsWith('<br>')) out += '|';
+    else out += (color ? `<${color}>` : '') + m[2].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  }
+  return out;
+}
+
+/**
+ * Onde o web segue o parser do pw-api (spec §4) e não o PHP: `\^` e `\\` são escapes (o PHP deixa a barra e
+ * aplica a cor / quebra a linha) e as tags `<Font>` antigas somem (o PHP as mostra escapadas).
+ */
+const PW_API_ESCAPES: Record<string, string> = {
+  'a\\^00ffffb': 'a^00ffffb',
+  'a\\\\rb': 'a\\rb',
+  '<Font color=1>x</Font>': 'x',
+};
+
+describe('parseGameText igual ao pwtext() do PHP (golden), fora os escapes do pw-api', () => {
+  const html = (t: string) =>
+    parseGameText(t, { readable: true })
+      .map((line) => line.map((s) => (s.color ? `<${s.color}>${s.text}` : s.text)).join(''))
+      .join('|');
+  test.each(golden.pwtext as [string, string][])('%j', (input, phpHtml) => {
+    if (input in PW_API_ESCAPES) expect(html(input)).toBe(PW_API_ESCAPES[input]);
+    else expect(html(input)).toBe(phpTokens(phpHtml));
+  });
+});
+
 describe('parseGameText', () => {
   const html = (t: string) =>
     parseGameText(t, { readable: true })
