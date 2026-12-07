@@ -72,7 +72,97 @@ async function items() {
   };
 }
 
-const pages: Record<string, () => Promise<unknown>> = { home, items };
+/** Itens de referência da fase 3 (ver o plano). */
+export const ITEM_IDS = [12, 134, 28506, 1996, 2249, 4313, 15461];
+
+type Cheerio = ReturnType<typeof load>;
+
+/** Os ids dos links de uma linha/bloco, na ordem. */
+function ids($: Cheerio, el: Parameters<Cheerio>[0], selector = 'a'): number[] {
+  return $(el)
+    .find(selector)
+    .map((_, a) => linkId($(a).attr('href')))
+    .get()
+    .filter((x): x is number => x !== null);
+}
+
+/** Um painel do detalhe do item, pelo título (h2 sem o contador). */
+function panel($: Cheerio, title: string) {
+  return $('section.panel').filter((_, s) =>
+    $(s)
+      .find('h2')
+      .toArray()
+      .some((h) => $(h).clone().children().remove().end().text().trim() === title)
+  );
+}
+
+async function itemDetail(id: number) {
+  const $ = await html(`p=item&id=${id}`);
+  const dl: Record<string, string> = {};
+  $('.itemhead .tip dl dt').each((_, dt) => {
+    dl[$(dt).text().trim()] = $(dt).next('dd').text().replace(/\s+/g, ' ').trim();
+  });
+  const tableRows = (title: string) =>
+    panel($, title)
+      .find('table.grid tbody tr')
+      .map((_, tr) => ({
+        ids: ids($, tr),
+        nums: $(tr)
+          .find('td.num')
+          .map((__, td) => $(td).text().trim())
+          .get(),
+        type: $(tr).find('td.type').first().clone().children().remove().end().text().trim(),
+      }))
+      .get();
+  const mats = (title: string) => {
+    const p = panel($, title);
+    return p.find('h2').filter((_, h) => $(h).clone().children().remove().end().text().trim() === title).next('.mats').find('.mat')
+      .map((_, m) => ({ id: linkId($(m).find('a').attr('href')), amount: number($(m).find('.amt').text()) || 0 }))
+      .get();
+  };
+  const fieldsSummary = $('section.panel details summary h2 .n').last().text().trim();
+  return {
+    id,
+    name: $('.itemhead h1').text().trim(),
+    header: dl,
+    classesOn: $('.itemhead .tip dl .cls.on').length,
+    tabs: $('.itabs .tabbar label').map((_, l) => $(l).text().trim()).get(),
+    questReward: tableRows('Quest reward'),
+    usedInQuests: tableRows('Used in quests'),
+    droppedBy: tableRows('Dropped by'),
+    harvestedFrom: tableRows('Harvested from'),
+    craftedWith: panel($, 'Crafted with')
+      .find('.recipe')
+      .map((_, r) => ({
+        recipe: linkId($(r).find('h3 a').first().attr('href')),
+        chance: $(r).find('h3 .chance').text().trim(),
+        materials: $(r).find('.mats .mat').map((__, m) => ({ id: linkId($(m).find('a').attr('href')), amount: number($(m).find('.amt').text()) || 0 })).get(),
+        fee: number($(r).find('.fee').text()) || null,
+        npcs: $(r).find('.npcs .npcw').map((__, n) => linkId($(n).find('a').first().attr('href'))).get(),
+      }))
+      .get(),
+    usedInRecipes: tableRows('Used in recipes'),
+    soldBy: panel($, 'Sold by')
+      .find('li')
+      .map((_, li) => ({ shop: linkId($(li).children('a').first().attr('href')), npcs: $(li).find('.npcw').map((__, n) => linkId($(n).find('a').first().attr('href'))).get() }))
+      .get(),
+    decomposesInto: mats('Decomposes into'),
+    obtainedByDecomposing: mats('Obtained by decomposing'),
+    toolFor: panel($, 'Gathering tool for').find('li a').map((_, a) => linkId($(a).attr('href'))).get(),
+    fields: {
+      summary: fieldsSummary,
+      names: $('section.panel details table.fields tr th').map((_, th) => $(th).text()).get(),
+    },
+  };
+}
+
+async function item() {
+  const out: unknown[] = [];
+  for (const id of ITEM_IDS) out.push(await itemDetail(id));
+  return out;
+}
+
+const pages: Record<string, () => Promise<unknown>> = { home, items, item };
 const name = process.argv[2] ?? '';
 if (!pages[name]) throw new Error(`Página desconhecida: "${name}". Use uma de: ${Object.keys(pages).join(', ')}`);
 const target = join(here, 'reference', `${name}.${DS}.json`);

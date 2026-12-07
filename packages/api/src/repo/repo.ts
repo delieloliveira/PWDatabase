@@ -1,4 +1,5 @@
 import type { Pool } from 'mysql2/promise';
+import { classIdsFromConfig } from '../domain/classes.js';
 import { combineRecord, parseRecordData, type FieldValue } from '../domain/record.js';
 import type { ItemRef, QuestRef, RecordRef } from '../routes/schemas.js';
 import { first, inPlaceholders, rows } from './db.js';
@@ -216,6 +217,26 @@ export class DatasetRepo {
     const rest = want.filter((id) => !out.has(id));
     if (rest.length) for (const [id, name] of await this.names(await this.listIdx('EQUIPMENT_ADDON'), rest)) out.set(id, name);
     return out;
+  }
+
+  private classCache?: Promise<{ id: number; dbName: string }[]>;
+
+  /** Classes do Data set (CHARRACTER_CLASS_CONFIG, grafia do cfg), como class_names() do PHP. */
+  classIds(): Promise<{ id: number; dbName: string }[]> {
+    this.classCache ??= (async () => {
+      const l = await this.listIdx('CHARRACTER_CLASS_CONFIG');
+      if (l === null) return classIdsFromConfig([]);
+      const info = (await this.lists()).get(l)!;
+      const cf = info.fields.indexOf('character_class_id');
+      const found = await rows<{ name: string; data: string }>(this.pool, 'SELECT name, data FROM el_record WHERE list = ? ORDER BY pos', [l]);
+      return classIdsFromConfig(
+        found.map((r) => {
+          const v = cf >= 0 ? parseRecordData(r.data)[cf] : undefined;
+          return { name: r.name, classId: v && typeof v.value === 'number' ? Math.trunc(v.value) : -1 };
+        })
+      );
+    })();
+    return this.classCache;
   }
 
   mapNames(): Promise<Map<string, string>> {

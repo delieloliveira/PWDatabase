@@ -44,3 +44,34 @@ withDb('rotas de conteúdo no banco de desenvolvimento', () => {
   test('Data set desconhecido → 404 dataset', async () =>
     expect((await app.inject('/pw999/items?g=weapons')).json().entity).toBe('dataset'));
 });
+
+withDb('rota do detalhe do item', () => {
+  const pool = devPool();
+  let app: FastifyInstance;
+  beforeAll(async () => {
+    const repo = new DatasetRepo(pool);
+    app = await buildApp({
+      datasets: [{ key: 'pw155', database: 'pwdb_pw155', version: 'pw155', lang: 'pt-BR', title: 'PW 1.5.5', default: true }],
+      reader: () => mysqlDatasetReader(pool),
+      repo: () => repo,
+      logger: false,
+    });
+  });
+  afterAll(async () => {
+    await app.close();
+    await pool.end();
+  });
+  test('GET /pw155/items/28506 passa pelo schema de resposta', async () => {
+    const res = await app.inject('/pw155/items/28506');
+    expect(res.statusCode).toBe(200);
+    expect(res.json().sets[0].set.name).toBe('Poeira Catastrófica');
+  });
+  test('item inexistente → 404 item', async () =>
+    expect((await app.inject('/pw155/items/99999999')).json()).toEqual({ code: 'NOT_FOUND', entity: 'item', id: '99999999' }));
+  test('id não numérico → 400', async () => expect((await app.inject('/pw155/items/abc')).statusCode).toBe(400));
+  test('GET /pw155/classes: as 12 classes do Data set com o nome do banco', async () => {
+    const res = await app.inject('/pw155/classes');
+    expect(res.json()).toHaveLength(12);
+    expect(res.json()[0]).toEqual({ id: 0, dbName: 'Guerreiro' });
+  });
+});

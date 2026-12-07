@@ -2,6 +2,8 @@ import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { z } from 'zod';
 import { itemPage, itemTree } from '../repo/items.js';
+import { itemDetail } from '../repo/item.js';
+import { ItemDetailSchema } from './detail.schemas.js';
 import type { DatasetRepo } from '../repo/repo.js';
 import type { DatasetInfo } from '../datasets/registry.js';
 import { DatabaseError, NotFoundError } from './datasets.routes.js';
@@ -104,6 +106,38 @@ export async function itemsRoutes(fastify: FastifyInstance, opts: ContentOptions
     async (req) => {
       const r = repo(req.params.ds);
       return read(() => itemPage(r, req.query));
+    }
+  );
+
+  app.get(
+    '/:ds/items/:id',
+    {
+      schema: {
+        tags: ['Itens'],
+        summary: 'Detalhe completo de um Item (stats, addons, drops, receitas, lojas, quests, campos)',
+        params: DsParams.extend({ id: z.coerce.number().int().nonnegative() }),
+        response: { 200: ItemDetailSchema, 400: ErrorSchema, ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => itemDetail(r, req.params.id));
+    }
+  );
+
+  app.get(
+    '/:ds/classes',
+    {
+      schema: {
+        tags: ['Data sets'],
+        summary: 'Classes do Data set (bit da máscara de classes), com o nome do cfg',
+        params: DsParams,
+        response: { 200: z.array(z.object({ id: z.number().int(), dbName: z.string() })), ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => r.classIds());
     }
   );
 }

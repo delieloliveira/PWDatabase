@@ -1,0 +1,5224 @@
+[
+  {
+    "id": 12,
+    "name": "☆Lâmina de Ferro Revestido",
+    "header": {
+      "Required level": "9",
+      "Used by": "BlademasterWizardPsychicVenomancerBarbarianAssassinArcherClericSeekerMysticDuskbladeStormbringer",
+      "Grade": "2",
+      "Price": "80 / 1,440",
+      "ID": "12"
+    },
+    "classesOn": 9,
+    "tabs": [
+      "Stats",
+      "Addons",
+      "Refine"
+    ],
+    "questReward": [
+      {
+        "ids": [
+          1062
+        ],
+        "nums": [
+          "",
+          "1",
+          "4.5%"
+        ],
+        "type": ""
+      }
+    ],
+    "usedInQuests": [],
+    "droppedBy": [],
+    "harvestedFrom": [],
+    "craftedWith": [
+      {
+        "recipe": 25,
+        "chance": "0%",
+        "materials": [
+          {
+            "id": 800,
+            "amount": 2
+          },
+          {
+            "id": 825,
+            "amount": 4
+          },
+          {
+            "id": 774,
+            "amount": 3
+          }
+        ],
+        "fee": null,
+        "npcs": [
+          2161,
+          2176,
+          2177,
+          2192,
+          2839,
+          2840,
+          2841,
+          3132,
+          4112,
+          4151,
+          4173,
+          4182
+        ]
+      }
+    ],
+    "usedInRecipes": [],
+    "soldBy": [
+      {
+        "shop": 2241,
+        "npcs": [
+          2161,
+          2177,
+          2192,
+          2207,
+          4151,
+          4486,
+          4496,
+          5339,
+          24966,
+          25117,
+          25470,
+          29116,
+          42609,
+          42615,
+          43869,
+          44427
+        ]
+      },
+      {
+        "shop": 4379,
+        "npcs": [
+          3132,
+          4112,
+          4173,
+          4182,
+          4185,
+          4191,
+          5361,
+          6625,
+          6626,
+          6629,
+          29092,
+          29109,
+          29131,
+          29132,
+          44402,
+          44410
+        ]
+      }
+    ],
+    "decomposesInto": [
+      {
+        "id": 5630,
+        "amount": 18
+      }
+    ],
+    "obtainedByDecomposing": [],
+    "toolFor": [],
+    "fields": {
+      "summary": "106 set of 217",
+      "names": [
+        "ID",
+        "id_major_type",
+        "id_sub_type",
+        "Name",
+        "file_model_right",
+        "file_matter",
+        "file_icon",
+        "require_strength",
+        "require_agility",
+        "character_combo_id",
+        "require_level",
+        "level",
+        "damage_low",
+        "damage_high_min",
+        "damage_high_max",
+        "attack_range",
+        "short_range_mode",
+        "durability_min",
+        "durability_max",
+        "levelup_addon",
+        "material_need",
+        "price",
+        "shop_price",
+        "repairfee",
+        "drop_probability_socket0",
+        "drop_probability_socket1",
+        "make_probability_socket0",
+        "make_probability_socket1",
+        "make_probability_socket2",
+        "probability_addon_num0",
+        "probability_addon_num1",
+        "probability_addon_num2",
+        "probability_addon_num3",
+        "probability_unique",
+        "addons_1_id_addon",
+        "addons_1_probability_addon",
+        "addons_2_id_addon",
+        "addons_2_probability_addon",
+        "addons_3_id_addon",
+        "addons_3_probability_addon",
+        "addons_4_id_addon",
+        "addons_4_probability_addon",
+        "addons_5_id_addon",
+        "addons_5_probability_addon",
+        "addons_6_id_addon",
+        "addons_6_probability_addon",
+        "addons_7_id_addon",
+        "addons_7_probability_addon",
+        "addons_8_id_addon",
+        "addons_8_probability_addon",
+        "addons_9_id_addon",
+        "addons_9_probability_addon",
+        "addons_10_id_addon",
+        "addons_10_probability_addon",
+        "addons_11_id_addon",
+        "addons_11_probability_addon",
+        "addons_12_id_addon",
+        "addons_12_probability_addon",
+        "rands_1_id_rand",
+        "rands_1_probability_rand",
+        "rands_2_id_rand",
+        "rands_2_probability_rand",
+        "rands_3_id_rand",
+        "rands_3_probability_rand",
+        "rands_4_id_rand",
+        "rands_4_probability_rand",
+        "rands_5_id_rand",
+        "rands_5_probability_rand",
+        "rands_6_id_rand",
+        "rands_6_probability_rand",
+        "rands_7_id_rand",
+        "rands_7_probability_rand",
+        "rands_8_id_rand",
+        "rands_8_probability_rand",
+        "rands_9_id_rand",
+        "rands_9_probability_rand",
+        "rands_10_id_rand",
+        "rands_10_probability_rand",
+        "rands_11_id_rand",
+        "rands_11_probability_rand",
+        "uniques_1_id_unique",
+        "uniques_1_probability_unique",
+        "uniques_2_id_unique",
+        "uniques_3_id_unique",
+        "uniques_4_id_unique",
+        "uniques_4_probability_unique",
+        "uniques_5_id_unique",
+        "uniques_6_id_unique",
+        "uniques_7_id_unique",
+        "uniques_8_id_unique",
+        "uniques_9_id_unique",
+        "uniques_10_id_unique",
+        "uniques_11_id_unique",
+        "uniques_12_id_unique",
+        "uniques_13_id_unique",
+        "uniques_14_id_unique",
+        "uniques_15_id_unique",
+        "uniques_16_id_unique",
+        "durability_drop_min",
+        "durability_drop_max",
+        "decompose_time",
+        "element_id",
+        "element_num",
+        "id_drop_after_damaged",
+        "num_drop_after_damaged",
+        "pile_num_max"
+      ]
+    }
+  },
+  {
+    "id": 134,
+    "name": "☆Armadura de Aço Prateado",
+    "header": {
+      "Required level": "12",
+      "Used by": "All classes",
+      "Grade": "3",
+      "Price": "132 / 1,440",
+      "ID": "134"
+    },
+    "classesOn": 1,
+    "tabs": [
+      "Stats",
+      "Addons",
+      "Refine"
+    ],
+    "questReward": [
+      {
+        "ids": [
+          1068
+        ],
+        "nums": [
+          "",
+          "1",
+          "0.3%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1069
+        ],
+        "nums": [
+          "",
+          "1",
+          "6.55%"
+        ],
+        "type": ""
+      }
+    ],
+    "usedInQuests": [],
+    "droppedBy": [
+      {
+        "ids": [
+          25060
+        ],
+        "nums": [
+          "13",
+          "11.23%"
+        ],
+        "type": "679 231"
+      },
+      {
+        "ids": [
+          25058
+        ],
+        "nums": [
+          "12",
+          "9.32%"
+        ],
+        "type": "670 252"
+      },
+      {
+        "ids": [
+          25105
+        ],
+        "nums": [
+          "13",
+          "1.42%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          44602
+        ],
+        "nums": [
+          "13",
+          "1.38%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          44603
+        ],
+        "nums": [
+          "13",
+          "1.38%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          44619
+        ],
+        "nums": [
+          "13",
+          "1.38%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          44620
+        ],
+        "nums": [
+          "13",
+          "1.38%"
+        ],
+        "type": "406 516"
+      },
+      {
+        "ids": [
+          3623
+        ],
+        "nums": [
+          "12",
+          "0.9606%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          44600
+        ],
+        "nums": [
+          "12",
+          "0.9606%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          44601
+        ],
+        "nums": [
+          "12",
+          "0.9606%"
+        ],
+        "type": ""
+      }
+    ],
+    "harvestedFrom": [
+      {
+        "ids": [
+          4307
+        ],
+        "nums": [
+          "1",
+          "4%"
+        ],
+        "type": ""
+      }
+    ],
+    "craftedWith": [
+      {
+        "recipe": 210,
+        "chance": "0%",
+        "materials": [
+          {
+            "id": 800,
+            "amount": 2
+          },
+          {
+            "id": 810,
+            "amount": 2
+          },
+          {
+            "id": 771,
+            "amount": 0
+          }
+        ],
+        "fee": null,
+        "npcs": [
+          2163,
+          2179,
+          2194,
+          2853,
+          2854,
+          2856,
+          2857,
+          3380,
+          4113,
+          4385,
+          4386,
+          4487
+        ]
+      }
+    ],
+    "usedInRecipes": [],
+    "soldBy": [
+      {
+        "shop": 2242,
+        "npcs": [
+          2163,
+          2179,
+          2194,
+          2224,
+          4487,
+          4497,
+          5338,
+          24972,
+          24983,
+          25118,
+          25471,
+          29095,
+          29107,
+          29114,
+          29127,
+          29128,
+          44428
+        ]
+      },
+      {
+        "shop": 2669,
+        "npcs": [
+          2210,
+          4063,
+          4157,
+          4166,
+          4179,
+          4382,
+          4436,
+          4437,
+          4459,
+          25832,
+          29068,
+          29176,
+          36849,
+          44720,
+          44733,
+          46661
+        ]
+      },
+      {
+        "shop": 4378,
+        "npcs": [
+          3380,
+          4113,
+          4385,
+          4386,
+          6551,
+          6627,
+          44404
+        ]
+      }
+    ],
+    "decomposesInto": [
+      {
+        "id": 5630,
+        "amount": 18
+      }
+    ],
+    "obtainedByDecomposing": [],
+    "toolFor": [],
+    "fields": {
+      "summary": "139 set of 199",
+      "names": [
+        "ID",
+        "id_major_type",
+        "id_sub_type",
+        "Name",
+        "realname",
+        "file_matter",
+        "file_icon",
+        "equip_location",
+        "level",
+        "require_strength",
+        "require_agility",
+        "character_combo_id",
+        "require_level",
+        "defence_low",
+        "defence_high",
+        "magic_defences_1_low",
+        "magic_defences_1_high",
+        "magic_defences_2_low",
+        "magic_defences_2_high",
+        "magic_defences_3_low",
+        "magic_defences_3_high",
+        "magic_defences_4_low",
+        "magic_defences_4_high",
+        "magic_defences_5_low",
+        "magic_defences_5_high",
+        "durability_min",
+        "durability_max",
+        "levelup_addon",
+        "material_need",
+        "price",
+        "shop_price",
+        "repairfee",
+        "drop_probability_socket0",
+        "drop_probability_socket1",
+        "drop_probability_socket2",
+        "drop_probability_socket3",
+        "make_probability_socket0",
+        "make_probability_socket1",
+        "make_probability_socket2",
+        "make_probability_socket3",
+        "make_probability_socket4",
+        "probability_addon_num0",
+        "probability_addon_num1",
+        "probability_addon_num2",
+        "probability_addon_num3",
+        "addons_1_id_addon",
+        "addons_1_probability_addon",
+        "addons_2_id_addon",
+        "addons_2_probability_addon",
+        "addons_3_id_addon",
+        "addons_3_probability_addon",
+        "addons_4_id_addon",
+        "addons_4_probability_addon",
+        "addons_5_id_addon",
+        "addons_5_probability_addon",
+        "addons_6_id_addon",
+        "addons_6_probability_addon",
+        "addons_7_id_addon",
+        "addons_7_probability_addon",
+        "addons_8_id_addon",
+        "addons_8_probability_addon",
+        "addons_9_id_addon",
+        "addons_9_probability_addon",
+        "addons_10_id_addon",
+        "addons_10_probability_addon",
+        "addons_11_id_addon",
+        "addons_11_probability_addon",
+        "addons_12_id_addon",
+        "addons_12_probability_addon",
+        "addons_13_id_addon",
+        "addons_13_probability_addon",
+        "addons_14_id_addon",
+        "addons_14_probability_addon",
+        "addons_15_id_addon",
+        "addons_15_probability_addon",
+        "addons_16_id_addon",
+        "addons_16_probability_addon",
+        "addons_17_id_addon",
+        "addons_17_probability_addon",
+        "addons_18_id_addon",
+        "addons_18_probability_addon",
+        "addons_19_id_addon",
+        "addons_19_probability_addon",
+        "addons_20_id_addon",
+        "addons_20_probability_addon",
+        "addons_21_id_addon",
+        "addons_21_probability_addon",
+        "addons_22_id_addon",
+        "addons_22_probability_addon",
+        "rands_2_id_rand",
+        "rands_2_probability_rand",
+        "rands_4_id_rand",
+        "rands_4_probability_rand",
+        "rands_6_id_rand",
+        "rands_6_probability_rand",
+        "rands_8_id_rand",
+        "rands_8_probability_rand",
+        "rands_10_id_rand",
+        "rands_10_probability_rand",
+        "rands_12_id_rand",
+        "rands_12_probability_rand",
+        "rands_14_id_rand",
+        "rands_14_probability_rand",
+        "rands_15_id_rand",
+        "rands_15_probability_rand",
+        "rands_16_id_rand",
+        "rands_16_probability_rand",
+        "rands_17_id_rand",
+        "rands_17_probability_rand",
+        "rands_18_id_rand",
+        "rands_18_probability_rand",
+        "rands_19_id_rand",
+        "rands_19_probability_rand",
+        "rands_20_id_rand",
+        "rands_20_probability_rand",
+        "rands_21_id_rand",
+        "rands_21_probability_rand",
+        "rands_22_id_rand",
+        "rands_22_probability_rand",
+        "rands_23_id_rand",
+        "rands_23_probability_rand",
+        "rands_24_id_rand",
+        "rands_24_probability_rand",
+        "rands_25_id_rand",
+        "rands_25_probability_rand",
+        "rands_26_id_rand",
+        "rands_26_probability_rand",
+        "rands_27_id_rand",
+        "rands_27_probability_rand",
+        "rands_29_id_rand",
+        "rands_29_probability_rand",
+        "durability_drop_min",
+        "durability_drop_max",
+        "decompose_time",
+        "element_id",
+        "element_num",
+        "id_drop_after_damaged",
+        "num_drop_after_damaged",
+        "pile_num_max"
+      ]
+    }
+  },
+  {
+    "id": 28506,
+    "name": "★★Ferrão da Catástrofe",
+    "header": {
+      "Required level": "101",
+      "Used by": "BlademasterWizardPsychicVenomancerBarbarianAssassinArcherClericSeekerMysticDuskbladeStormbringer",
+      "Grade": "16",
+      "Price": "200,760 / 401,520",
+      "Set": "Poeira Catastrófica",
+      "ID": "28506"
+    },
+    "classesOn": 1,
+    "tabs": [
+      "Stats",
+      "Addons",
+      "Refine",
+      "Set"
+    ],
+    "questReward": [
+      {
+        "ids": [
+          22233
+        ],
+        "nums": [
+          "101–150",
+          "1",
+          ""
+        ],
+        "type": ""
+      }
+    ],
+    "usedInQuests": [],
+    "droppedBy": [],
+    "harvestedFrom": [],
+    "craftedWith": [],
+    "usedInRecipes": [
+      {
+        "ids": [
+          5138,
+          32986
+        ],
+        "nums": [
+          ""
+        ],
+        "type": ""
+      }
+    ],
+    "soldBy": [],
+    "decomposesInto": [],
+    "obtainedByDecomposing": [],
+    "toolFor": [],
+    "fields": {
+      "summary": "51 set of 217",
+      "names": [
+        "ID",
+        "id_major_type",
+        "id_sub_type",
+        "Name",
+        "file_model_right",
+        "file_model_left",
+        "file_matter",
+        "file_icon",
+        "require_strength",
+        "require_agility",
+        "character_combo_id",
+        "require_level",
+        "require_reputation",
+        "level",
+        "fixed_props",
+        "damage_low",
+        "damage_high_min",
+        "damage_high_max",
+        "attack_range",
+        "short_range_mode",
+        "durability_min",
+        "durability_max",
+        "levelup_addon",
+        "material_need",
+        "price",
+        "shop_price",
+        "repairfee",
+        "drop_probability_socket2",
+        "make_probability_socket2",
+        "probability_addon_num3",
+        "addons_1_id_addon",
+        "addons_1_probability_addon",
+        "addons_2_id_addon",
+        "addons_2_probability_addon",
+        "addons_3_id_addon",
+        "addons_3_probability_addon",
+        "addons_4_id_addon",
+        "addons_4_probability_addon",
+        "addons_5_id_addon",
+        "addons_5_probability_addon",
+        "rands_1_probability_rand",
+        "uniques_1_probability_unique",
+        "durability_drop_min",
+        "durability_drop_max",
+        "decompose_price",
+        "decompose_time",
+        "id_drop_after_damaged",
+        "num_drop_after_damaged",
+        "pile_num_max",
+        "has_guid",
+        "proc_type"
+      ]
+    }
+  },
+  {
+    "id": 1996,
+    "name": "Pedra Vermelha Ardente Nv.5",
+    "header": {
+      "Grade": "5",
+      "Price": "800 / 57,143",
+      "Stack": "1,000",
+      "ID": "1996"
+    },
+    "classesOn": 0,
+    "tabs": [
+      "Addons"
+    ],
+    "questReward": [
+      {
+        "ids": [
+          1079
+        ],
+        "nums": [
+          "",
+          "1",
+          "5%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2571
+        ],
+        "nums": [
+          "",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4855
+        ],
+        "nums": [
+          "",
+          "1",
+          "0.1%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4856
+        ],
+        "nums": [
+          "",
+          "1",
+          "0.2%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          5948
+        ],
+        "nums": [
+          "",
+          "1",
+          "6%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          5986
+        ],
+        "nums": [
+          "",
+          "1",
+          "25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          6080
+        ],
+        "nums": [
+          "",
+          "1",
+          "25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          6090
+        ],
+        "nums": [
+          "",
+          "1",
+          "25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7069
+        ],
+        "nums": [
+          "",
+          "1",
+          "6%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7530
+        ],
+        "nums": [
+          "",
+          "1",
+          "2%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18581
+        ],
+        "nums": [
+          "",
+          "1",
+          "3%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18582
+        ],
+        "nums": [
+          "",
+          "1",
+          "1%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18994
+        ],
+        "nums": [
+          "",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          19447
+        ],
+        "nums": [
+          "",
+          "1",
+          "3%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          19923
+        ],
+        "nums": [
+          "",
+          "1",
+          "3%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          27269
+        ],
+        "nums": [
+          "",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          27370
+        ],
+        "nums": [
+          "",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          27494
+        ],
+        "nums": [
+          "",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          5942
+        ],
+        "nums": [
+          "20–150",
+          "1",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          5943
+        ],
+        "nums": [
+          "20–150",
+          "1",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          5944
+        ],
+        "nums": [
+          "20–150",
+          "1",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          5945
+        ],
+        "nums": [
+          "20–150",
+          "1",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          5946
+        ],
+        "nums": [
+          "20–150",
+          "1",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          6035
+        ],
+        "nums": [
+          "20–150",
+          "1",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          6036
+        ],
+        "nums": [
+          "20–150",
+          "1",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          20879
+        ],
+        "nums": [
+          "49+",
+          "1",
+          "25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          27455
+        ],
+        "nums": [
+          "58–150",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          20880
+        ],
+        "nums": [
+          "59+",
+          "2",
+          "25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7863
+        ],
+        "nums": [
+          "60–150",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7864
+        ],
+        "nums": [
+          "60–150",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          20881
+        ],
+        "nums": [
+          "69+",
+          "3",
+          "25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          3467
+        ],
+        "nums": [
+          "70–150",
+          "1",
+          "10%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7870
+        ],
+        "nums": [
+          "70–150",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7871
+        ],
+        "nums": [
+          "70–150",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          3470
+        ],
+        "nums": [
+          "90–150",
+          "1",
+          "10%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2025
+        ],
+        "nums": [
+          "105–150",
+          "1",
+          "6%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2071
+        ],
+        "nums": [
+          "105–150",
+          "7",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2034
+        ],
+        "nums": [
+          "110–150",
+          "1",
+          "7%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2044
+        ],
+        "nums": [
+          "115–150",
+          "1",
+          "8%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2089
+        ],
+        "nums": [
+          "115–150",
+          "9",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2053
+        ],
+        "nums": [
+          "120–150",
+          "1",
+          "9%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1206
+        ],
+        "nums": [
+          "150",
+          "1",
+          "5%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2597
+        ],
+        "nums": [
+          "150",
+          "1",
+          "1%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2598
+        ],
+        "nums": [
+          "150",
+          "1",
+          "10%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          3264
+        ],
+        "nums": [
+          "150",
+          "1",
+          "2%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          3289
+        ],
+        "nums": [
+          "150",
+          "1",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4867
+        ],
+        "nums": [
+          "150",
+          "3",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          5940
+        ],
+        "nums": [
+          "150",
+          "3",
+          "30%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          6305
+        ],
+        "nums": [
+          "150",
+          "5",
+          "30%"
+        ],
+        "type": ""
+      }
+    ],
+    "usedInQuests": [],
+    "droppedBy": [
+      {
+        "ids": [
+          12201
+        ],
+        "nums": [
+          "150",
+          "4.55%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12205
+        ],
+        "nums": [
+          "150",
+          "4.55%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12217
+        ],
+        "nums": [
+          "150",
+          "4.55%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12218
+        ],
+        "nums": [
+          "150",
+          "4.55%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12219
+        ],
+        "nums": [
+          "150",
+          "4.55%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12220
+        ],
+        "nums": [
+          "150",
+          "4.55%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12221
+        ],
+        "nums": [
+          "150",
+          "4.55%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12180
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12181
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12182
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12183
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12184
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12202
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12203
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12204
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12210
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12211
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12213
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12214
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12215
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12216
+        ],
+        "nums": [
+          "150",
+          "4.17%"
+        ],
+        "type": ""
+      }
+    ],
+    "harvestedFrom": [
+      {
+        "ids": [
+          4311
+        ],
+        "nums": [
+          "5",
+          "1%"
+        ],
+        "type": ",  399 552"
+      },
+      {
+        "ids": [
+          8798
+        ],
+        "nums": [
+          "5",
+          "1%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          9006
+        ],
+        "nums": [
+          "5",
+          "1%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          11643
+        ],
+        "nums": [
+          "1",
+          "11.11%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          11667
+        ],
+        "nums": [
+          "1",
+          "1%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12245
+        ],
+        "nums": [
+          "1",
+          "6.25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12246
+        ],
+        "nums": [
+          "1",
+          "6.25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12247
+        ],
+        "nums": [
+          "1",
+          "6.25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12248
+        ],
+        "nums": [
+          "1",
+          "6.25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12249
+        ],
+        "nums": [
+          "1",
+          "6.25%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          12252
+        ],
+        "nums": [
+          "1",
+          "5%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          16736
+        ],
+        "nums": [
+          "1",
+          "6.25%"
+        ],
+        "type": ""
+      }
+    ],
+    "craftedWith": [
+      {
+        "recipe": 639,
+        "chance": "",
+        "materials": [
+          {
+            "id": 3637,
+            "amount": 4
+          }
+        ],
+        "fee": null,
+        "npcs": [
+          4365,
+          6636,
+          6637,
+          6893,
+          6894,
+          6895,
+          6896,
+          6897,
+          6898,
+          6899,
+          6900,
+          6901
+        ]
+      },
+      {
+        "recipe": 1132,
+        "chance": "",
+        "materials": [
+          {
+            "id": 6912,
+            "amount": 0
+          },
+          {
+            "id": 6913,
+            "amount": 0
+          },
+          {
+            "id": 6914,
+            "amount": 0
+          },
+          {
+            "id": 6915,
+            "amount": 0
+          }
+        ],
+        "fee": 88,
+        "npcs": []
+      }
+    ],
+    "usedInRecipes": [
+      {
+        "ids": [
+          762,
+          6369
+        ],
+        "nums": [
+          "4"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4799,
+          28700
+        ],
+        "nums": [
+          "4"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4800,
+          28701
+        ],
+        "nums": [
+          "4"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4804,
+          28705
+        ],
+        "nums": [
+          "4"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4809,
+          28710
+        ],
+        "nums": [
+          "6"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4810,
+          28711
+        ],
+        "nums": [
+          "6"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4814,
+          28715
+        ],
+        "nums": [
+          "6"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4822,
+          28723
+        ],
+        "nums": [
+          "8"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4823,
+          28724
+        ],
+        "nums": [
+          "8"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4827,
+          28728
+        ],
+        "nums": [
+          "8"
+        ],
+        "type": ""
+      }
+    ],
+    "soldBy": [
+      {
+        "shop": 12876,
+        "npcs": [
+          4365,
+          6636,
+          6637,
+          6893,
+          6894,
+          6895,
+          6896,
+          6897,
+          6898,
+          6899,
+          6900,
+          6901,
+          6902,
+          6903,
+          7342,
+          7354,
+          7362,
+          7372,
+          7382,
+          7393
+        ]
+      }
+    ],
+    "decomposesInto": [],
+    "obtainedByDecomposing": [],
+    "toolFor": [],
+    "fields": {
+      "summary": "16 set of 21",
+      "names": [
+        "ID",
+        "id_sub_type",
+        "Name",
+        "file_matter",
+        "file_icon",
+        "level",
+        "color",
+        "price",
+        "shop_price",
+        "install_price",
+        "uninstall_price",
+        "id_addon_damage",
+        "id_addon_defence",
+        "weapon_desc",
+        "armor_desc",
+        "pile_num_max"
+      ]
+    }
+  },
+  {
+    "id": 2249,
+    "name": "",
+    "header": {
+      "Starts quest": "Amor Perdido #23 50%, quest #70 #70 50%",
+      "ID": "2249"
+    },
+    "classesOn": 0,
+    "tabs": [],
+    "questReward": [],
+    "usedInQuests": [],
+    "droppedBy": [],
+    "harvestedFrom": [],
+    "craftedWith": [],
+    "usedInRecipes": [],
+    "soldBy": [],
+    "decomposesInto": [],
+    "obtainedByDecomposing": [],
+    "toolFor": [],
+    "fields": {
+      "summary": "9 set of 49",
+      "names": [
+        "ID",
+        "file_matter",
+        "file_icon",
+        "task_lists_1_id",
+        "task_lists_1_probability",
+        "task_lists_2_id",
+        "task_lists_2_probability",
+        "pile_num_max",
+        "proc_type"
+      ]
+    }
+  },
+  {
+    "id": 4313,
+    "name": "Chave de Ferro Negro",
+    "header": {
+      "Price": "1,000 / 4,000",
+      "Stack": "10",
+      "ID": "4313"
+    },
+    "classesOn": 0,
+    "tabs": [],
+    "questReward": [],
+    "usedInQuests": [],
+    "droppedBy": [],
+    "harvestedFrom": [],
+    "craftedWith": [],
+    "usedInRecipes": [],
+    "soldBy": [],
+    "decomposesInto": [],
+    "obtainedByDecomposing": [],
+    "toolFor": [
+      4308
+    ],
+    "fields": {
+      "summary": "7 set of 11",
+      "names": [
+        "ID",
+        "Name",
+        "file_matter",
+        "file_icon",
+        "price",
+        "shop_price",
+        "pile_num_max"
+      ]
+    }
+  },
+  {
+    "id": 15461,
+    "name": "Essência do Crepúsculo",
+    "header": {
+      "Price": "100 / 500",
+      "Stack": "9,999",
+      "ID": "15461"
+    },
+    "classesOn": 0,
+    "tabs": [],
+    "questReward": [
+      {
+        "ids": [
+          9618
+        ],
+        "nums": [
+          "",
+          "2",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18412
+        ],
+        "nums": [
+          "",
+          "4",
+          "5%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18635
+        ],
+        "nums": [
+          "",
+          "1",
+          "8.59%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18774
+        ],
+        "nums": [
+          "",
+          "4",
+          "2%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18775
+        ],
+        "nums": [
+          "",
+          "4",
+          "5%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18930
+        ],
+        "nums": [
+          "",
+          "4",
+          "4%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18941
+        ],
+        "nums": [
+          "",
+          "4",
+          "7.5%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          18942
+        ],
+        "nums": [
+          "",
+          "4",
+          "2.7%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          19999
+        ],
+        "nums": [
+          "",
+          "4",
+          "5%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          20217
+        ],
+        "nums": [
+          "",
+          "4",
+          "4%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          20385
+        ],
+        "nums": [
+          "",
+          "8",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          20453
+        ],
+        "nums": [
+          "",
+          "8",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          21342
+        ],
+        "nums": [
+          "",
+          "3",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          21343
+        ],
+        "nums": [
+          "",
+          "2",
+          "20%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          21353
+        ],
+        "nums": [
+          "",
+          "1",
+          "30%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          21404
+        ],
+        "nums": [
+          "",
+          "3",
+          "30%"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          24887
+        ],
+        "nums": [
+          "",
+          "10",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          30053
+        ],
+        "nums": [
+          "",
+          "80",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          24877
+        ],
+        "nums": [
+          "150",
+          "5",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          30071
+        ],
+        "nums": [
+          "150",
+          "60",
+          ""
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          30072
+        ],
+        "nums": [
+          "150",
+          "60",
+          ""
+        ],
+        "type": ""
+      }
+    ],
+    "usedInQuests": [
+      {
+        "ids": [
+          24367
+        ],
+        "nums": [
+          "25–150",
+          "2000"
+        ],
+        "type": "Needed to accept"
+      }
+    ],
+    "droppedBy": [],
+    "harvestedFrom": [],
+    "craftedWith": [
+      {
+        "recipe": 1777,
+        "chance": "",
+        "materials": [
+          {
+            "id": 797,
+            "amount": 5
+          },
+          {
+            "id": 802,
+            "amount": 5
+          },
+          {
+            "id": 807,
+            "amount": 5
+          },
+          {
+            "id": 817,
+            "amount": 5
+          }
+        ],
+        "fee": null,
+        "npcs": [
+          15614
+        ]
+      },
+      {
+        "recipe": 3955,
+        "chance": "",
+        "materials": [
+          {
+            "id": 24721,
+            "amount": 7
+          }
+        ],
+        "fee": null,
+        "npcs": [
+          18188,
+          21026
+        ]
+      }
+    ],
+    "usedInRecipes": [
+      {
+        "ids": [
+          1778,
+          14797
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1779,
+          14819
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1780,
+          14839
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1781,
+          14861
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1782,
+          14875
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1783,
+          14900
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1784,
+          14798
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1785,
+          14799
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1786,
+          14820
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1787,
+          14821
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1788,
+          14840
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1789,
+          14841
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1790,
+          14857
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1791,
+          14862
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1792,
+          14876
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1793,
+          14877
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1794,
+          14878
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1795,
+          14893
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1796,
+          14901
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1797,
+          14902
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1798,
+          14915
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1799,
+          14803
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1800,
+          14823
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1801,
+          14843
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1802,
+          14859
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1803,
+          14864
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1804,
+          14880
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1805,
+          14894
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1806,
+          14905
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1807,
+          14916
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1808,
+          14800
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1809,
+          14801
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1810,
+          14802
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1811,
+          14815
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1812,
+          14822
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1813,
+          14824
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1814,
+          14825
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1815,
+          14842
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1816,
+          14844
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1817,
+          14845
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1818,
+          14858
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1819,
+          14863
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1820,
+          14865
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1821,
+          14879
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1822,
+          14881
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1823,
+          14882
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1824,
+          14898
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1825,
+          14903
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1826,
+          14904
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1827,
+          14917
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1828,
+          14804
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1829,
+          14830
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1830,
+          14849
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1831,
+          14860
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1832,
+          14868
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1833,
+          14886
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1834,
+          14899
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1835,
+          14907
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1836,
+          14919
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1837,
+          14921
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1838,
+          14805
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1839,
+          14806
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1840,
+          14807
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1841,
+          14808
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1842,
+          14816
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1843,
+          14826
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1844,
+          14827
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1845,
+          14828
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1846,
+          14829
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1847,
+          14837
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1848,
+          14846
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1849,
+          14847
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1850,
+          14848
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1851,
+          14850
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1852,
+          14866
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1853,
+          14867
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1854,
+          14883
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1855,
+          14884
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1856,
+          14885
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1857,
+          14895
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1858,
+          14906
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1859,
+          14908
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1860,
+          14918
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1861,
+          14811
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1862,
+          14817
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1863,
+          14818
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1864,
+          14831
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1865,
+          14838
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1866,
+          14854
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1867,
+          14869
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1868,
+          14887
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1869,
+          14896
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1870,
+          14897
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1871,
+          14913
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1872,
+          14920
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1873,
+          14922
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1874,
+          14809
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1875,
+          14810
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1876,
+          14812
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1877,
+          14813
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1878,
+          14832
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1879,
+          14833
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1880,
+          14834
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1881,
+          14835
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1882,
+          14851
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1883,
+          14852
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1884,
+          14853
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1885,
+          14855
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1886,
+          14870
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1887,
+          14871
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1888,
+          14872
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1889,
+          14873
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1890,
+          14888
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1891,
+          14889
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1892,
+          14890
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1893,
+          14891
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1894,
+          14909
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1895,
+          14910
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1896,
+          14911
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1897,
+          14912
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1898,
+          14814
+        ],
+        "nums": [
+          "58"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1899,
+          15031
+        ],
+        "nums": [
+          "58"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1900,
+          14856
+        ],
+        "nums": [
+          "58"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1901,
+          14874
+        ],
+        "nums": [
+          "58"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1902,
+          14892
+        ],
+        "nums": [
+          "58"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1903,
+          14914
+        ],
+        "nums": [
+          "58"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1904,
+          14923
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1905,
+          14929
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1906,
+          14935
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1907,
+          14941
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1908,
+          14947
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1909,
+          14953
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1910,
+          14959
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1911,
+          14965
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1912,
+          14971
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1913,
+          14977
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1914,
+          14983
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1915,
+          14989
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1916,
+          14924
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1917,
+          14930
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1918,
+          14936
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1919,
+          14942
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1920,
+          14948
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1921,
+          14954
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1922,
+          14960
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1923,
+          14966
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1924,
+          14972
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1925,
+          14978
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1926,
+          14984
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1927,
+          14990
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1928,
+          14925
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1929,
+          14931
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1930,
+          14937
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1931,
+          14943
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1932,
+          14949
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1933,
+          14955
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1934,
+          14961
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1935,
+          14967
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1936,
+          14973
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1937,
+          14979
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1938,
+          14985
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1939,
+          14991
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1940,
+          14995
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1941,
+          14997
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1942,
+          14927
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1943,
+          14933
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1944,
+          14939
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1945,
+          14945
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1946,
+          14951
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1947,
+          14957
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1948,
+          14963
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1949,
+          14969
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1950,
+          14975
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1951,
+          14981
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1952,
+          14987
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1953,
+          14993
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1954,
+          14996
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1955,
+          14998
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1956,
+          14999
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1957,
+          14926
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1958,
+          14932
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1959,
+          14938
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1960,
+          14944
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1961,
+          14950
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1962,
+          14956
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1963,
+          14962
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1964,
+          14968
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1965,
+          14974
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1966,
+          14980
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1967,
+          14986
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1968,
+          14992
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1969,
+          14928
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1970,
+          14934
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1971,
+          14940
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1972,
+          14946
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1973,
+          14952
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1974,
+          14958
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1975,
+          14964
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1976,
+          14970
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1977,
+          14976
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1978,
+          14982
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1979,
+          14988
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1980,
+          14994
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1981,
+          15000
+        ],
+        "nums": [
+          "7"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1982,
+          15017
+        ],
+        "nums": [
+          "7"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1983,
+          15026
+        ],
+        "nums": [
+          "7"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1984,
+          15001
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1985,
+          15005
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1986,
+          15009
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1987,
+          15013
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1988,
+          15018
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1989,
+          15022
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1990,
+          15027
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1991,
+          15029
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1992,
+          15002
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1993,
+          15006
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1994,
+          15010
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1995,
+          15014
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1996,
+          15019
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1997,
+          15023
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1998,
+          15028
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          1999,
+          15030
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2000,
+          15003
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2001,
+          15007
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2002,
+          15011
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2003,
+          15015
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2004,
+          15020
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2005,
+          15024
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2006,
+          15004
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2007,
+          15008
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2008,
+          15012
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2009,
+          15016
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2010,
+          15021
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          2011,
+          15025
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4484,
+          26051
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4497,
+          26092
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4498,
+          26093
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4501,
+          26059
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4514,
+          26126
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4515,
+          26127
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4655,
+          27755
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4656,
+          27756
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4657,
+          27757
+        ],
+        "nums": [
+          "58"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4658,
+          27796
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4659,
+          27797
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4660,
+          27798
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4661,
+          27799
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4662,
+          27800
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4663,
+          27801
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4664,
+          27802
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4665,
+          27803
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4666,
+          27804
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4667,
+          27805
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4668,
+          27806
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4669,
+          27807
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4670,
+          27758
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4671,
+          27759
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4672,
+          27760
+        ],
+        "nums": [
+          "58"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4673,
+          27808
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4674,
+          27809
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4675,
+          27810
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4676,
+          27811
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4677,
+          27812
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4678,
+          27813
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4679,
+          27814
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4680,
+          27815
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4681,
+          27816
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4682,
+          27817
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4683,
+          27818
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          4684,
+          27819
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7288,
+          44914
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7289,
+          44915
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7290,
+          44916
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7291,
+          44917
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7292,
+          44918
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7293,
+          44919
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7294,
+          44920
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7295,
+          44921
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7296,
+          44922
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7297,
+          44923
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7298,
+          44924
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7299,
+          44925
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7300,
+          44926
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7301,
+          44927
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7302,
+          44928
+        ],
+        "nums": [
+          "18"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7303,
+          44929
+        ],
+        "nums": [
+          "24"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7304,
+          44930
+        ],
+        "nums": [
+          "30"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7305,
+          44931
+        ],
+        "nums": [
+          "58"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7306,
+          44997
+        ],
+        "nums": [
+          "1"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7307,
+          44998
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7308,
+          44999
+        ],
+        "nums": [
+          "2"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7309,
+          45000
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7310,
+          45001
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7311,
+          45002
+        ],
+        "nums": [
+          "9"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7312,
+          45003
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7313,
+          45004
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7314,
+          45005
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7315,
+          45006
+        ],
+        "nums": [
+          "12"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7316,
+          45007
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      },
+      {
+        "ids": [
+          7317,
+          45008
+        ],
+        "nums": [
+          "15"
+        ],
+        "type": ""
+      }
+    ],
+    "soldBy": [],
+    "decomposesInto": [],
+    "obtainedByDecomposing": [],
+    "toolFor": [],
+    "fields": {
+      "summary": "6 set of 9",
+      "names": [
+        "ID",
+        "Name",
+        "file_icon",
+        "price",
+        "shop_price",
+        "pile_num_max"
+      ]
+    }
+  }
+]
