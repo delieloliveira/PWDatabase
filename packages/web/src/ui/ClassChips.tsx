@@ -6,7 +6,7 @@ import { useVersion } from '../layout/useVersion';
 
 /** "Usado por": as classes que podem usar acesas, as outras apagadas; um chip só quando todas podem. */
 export function ClassChips({ classes }: { classes: { all: boolean; ids: number[] } }) {
-  const { i18n } = useLingui();
+  const { i18n, t } = useLingui();
   const { ds } = useVersion();
   const all = useQuery(classesQuery(ds)).data ?? [];
   if (classes.all) {
@@ -24,13 +24,23 @@ export function ClassChips({ classes }: { classes: { all: boolean; ids: number[]
     );
   }
   const on = new Set(classes.ids);
+  // os chips mostram acesas e apagadas pela cor; o leitor de tela recebe só a lista das que podem usar
   return (
-    <span className="class-chips">
-      {all.map((c) => (
-        <span key={c.id} className={`tag ${on.has(c.id) ? 'tag-accent is-on' : 'tag-neutral is-off'}`}>
-          {className(i18n, c.id, c.dbName)}
-        </span>
-      ))}
-    </span>
+    <>
+      <span className="class-chips" aria-hidden="true">
+        {all.map((c) => (
+          <span key={c.id} className={`tag ${on.has(c.id) ? 'tag-accent is-on' : 'tag-neutral is-off'}`}>
+            {className(i18n, c.id, c.dbName)}
+          </span>
+        ))}
+      </span>
+      <ul className="sr-only" aria-label={t`Classes que podem usar`}>
+        {all
+          .filter((c) => on.has(c.id))
+          .map((c) => (
+            <li key={c.id}>{className(i18n, c.id, c.dbName)}</li>
+          ))}
+      </ul>
+    </>
   );
 }

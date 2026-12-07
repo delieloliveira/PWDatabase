@@ -32,6 +32,18 @@ export function plainQuestName(name: string | null): string {
   return (name ?? '').replace(/\^[0-9a-fA-F]{6}/g, '').trim();
 }
 
+/** Guarda a promessa no cache, mas a descarta se ela falhar (uma falha passageira não fica para sempre). */
+function cached<T>(get: () => Promise<T> | undefined, set: (p: Promise<T> | undefined) => void, load: () => Promise<T>): Promise<T> {
+  const hit = get();
+  if (hit) return hit;
+  const p = load();
+  set(p);
+  p.catch(() => {
+    if (get() === p) set(undefined);
+  });
+  return p;
+}
+
 const uniq = (ids: number[]) => [...new Set(ids.filter((n) => Number.isInteger(n)))];
 
 /**
@@ -46,7 +58,7 @@ export class DatasetRepo {
   constructor(readonly pool: Pool) {}
 
   lists(): Promise<Map<number, ListInfo>> {
-    this.listsCache ??= rows<{
+    return cached(() => this.listsCache, (p) => (this.listsCache = p), () => rows<{
       idx: number;
       name: string;
       label: string;
@@ -72,8 +84,7 @@ export class DatasetRepo {
             },
           ])
         )
-    );
-    return this.listsCache;
+    ));
   }
 
   async listIdx(name: string): Promise<number | null> {
@@ -82,16 +93,19 @@ export class DatasetRepo {
   }
 
   caps() {
-    this.capsCache ??= (async () => {
+    return cached(() => this.capsCache, (p) => (this.capsCache = p), async () => {
+      // só a função inexistente (MariaDB < 10.7, erro 1305) desliga a ordem natural; erro de conexão sobe
       const natural = await first(this.pool, "SELECT natural_sort_key('a') n").then(
         () => true,
-        () => false
+        (err: { errno?: number; code?: string }) => {
+          if (err.errno === 1305 || err.code === 'ER_SP_DOES_NOT_EXIST') return false;
+          throw err;
+        }
       );
       const addonTable = (await rows(this.pool, "SHOW TABLES LIKE 'addon'")).length > 0;
       const refineColumn = addonTable && (await rows(this.pool, "SHOW COLUMNS FROM addon LIKE 'refine'")).length > 0;
       return { natural, addonTable, refineColumn };
-    })();
-    return this.capsCache;
+    });
   }
 
   async record(list: number, id: number): Promise<RecordValues | null> {
@@ -223,7 +237,7 @@ export class DatasetRepo {
 
   /** Classes do Data set (CHARRACTER_CLASS_CONFIG, grafia do cfg), como class_names() do PHP. */
   classIds(): Promise<{ id: number; dbName: string }[]> {
-    this.classCache ??= (async () => {
+    return cached(() => this.classCache, (p) => (this.classCache = p), async () => {
       const l = await this.listIdx('CHARRACTER_CLASS_CONFIG');
       if (l === null) return classIdsFromConfig([]);
       const info = (await this.lists()).get(l)!;
@@ -235,15 +249,15 @@ export class DatasetRepo {
           return { name: r.name, classId: v && typeof v.value === 'number' ? Math.trunc(v.value) : -1 };
         })
       );
-    })();
-    return this.classCache;
+    });
   }
 
   mapNames(): Promise<Map<string, string>> {
-    this.mapsCache ??= rows<{ path: string; name: string | null }>(this.pool, 'SELECT path, name FROM map').then(
-      (maps) => new Map(maps.map((m) => [m.path, m.name ?? '']))
+    return cached(() => this.mapsCache, (p) => (this.mapsCache = p), () =>
+      rows<{ path: string; name: string | null }>(this.pool, 'SELECT path, name FROM map').then(
+        (maps) => new Map(maps.map((m) => [m.path, m.name ?? '']))
+      )
     );
-    return this.mapsCache;
   }
 
   /** tid → mapas onde aparece (mais pontos primeiro), como spawn_summary do PHP. */

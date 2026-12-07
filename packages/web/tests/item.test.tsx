@@ -8,8 +8,10 @@ test('cabeçalho do item: nome, nível, grade, preço, classes e ID', async () =
   const sheet = screen.getByRole('group', { name: 'Ficha do item' });
   expect(within(sheet).getByText('Nível exigido').nextSibling).toHaveTextContent('9');
   expect(within(sheet).getByText('Preço').nextSibling).toHaveTextContent('80 / 1.440');
-  expect(await within(sheet).findByText('Guerreiro')).toHaveClass('is-on');
-  expect(within(sheet).getByText('Retalhador')).not.toHaveClass('is-on');
+  const chip = (name: string) => within(sheet).getAllByText(name).find((el) => el.classList.contains('tag'))!;
+  await within(sheet).findAllByText('Guerreiro');
+  expect(chip('Guerreiro')).toHaveClass('is-on');
+  expect(chip('Retalhador')).not.toHaveClass('is-on');
   await waitFor(() => expect(document.title).toBe('☆Lâmina de Ferro Revestido · PW Database'));
 });
 
@@ -47,4 +49,14 @@ test('aba Conjunto com as peças', async () => {
 test('item inexistente', async () => {
   renderAt('/pw155/itens/999');
   expect(await screen.findByRole('heading', { name: 'Item #999 não encontrado' })).toBeInTheDocument();
+});
+
+test('"Usado por" diz ao leitor de tela só as classes que podem usar', async () => {
+  renderAt('/pw155/itens/12');
+  const sheet = await screen.findByRole('group', { name: 'Ficha do item' });
+  const chips = await within(sheet).findByRole('list', { name: 'Classes que podem usar' });
+  const names = within(chips).getAllByRole('listitem').map((li) => li.textContent);
+  expect(names).toContain('Guerreiro');
+  expect(names).not.toContain('Retalhador');
+  expect(names).toHaveLength(9);
 });

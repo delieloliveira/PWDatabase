@@ -112,3 +112,26 @@ withDb('registro genérico igual ao do PHP', () => {
     await expect(recordPage(repo, 0, 99999999)).rejects.toBeInstanceOf(NotFoundError);
   });
 });
+
+test('likePattern: %, _ e a barra invertida são literais', async () => {
+  const { likePattern } = await import('../../src/repo/search.js');
+  // a barra vira \\, o _ vira \_ e o % vira \%
+  expect(likePattern('a_%\\b')).toBe('%a\\_\\%\\\\b%');
+});
+
+withDb('busca por _ e por barra invertida, como o PHP', () => {
+  const pool = devPool();
+  const repo = new DatasetRepo(pool);
+  afterAll(() => pool.end());
+  // contagens do PHP conferidas pelo revisor: "_" → 29 itens; "\" → 0 itens
+  test('_ é literal', async () => {
+    const r = await search(repo, { q: '_', page: 1, dir: 'asc' });
+    if (!('items' in r)) throw new Error('esperava resultado');
+    expect(r.items.total).toBe(29);
+  });
+  test('barra invertida é literal', async () => {
+    const r = await search(repo, { q: '\\', page: 1, dir: 'asc' });
+    if (!('items' in r)) throw new Error('esperava resultado');
+    expect(r.items.total).toBe(0);
+  });
+});

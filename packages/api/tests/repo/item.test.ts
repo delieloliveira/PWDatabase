@@ -108,3 +108,21 @@ withDb('detalhe do item igual ao do PHP', () => {
     expect(d.usedIn.total).toBeGreaterThan(300);
   });
 });
+
+withDb('item sem el_record (só a linha de item)', () => {
+  const pool = devPool();
+  afterAll(() => pool.end());
+  class NoRecordRepo extends DatasetRepo {
+    override async record() {
+      return null;
+    }
+  }
+  test('detalhe sem stats, addons e campos, sem erro', async () => {
+    const d = await itemDetail(new NoRecordRepo(pool), 28506);
+    expect(d.item.name).toBe('★★Ferrão da Catástrofe');
+    expect(d.stats).toBeNull();
+    expect(d.addons).toBeNull();
+    expect(d.classes).toBeNull();
+    expect(d.fields.rows).toEqual([]);
+  });
+});

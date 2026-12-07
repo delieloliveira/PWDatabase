@@ -270,6 +270,10 @@ msgstr "Buscar no banco de dados"
 msgid "Chance"
 msgstr "Chance"
 
+#: src/ui/ClassChips.tsx
+msgid "Classes que podem usar"
+msgstr "Classes que podem usar"
+
 #: src/screens/ItemScreen.tsx
 msgid "Coletado de"
 msgstr "Coletado de"

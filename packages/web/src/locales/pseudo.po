@@ -270,6 +270,10 @@ msgstr ""
 msgid "Chance"
 msgstr ""
 
+#: src/ui/ClassChips.tsx
+msgid "Classes que podem usar"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
 msgid "Coletado de"
 msgstr ""
