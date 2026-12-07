@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { datasetsQuery } from './api/client';
 import { defaultVersion, resolveDataset } from './datasets/resolveDataset';
 import { activateLocale, localeFromParam } from './i18n/locales';
+import { Shell } from './layout/Shell';
 import { HomeScreen } from './screens/HomeScreen';
 import { NotFoundScreen } from './screens/NotFoundScreen';
 import { PlaceholderScreen } from './screens/PlaceholderScreen';
@@ -43,15 +44,24 @@ export const versionRoute = createRoute({
     if (!resolved) throw notFound({ routeId: rootRoute.id });
     return { locale, dataset: resolved.dataset, contentFallback: resolved.contentFallback };
   },
-  component: Outlet,
+  component: Shell,
 });
 
 const homeRoute = createRoute({ getParentRoute: () => versionRoute, path: '/', component: HomeScreen });
 
 const SECTIONS = ['itens', 'monstros', 'npcs', 'recursos', 'receitas', 'quests', 'mapas'] as const;
-const sectionRoutes = SECTIONS.map((path) =>
+const sectionRoutes = SECTIONS.filter((path) => path !== 'itens').map((path) =>
   createRoute({ getParentRoute: () => versionRoute, path, component: PlaceholderScreen })
 );
+
+// Grupo escolhido na home (?g=weapons); os outros filtros chegam na fase 3.
+const ItemsSearchSchema = z.object({ g: z.string().optional().catch(undefined) });
+const itemsRoute = createRoute({
+  getParentRoute: () => versionRoute,
+  path: 'itens',
+  validateSearch: (search) => ItemsSearchSchema.parse(search),
+  component: PlaceholderScreen,
+});
 
 const SearchSchema = z.object({ q: z.string().catch('') });
 const searchRoute = createRoute({
@@ -63,5 +73,5 @@ const searchRoute = createRoute({
 
 export const routeTree = rootRoute.addChildren([
   indexRoute,
-  versionRoute.addChildren([homeRoute, ...sectionRoutes, searchRoute]),
+  versionRoute.addChildren([homeRoute, itemsRoute, ...sectionRoutes, searchRoute]),
 ]);

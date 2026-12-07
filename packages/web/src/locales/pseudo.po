@@ -7,6 +7,59 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pseudo\n"
 
+#. placeholder {0}: g.count
+#. placeholder {1}: n(g.count)
+#. placeholder {2}: n(g.count)
+#: src/screens/HomeScreen.tsx
+msgid "{0, plural, one {{1} item} other {{2} itens}}"
+msgstr ""
+
+#. placeholder {0}: h.maps
+#. placeholder {1}: n(h.maps)
+#. placeholder {2}: n(h.maps)
+#: src/screens/HomeScreen.tsx
+msgid "{0, plural, one {{1} mapa} other {{2} mapas}}"
+msgstr ""
+
+#. placeholder {0}: h.monsters
+#. placeholder {1}: n(h.monsters)
+#. placeholder {2}: n(h.monsters)
+#: src/screens/HomeScreen.tsx
+msgid "{0, plural, one {{1} monstro} other {{2} monstros}}"
+msgstr ""
+
+#. placeholder {0}: h.npcs
+#. placeholder {1}: n(h.npcs)
+#. placeholder {2}: n(h.npcs)
+#: src/screens/HomeScreen.tsx
+msgid "{0, plural, one {{1} NPC} other {{2} NPCs}}"
+msgstr ""
+
+#. placeholder {0}: h.quests
+#. placeholder {1}: n(h.quests)
+#. placeholder {2}: n(h.quests)
+#: src/screens/HomeScreen.tsx
+msgid "{0, plural, one {{1} quest} other {{2} quests}}"
+msgstr ""
+
+#. placeholder {0}: h.recipes
+#. placeholder {1}: n(h.recipes)
+#. placeholder {2}: n(h.recipes)
+#: src/screens/HomeScreen.tsx
+msgid "{0, plural, one {{1} receita} other {{2} receitas}}"
+msgstr ""
+
+#. placeholder {0}: h.resources
+#. placeholder {1}: n(h.resources)
+#. placeholder {2}: n(h.resources)
+#: src/screens/HomeScreen.tsx
+msgid "{0, plural, one {{1} recurso} other {{2} recursos}}"
+msgstr ""
+
+#: src/screens/HomeScreen.tsx
+msgid "{title} · PW Database"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.accessories"
@@ -20,6 +73,30 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.weapons"
+msgstr ""
+
+#: src/screens/HomeScreen.tsx
+msgid "Buscar"
+msgstr ""
+
+#: src/screens/HomeScreen.tsx
+msgid "Buscar {totalItems} itens, {totalQuests} quests, NPCs e monstros"
+msgstr ""
+
+#: src/layout/Shell.tsx
+msgid "Buscar itens, monstros, NPCs, quests ou ID"
+msgstr ""
+
+#: src/screens/HomeScreen.tsx
+msgid "Buscar no banco de dados"
+msgstr ""
+
+#: src/layout/Shell.tsx
+msgid "Conteúdo do jogo disponível só em português."
+msgstr ""
+
+#: src/layout/Footer.tsx
+msgid "elements.data v{elementsVersion}"
 msgstr ""
 
 #: src/screens/PlaceholderScreen.tsx
@@ -36,6 +113,14 @@ msgstr ""
 msgid "group.genies"
 msgstr ""
 
+#: src/layout/Footer.tsx
+msgid "importado em {importedAt}"
+msgstr ""
+
+#: src/layout/Shell.tsx
+msgid "Itens"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.quest"
@@ -44,6 +129,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.books"
+msgstr ""
+
+#: src/layout/Shell.tsx
+#: src/screens/HomeScreen.tsx
+msgid "Mapas"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -56,9 +146,23 @@ msgstr ""
 msgid "group.materials"
 msgstr ""
 
+#: src/layout/Shell.tsx
+#: src/screens/HomeScreen.tsx
+msgid "Monstros"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.ammo"
+msgstr ""
+
+#: src/screens/HomeScreen.tsx
+msgid "Não foi possível carregar os dados. Tente de novo em alguns instantes."
+msgstr ""
+
+#: src/layout/Shell.tsx
+#: src/screens/HomeScreen.tsx
+msgid "NPCs"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -75,9 +179,40 @@ msgstr ""
 msgid "group.potions"
 msgstr ""
 
+#: src/layout/BrandMark.tsx
+msgid "PW Database"
+msgstr ""
+
+#: src/layout/Shell.tsx
+#: src/screens/HomeScreen.tsx
+msgid "Quests"
+msgstr ""
+
+#: src/layout/Shell.tsx
+#: src/screens/HomeScreen.tsx
+msgid "Receitas"
+msgstr ""
+
+#: src/layout/Shell.tsx
+#: src/screens/HomeScreen.tsx
+msgid "Recursos"
+msgstr ""
+
+#: src/layout/Shell.tsx
+msgid "Seções"
+msgstr ""
+
+#: src/layout/Footer.tsx
+msgid "tasks.data v{tasksVersion}"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.fashion"
+msgstr ""
+
+#: src/layout/Shell.tsx
+msgid "Versão"
 msgstr ""
 
 #. js-lingui-explicit-id
