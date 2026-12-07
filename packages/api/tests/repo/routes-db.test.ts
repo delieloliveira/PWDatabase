@@ -1,0 +1,46 @@
+import { afterAll, beforeAll, expect, test } from 'vitest';
+import type { FastifyInstance } from 'fastify';
+import { buildApp } from '../../src/app.js';
+import { DatasetRepo } from '../../src/repo/repo.js';
+import { mysqlDatasetReader } from '../../src/datasets/reader.js';
+import { devPool, withDb } from './devdb.js';
+
+withDb('rotas de conteúdo no banco de desenvolvimento', () => {
+  const pool = devPool();
+  let app: FastifyInstance;
+  beforeAll(async () => {
+    const repo = new DatasetRepo(pool);
+    app = await buildApp({
+      datasets: [{ key: 'pw155', database: 'pwdb_pw155', version: 'pw155', lang: 'pt-BR', title: 'PW 1.5.5', default: true }],
+      reader: () => mysqlDatasetReader(pool),
+      repo: () => repo,
+      logger: false,
+    });
+  });
+  afterAll(async () => {
+    await app.close();
+    await pool.end();
+  });
+
+  test('GET /pw155/items?g=weapons', async () => {
+    const res = await app.inject('/pw155/items?g=weapons');
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toMatchObject({ total: 2611, page: 1, perPage: 50 });
+  });
+  test('parâmetros inválidos caem no padrão (page=abc, dir=xyz)', async () => {
+    const res = await app.inject('/pw155/items?g=weapons&page=abc&dir=xyz&l=zz');
+    expect(res.statusCode).toBe(200);
+    expect(res.json().page).toBe(1);
+  });
+  test('GET /pw155/items/tree?g=weapons', async () => {
+    const res = await app.inject('/pw155/items/tree?g=weapons');
+    expect(res.json().group).toEqual({ key: 'weapons', label: 'Weapons' });
+  });
+  test('grupo inválido → 404 group', async () => {
+    const res = await app.inject('/pw155/items?g=nada');
+    expect(res.statusCode).toBe(404);
+    expect(res.json()).toEqual({ code: 'NOT_FOUND', entity: 'group', id: 'nada' });
+  });
+  test('Data set desconhecido → 404 dataset', async () =>
+    expect((await app.inject('/pw999/items?g=weapons')).json().entity).toBe('dataset'));
+});

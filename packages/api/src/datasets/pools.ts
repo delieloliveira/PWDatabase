@@ -3,6 +3,7 @@ import type { Env } from '../config/env.js';
 import { parseDatabaseName } from './names.js';
 import { mysqlDatasetReader, type DatasetReader } from './reader.js';
 import { buildRegistry, type DatasetInfo } from './registry.js';
+import { DatasetRepo } from '../repo/repo.js';
 
 function poolOptions(env: Env, database?: string): PoolOptions {
   return {
@@ -37,6 +38,7 @@ export async function discoverDatasets(
 ): Promise<{
   datasets: DatasetInfo[];
   reader: (key: string) => DatasetReader;
+  repo: (key: string) => DatasetRepo;
   close: () => Promise<void>;
 }> {
   const pools = new Map<string, Pool>();
@@ -60,7 +62,8 @@ export async function discoverDatasets(
     const datasets = buildRegistry(entries, env.PWDB_DEFAULT_VERSION);
     if (datasets.length === 0) warn('Nenhum Data set pwdb_* encontrado: confira o GRANT do usuário e a importação');
     const readers = new Map(datasets.map((d) => [d.key, mysqlDatasetReader(pools.get(d.database)!)]));
-    return { datasets, reader: (key) => readers.get(key)!, close: closeAll };
+    const repos = new Map(datasets.map((d) => [d.key, new DatasetRepo(pools.get(d.database)!)]));
+    return { datasets, reader: (key) => readers.get(key)!, repo: (key) => repos.get(key)!, close: closeAll };
   } catch (err) {
     await closeAll();
     throw err;

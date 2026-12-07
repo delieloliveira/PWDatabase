@@ -40,7 +40,39 @@ async function home() {
   return out;
 }
 
-const pages: Record<string, () => Promise<unknown>> = { home };
+async function html(query: string) {
+  return load(await (await fetch(`${PHP}/?ds=${DS}&${query}`)).text());
+}
+
+/** id do link (`…&id=123`) de um elemento. */
+function linkId(href: string | undefined): number | null {
+  const id = new URLSearchParams((href ?? '').split('?')[1]).get('id');
+  return id === null ? null : Number(id);
+}
+
+/** Uma página da lista de itens: ids da tabela em ordem, total do pager e a árvore (rótulo → contagem). */
+async function itemsPage(query: string) {
+  const $ = await html(`p=items&${query}`);
+  const ids = $('section.list table.grid tbody tr')
+    .map((_, tr) => linkId($(tr).find('a.item').attr('href')))
+    .get();
+  const pinfo = $('section.list .pager .pinfo').first().text();
+  const total = pinfo ? number(pinfo.split('·')[1] ?? '') : ids.length;
+  const tree = $('aside.tree > details')
+    .map((_, d) => ({ label: $(d).find('summary a').first().text(), count: number($(d).find('summary .n').first().text()) }))
+    .get();
+  return { ids, total, tree };
+}
+
+async function items() {
+  return {
+    weapons: await itemsPage('g=weapons'),
+    weaponsLvDescPage2: await itemsPage('g=weapons&sort=lv&dir=desc&pg=2'),
+    weaponMajorSub: await itemsPage('g=weapons&l=3&maj=13&sub=96&sort=name&dir=asc'),
+  };
+}
+
+const pages: Record<string, () => Promise<unknown>> = { home, items };
 const name = process.argv[2] ?? '';
 if (!pages[name]) throw new Error(`Página desconhecida: "${name}". Use uma de: ${Object.keys(pages).join(', ')}`);
 const target = join(here, 'reference', `${name}.${DS}.json`);

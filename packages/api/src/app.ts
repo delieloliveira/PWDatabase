@@ -5,10 +5,14 @@ import { jsonSchemaTransform, serializerCompiler, validatorCompiler } from 'fast
 import type { DatasetReader } from './datasets/reader.js';
 import type { DatasetInfo } from './datasets/registry.js';
 import { DatabaseError, NotFoundError, datasetRoutes } from './routes/datasets.routes.js';
+import { itemsRoutes } from './routes/items.routes.js';
+import type { DatasetRepo } from './repo/repo.js';
 
 export interface BuildAppOptions {
   datasets: DatasetInfo[];
   reader: (key: string) => DatasetReader;
+  /** Repositório de conteúdo do Data set (itens, busca, registros…). */
+  repo?: (key: string) => DatasetRepo;
   /** Log do Fastify; padrão: ligado. */
   logger?: boolean;
 }
@@ -50,5 +54,9 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   );
   await app.register(swaggerUi, { routePrefix: '/docs' });
   await app.register(datasetRoutes, { datasets: opts.datasets, reader: opts.reader });
+  if (opts.repo) {
+    const content = { datasets: opts.datasets, repo: opts.repo };
+    await app.register(itemsRoutes, content);
+  }
   return app;
 }
