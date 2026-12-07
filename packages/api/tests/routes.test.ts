@@ -114,3 +114,9 @@ test('OpenAPI publicado em /docs/json', async () => {
   expect(res.statusCode).toBe(200);
   expect(Object.keys(res.json().paths)).toEqual(expect.arrayContaining(['/datasets', '/{ds}/meta', '/{ds}/home']));
 });
+
+test('rota desconhecida da API responde no contrato de erros', async () => {
+  const res = await app.inject('/pw155/nada-aqui');
+  expect(res.statusCode).toBe(404);
+  expect(res.json()).toEqual({ code: 'NOT_FOUND', entity: 'route', id: '/pw155/nada-aqui' });
+});

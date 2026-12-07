@@ -45,6 +45,9 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
     },
     transform: jsonSchemaTransform,
   });
+  app.setNotFoundHandler((request, reply) =>
+    reply.code(404).send({ code: 'NOT_FOUND', entity: 'route', id: request.url.split('?')[0] })
+  );
   await app.register(swaggerUi, { routePrefix: '/docs' });
   await app.register(datasetRoutes, { datasets: opts.datasets, reader: opts.reader });
   return app;
