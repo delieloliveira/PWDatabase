@@ -1,0 +1,17 @@
+{
+  "name": "pwdb",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PW Database: site público e somente leitura com o conteúdo do cliente de Perfect World",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "pnpm --filter \"@pwdb/*\" run build",
+    "test": "pnpm --filter \"@pwdb/*\" run test",
+    "lint": "pnpm --filter \"@pwdb/*\" run lint",
+    "dev": "pnpm --parallel --filter \"@pwdb/*\" run dev",
+    "db:up": "docker compose -f docker-compose.dev.yml up -d db"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

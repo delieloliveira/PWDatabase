@@ -1,0 +1,27 @@
+# Banco de desenvolvimento: MariaDB igual ao do pacote PHP, exposto em 127.0.0.1:3307.
+#   pnpm db:up
+# A primeira subida importa o dump (alguns minutos). PWDB_SQL_DIR aponta para a pasta sql\ do pacote.
+# Para reimportar: docker compose -f docker-compose.dev.yml down -v && pnpm db:up
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --max-allowed-packet=64M
+    environment:
+      MARIADB_ROOT_PASSWORD: pwdb_root_local
+      MARIADB_DATABASE: pwdb_pw155
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./docker/00-user.sql:/docker-entrypoint-initdb.d/00-user.sql:ro
+      - ${PWDB_SQL_DIR:-../../Users/Deliel/Downloads/Database/sql}/pwdb_pw155.sql:/docker-entrypoint-initdb.d/10-pwdb_pw155.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+volumes:
+  dbdata:
