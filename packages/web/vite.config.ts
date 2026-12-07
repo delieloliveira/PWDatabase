@@ -11,6 +11,9 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': { target: process.env.VITE_API_TARGET ?? 'http://127.0.0.1:3001', rewrite: (path) => path.replace(/^\/api/, '') },
+      // Ícones e imagens de mapa: em produção o nginx serve do disco; em desenvolvimento, o site PHP do Docker.
+      '/icons': { target: process.env.VITE_ASSETS_TARGET ?? 'http://127.0.0.1:8080' },
+      '/mapimg': { target: process.env.VITE_ASSETS_TARGET ?? 'http://127.0.0.1:8080' },
     },
   },
   test: {

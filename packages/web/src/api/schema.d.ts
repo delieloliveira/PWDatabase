@@ -425,6 +425,7 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "item" | "monster" | "npc" | "recipe" | "resource" | "record";
                                 };
+                                addonList: number | null;
                                 pieces: {
                                     id: number;
                                     item: {
@@ -482,6 +483,7 @@ export interface paths {
                                 }[];
                             } | null;
                             addons: {
+                                addonList: number | null;
                                 counts: {
                                     n: number;
                                     prob: number;
@@ -742,6 +744,7 @@ export interface paths {
                             fields: {
                                 listName: string;
                                 total: number;
+                                addonList: number | null;
                                 rows: {
                                     field: string;
                                     /** @enum {string} */
@@ -1050,6 +1053,7 @@ export interface paths {
                                 text: string | null;
                             } | null;
                             addons: {
+                                addonList: number | null;
                                 counts: {
                                     n: number;
                                     prob: number;
@@ -1081,6 +1085,7 @@ export interface paths {
                                     /** @enum {string} */
                                     kind: "item" | "monster" | "npc" | "recipe" | "resource" | "record";
                                 };
+                                addonList: number | null;
                                 pieces: {
                                     id: number;
                                     item: {
@@ -1116,6 +1121,7 @@ export interface paths {
                             fields: {
                                 listName: string;
                                 total: number;
+                                addonList: number | null;
                                 rows: {
                                     field: string;
                                     /** @enum {string} */

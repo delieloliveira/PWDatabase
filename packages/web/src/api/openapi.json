@@ -890,6 +890,10 @@
                             ],
                             "additionalProperties": false
                           },
+                          "addonList": {
+                            "type": "integer",
+                            "nullable": true
+                          },
                           "pieces": {
                             "type": "array",
                             "items": {
@@ -970,6 +974,7 @@
                         },
                         "required": [
                           "set",
+                          "addonList",
                           "pieces",
                           "bonus"
                         ],
@@ -1171,6 +1176,10 @@
                     "addons": {
                       "type": "object",
                       "properties": {
+                        "addonList": {
+                          "type": "integer",
+                          "nullable": true
+                        },
                         "counts": {
                           "type": "array",
                           "items": {
@@ -1280,6 +1289,7 @@
                         }
                       },
                       "required": [
+                        "addonList",
                         "counts",
                         "groups",
                         "singles"
@@ -2398,6 +2408,10 @@
                         "total": {
                           "type": "integer"
                         },
+                        "addonList": {
+                          "type": "integer",
+                          "nullable": true
+                        },
                         "rows": {
                           "type": "array",
                           "items": {
@@ -2499,6 +2513,7 @@
                       "required": [
                         "listName",
                         "total",
+                        "addonList",
                         "rows"
                       ],
                       "additionalProperties": false
@@ -3186,6 +3201,10 @@
                         "addons": {
                           "type": "object",
                           "properties": {
+                            "addonList": {
+                              "type": "integer",
+                              "nullable": true
+                            },
                             "counts": {
                               "type": "array",
                               "items": {
@@ -3295,6 +3314,7 @@
                             }
                           },
                           "required": [
+                            "addonList",
                             "counts",
                             "groups",
                             "singles"
@@ -3341,6 +3361,10 @@
                                 "kind"
                               ],
                               "additionalProperties": false
+                            },
+                            "addonList": {
+                              "type": "integer",
+                              "nullable": true
                             },
                             "pieces": {
                               "type": "array",
@@ -3422,6 +3446,7 @@
                           },
                           "required": [
                             "set",
+                            "addonList",
                             "pieces",
                             "bonus"
                           ],
@@ -3510,6 +3535,10 @@
                             },
                             "total": {
                               "type": "integer"
+                            },
+                            "addonList": {
+                              "type": "integer",
+                              "nullable": true
                             },
                             "rows": {
                               "type": "array",
@@ -3612,6 +3641,7 @@
                           "required": [
                             "listName",
                             "total",
+                            "addonList",
                             "rows"
                           ],
                           "additionalProperties": false

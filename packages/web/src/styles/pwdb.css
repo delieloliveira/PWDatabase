@@ -25,3 +25,23 @@
 th[aria-sort] .sort-link { color: var(--color-accent); }
 .item-link { display: inline-flex; align-items: center; gap: 6px; }
 .item-link .item-name-tip { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+
+/* Detalhe do item: tooltip ao lado das abas */
+.item-head { display: grid; grid-template-columns: minmax(280px, 420px) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 20px; }
+@media (max-width: 1000px) { .item-head { grid-template-columns: 1fr; } }
+.item-title { display: flex; gap: 12px; align-items: center; }
+.item-title h1 { margin: 0; font-size: 20px; padding: 2px 8px; }
+.item-tooltip .sheet-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.class-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.class-chips .is-off { opacity: 0.45; }
+.item-chip-list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.set-view .is-current .item-name-tip { outline: 2px solid var(--color-accent); }
+.recipe-block { padding: 8px 0; border-top: 1px solid var(--color-divider); }
+.recipe-block h3 { margin: 0 0 6px; font-size: 15px; }
+.npc-list { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.npc-where .where { margin-left: 4px; }
+.plain-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.fields-table th { font-weight: 400; color: var(--color-neutral-700); white-space: nowrap; }
+.panel-card { margin-bottom: 16px; }
+.where { font-size: 13px; }
+.table.compact td, .table.compact th { padding-top: 4px; padding-bottom: 4px; }

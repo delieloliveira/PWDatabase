@@ -33,6 +33,7 @@ export async function addonsWithText(repo: DatasetRepo, v: Map<string, FieldValu
   if (!layout) return null;
   const texts = await repo.addonTexts(layout.ids);
   return {
+    addonList: await repo.listIdx('EQUIPMENT_ADDON'),
     counts: layout.counts,
     groups: layout.groups.map((g) => ({
       kind: g.kind,
@@ -51,6 +52,7 @@ export async function setInfo(repo: DatasetRepo, set: RecordRef, v: Map<string, 
   const texts = await repo.addonTexts(layout.bonus.flatMap((b) => b.addonIds));
   return {
     set,
+    addonList: await repo.listIdx('EQUIPMENT_ADDON'),
     pieces: layout.pieces.map((id) => ({ id, item: itemRef(items.get(id)) })),
     bonus: layout.bonus.map((b) => ({ pieces: b.pieces, addons: b.addonIds.map((id) => ({ id, text: texts.get(id) ?? null })) })),
   };
@@ -89,6 +91,7 @@ export async function itemDetail(repo: DatasetRepo, id: number): Promise<ItemDet
     sell: await repo.listIdx('NPC_SELL_SERVICE'),
     npc: await repo.listIdx('NPC_ESSENCE'),
     suite: await repo.listIdx('SUITE_ESSENCE'),
+    addon: await repo.listIdx('EQUIPMENT_ADDON'),
   };
 
   const types = new Map<string, string>();
@@ -368,6 +371,6 @@ export async function itemDetail(repo: DatasetRepo, id: number): Promise<ItemDet
     decomposesInto: decompInto.map((r) => mat(r, 'target')),
     obtainedByDecomposing: { total: X('decompose').length, rows: X('decompose').slice(0, 200).map((r) => mat(r, 'src_id')) },
     toolFor: await Promise.all(X('mine_tool').map((r) => ref(Number(r.src_list), Number(r.src_id), mines.get(Number(r.src_id))?.name))),
-    fields: rec ? await fieldsTable(repo, li, v) : { listName: listInfo?.name ?? '', total: 0, rows: [] },
+    fields: rec ? await fieldsTable(repo, li, v) : { listName: listInfo?.name ?? '', total: 0, addonList: L.addon, rows: [] },
   };
 }

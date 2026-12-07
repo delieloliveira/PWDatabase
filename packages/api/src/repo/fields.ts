@@ -13,7 +13,7 @@ export type FieldsRow = {
   addon?: AddonRef;
   item?: ItemRef;
 };
-export type FieldsTable = { listName: string; total: number; rows: FieldsRow[] };
+export type FieldsTable = { listName: string; total: number; addonList: number | null; rows: FieldsRow[] };
 
 /**
  * Todos os campos de um registro, como a tabela "All fields" do PHP (render_fields): esconde 0, 0.0, '' e
@@ -51,5 +51,5 @@ export async function fieldsTable(repo: DatasetRepo, list: number, values: Map<s
       rows.push({ field, kind: typeof val === 'number' ? 'number' : 'text', value: typeof val === 'number' ? val : String(val) });
     }
   }
-  return { listName: info?.name ?? '', total: values.size, rows };
+  return { listName: info?.name ?? '', total: values.size, addonList: await repo.listIdx('EQUIPMENT_ADDON'), rows };
 }

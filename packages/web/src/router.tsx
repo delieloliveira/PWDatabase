@@ -7,6 +7,9 @@ import { activateLocale, localeFromParam } from './i18n/locales';
 import { Shell } from './layout/Shell';
 import { HomeScreen } from './screens/HomeScreen';
 import { ItemsScreen } from './screens/ItemsScreen';
+import { ItemScreen } from './screens/ItemScreen';
+import { RecordScreen } from './screens/RecordScreen';
+import { SearchScreen } from './screens/SearchScreen';
 import { ErrorScreen, NoDatasetsScreen } from './screens/ErrorScreen';
 import { NotFoundScreen } from './screens/NotFoundScreen';
 import { PlaceholderScreen } from './screens/PlaceholderScreen';
@@ -83,15 +86,16 @@ const itemsRoute = createRoute({
   validateSearch: (search) => ItemsSearchSchema.parse(search),
   component: ItemsScreen,
 });
-const itemRoute = createRoute({ getParentRoute: () => versionRoute, path: 'itens/$id', component: PlaceholderScreen });
-const recordRoute = createRoute({ getParentRoute: () => versionRoute, path: 'registros/$list/$id', component: PlaceholderScreen });
+const itemRoute = createRoute({ getParentRoute: () => versionRoute, path: 'itens/$id', component: ItemScreen });
+const recordRoute = createRoute({ getParentRoute: () => versionRoute, path: 'registros/$list/$id', component: RecordScreen });
 
-const SearchSchema = z.object({ q: z.string().catch(''), ...Paging });
+// o roteador lê ?q=12 como número: vira texto de novo
+const SearchSchema = z.object({ q: z.union([z.string(), z.number()]).transform(String).catch(''), ...Paging });
 const searchRoute = createRoute({
   getParentRoute: () => versionRoute,
   path: 'busca',
   validateSearch: (search) => SearchSchema.parse(search),
-  component: PlaceholderScreen,
+  component: SearchScreen,
 });
 
 export const routeTree = rootRoute.addChildren([

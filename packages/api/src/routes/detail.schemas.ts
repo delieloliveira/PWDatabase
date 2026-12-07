@@ -7,6 +7,8 @@ const prob = z.number().nullable();
 export const FieldsTableSchema = z.object({
   listName: z.string(),
   total: int,
+  /** Índice da lista EQUIPMENT_ADDON, para ligar os addons à página do registro. */
+  addonList: int.nullable(),
   rows: z.array(
     z.object({
       field: z.string(),
@@ -20,6 +22,7 @@ export const FieldsTableSchema = z.object({
 });
 
 export const AddonsSchema = z.object({
+  addonList: int.nullable(),
   counts: z.array(z.object({ n: int, prob: z.number() })),
   groups: z.array(
     z.object({
@@ -35,6 +38,7 @@ export const AddonsSchema = z.object({
 
 export const SetSchema = z.object({
   set: RecordRefSchema,
+  addonList: int.nullable(),
   pieces: z.array(z.object({ id: int, item: ItemRefSchema.nullable() })),
   bonus: z.array(z.object({ pieces: int, addons: z.array(AddonRefSchema) })),
 });

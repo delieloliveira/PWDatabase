@@ -1,0 +1,36 @@
+import { useQuery } from '@tanstack/react-query';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { classesQuery } from '../api/client';
+import { className } from '../i18n/domain';
+import { useVersion } from '../layout/useVersion';
+
+/** "Usado por": as classes que podem usar acesas, as outras apagadas; um chip só quando todas podem. */
+export function ClassChips({ classes }: { classes: { all: boolean; ids: number[] } }) {
+  const { i18n } = useLingui();
+  const { ds } = useVersion();
+  const all = useQuery(classesQuery(ds)).data ?? [];
+  if (classes.all) {
+    return (
+      <span className="tag tag-accent">
+        <Trans>Todas as classes</Trans>
+      </span>
+    );
+  }
+  if (classes.ids.length === 0) {
+    return (
+      <span className="muted">
+        <Trans>nenhuma</Trans>
+      </span>
+    );
+  }
+  const on = new Set(classes.ids);
+  return (
+    <span className="class-chips">
+      {all.map((c) => (
+        <span key={c.id} className={`tag ${on.has(c.id) ? 'tag-accent is-on' : 'tag-neutral is-off'}`}>
+          {className(i18n, c.id, c.dbName)}
+        </span>
+      ))}
+    </span>
+  );
+}
