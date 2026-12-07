@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pseudo\n"
 
+#: src/ui/ItemLink.tsx
+msgid "(sem nome)"
+msgstr ""
+
 #. placeholder {0}: g.count
 #. placeholder {1}: n(g.count)
 #. placeholder {2}: n(g.count)
@@ -56,13 +60,47 @@ msgstr ""
 msgid "{0, plural, one {{1} recurso} other {{2} recursos}}"
 msgstr ""
 
+#: src/screens/ItemsScreen.tsx
+msgid "{crumb} · PW Database"
+msgstr ""
+
 #: src/screens/HomeScreen.tsx
 msgid "{title} · PW Database"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
+msgid "list.DECORATION_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
 msgid "group.accessories"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.EQUIPMENT_ADDON"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.QUIVER_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.8"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.WEAPON_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ARMOR_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -73,6 +111,31 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.weapons"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.6"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.WINGMANWING_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.5"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.4"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.REFINE_TICKET_ESSENCE"
 msgstr ""
 
 #: src/screens/HomeScreen.tsx
@@ -91,8 +154,23 @@ msgstr ""
 msgid "Buscar no banco de dados"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.PET_FOOD_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.SUITE_ESSENCE"
+msgstr ""
+
 #: src/layout/Shell.tsx
 msgid "Conteúdo do jogo disponível só em português."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.TASKDICE_ESSENCE"
 msgstr ""
 
 #: src/layout/Footer.tsx
@@ -105,7 +183,27 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
+msgid "list.GOBLIN_EQUIP_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FIREWORKS_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.STONE_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
 msgid "group.gems"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.GOBLIN_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -113,8 +211,26 @@ msgstr ""
 msgid "group.genies"
 msgstr ""
 
+#: src/screens/ItemsScreen.tsx
+msgid "Grade"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.0"
+msgstr ""
+
+#: src/screens/ItemsScreen.tsx
+msgid "ID"
+msgstr ""
+
 #: src/layout/Footer.tsx
 msgid "importado em {importedAt}"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.TASKMATTER_ESSENCE"
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -128,7 +244,22 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
+msgid "list.SKILLTOME_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
 msgid "group.books"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.NPC_SELL_SERVICE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.1"
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -146,6 +277,21 @@ msgstr ""
 msgid "group.materials"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MATERIAL_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.9"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MONSTER_ESSENCE"
+msgstr ""
+
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Monstros"
@@ -158,11 +304,25 @@ msgstr ""
 
 #: src/screens/ErrorScreen.tsx
 #: src/screens/HomeScreen.tsx
+#: src/screens/ItemsScreen.tsx
 msgid "Não foi possível carregar os dados. Tente de novo em alguns instantes."
 msgstr ""
 
 #: src/screens/ErrorScreen.tsx
 msgid "Nenhuma versão do jogo disponível no momento."
+msgstr ""
+
+#: src/screens/ItemsScreen.tsx
+msgid "Nível"
+msgstr ""
+
+#: src/screens/ItemsScreen.tsx
+msgid "Nome"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.NPC_ESSENCE"
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -175,13 +335,58 @@ msgstr ""
 msgid "group.other"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.PET_EGG_ESSENCE"
+msgstr ""
+
+#: src/ui/Pager.tsx
+msgid "página {page} de {pages} · {totalText} no total"
+msgstr ""
+
+#: src/ui/Pager.tsx
+msgid "Página anterior"
+msgstr ""
+
 #: src/screens/NotFoundScreen.tsx
 msgid "Página não encontrada"
+msgstr ""
+
+#: src/ui/Pager.tsx
+msgid "Paginação"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ELEMENT_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MEDICINE_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.potions"
+msgstr ""
+
+#: src/ui/Pager.tsx
+msgid "Primeira página"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.PROJECTILE_ESSENCE"
+msgstr ""
+
+#: src/ui/Pager.tsx
+msgid "Próxima página"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.2"
 msgstr ""
 
 #: src/layout/BrandMark.tsx
@@ -193,14 +398,34 @@ msgstr ""
 msgid "Quests"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.RECIPE_ESSENCE"
+msgstr ""
+
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Receitas"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MINE_ESSENCE"
+msgstr ""
+
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Recursos"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.10"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.7"
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -215,13 +440,54 @@ msgstr ""
 msgid "Tentar de novo"
 msgstr ""
 
+#: src/screens/ItemsScreen.tsx
+msgid "Tipo"
+msgstr ""
+
+#: src/screens/ItemsScreen.tsx
+msgid "Tipos de item"
+msgstr ""
+
+#: src/screens/ItemsScreen.tsx
+msgid "Todos: {groupName}"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.BIBLE_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.11"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FASHION_ESSENCE"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.fashion"
 msgstr ""
 
+#: src/ui/Pager.tsx
+msgid "Última página"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.3"
+msgstr ""
+
 #: src/layout/Shell.tsx
 msgid "Versão"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FLYSWORD_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id

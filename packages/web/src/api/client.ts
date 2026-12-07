@@ -46,3 +46,43 @@ export const metaQuery = (ds: string) =>
 
 export const homeQuery = (ds: string) =>
   queryOptions({ queryKey: ['home', ds], queryFn: () => unwrap(api.GET('/{ds}/home', { params: { path: { ds } } })) });
+
+export type ItemTree = Ok<'/{ds}/items/tree'>;
+export type ItemsPage = Ok<'/{ds}/items'>;
+export type ItemDetail = Ok<'/{ds}/items/{id}'>;
+export type SearchResult = Ok<'/{ds}/search'>;
+export type RecordPage = Ok<'/{ds}/records/{list}/{id}'>;
+export type ItemRef = { id: number; name: string; icon: number; color: number };
+export type RecordRef = ItemDetail['toolFor'][number];
+export type QuestRef = ItemDetail['questRewards']['rows'][number]['quest'];
+export type Where = ItemDetail['droppedBy']['rows'][number]['where'];
+export type FieldsTable = ItemDetail['fields'];
+
+export type ItemsQuery = { g: string; l?: number; maj?: number; sub?: number; page?: number; sort?: string; dir?: 'asc' | 'desc' };
+
+export const classesQuery = (ds: string) =>
+  queryOptions({ queryKey: ['classes', ds], queryFn: () => unwrap(api.GET('/{ds}/classes', { params: { path: { ds } } })), staleTime: Infinity });
+
+export const treeQuery = (ds: string, g: string) =>
+  queryOptions({ queryKey: ['tree', ds, g], queryFn: () => unwrap(api.GET('/{ds}/items/tree', { params: { path: { ds }, query: { g } } })) });
+
+export const itemsQuery = (ds: string, q: ItemsQuery) =>
+  queryOptions({
+    queryKey: ['items', ds, q],
+    queryFn: () => unwrap(api.GET('/{ds}/items', { params: { path: { ds }, query: { page: 1, dir: 'asc', ...q } } })),
+  });
+
+export const itemQuery = (ds: string, id: number) =>
+  queryOptions({ queryKey: ['item', ds, id], queryFn: () => unwrap(api.GET('/{ds}/items/{id}', { params: { path: { ds, id } } })) });
+
+export const searchQuery = (ds: string, q: { q: string; page?: number; sort?: string; dir?: 'asc' | 'desc' }) =>
+  queryOptions({
+    queryKey: ['search', ds, q],
+    queryFn: () => unwrap(api.GET('/{ds}/search', { params: { path: { ds }, query: { page: 1, dir: 'asc', ...q } } })),
+  });
+
+export const recordQuery = (ds: string, list: number, id: number) =>
+  queryOptions({
+    queryKey: ['record', ds, list, id],
+    queryFn: () => unwrap(api.GET('/{ds}/records/{list}/{id}', { params: { path: { ds, list, id } } })),
+  });

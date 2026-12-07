@@ -7,8 +7,8 @@ test('/ redireciona para a Versão padrão', async () => {
   expect(await screen.findByRole('heading', { level: 1, name: 'PW 1.5.5' })).toBeInTheDocument();
 });
 
-test('/pw155/itens mostra a tela de itens, não a home', async () => {
-  renderAt('/pw155/itens');
+test('/pw155/monstros mostra a seção, não a home (prefixo opcional sem ambiguidade)', async () => {
+  renderAt('/pw155/monstros');
   expect(await screen.findByText('Em construção')).toBeInTheDocument();
   expect(screen.queryByRole('heading', { level: 1, name: 'PW 1.5.5' })).toBeNull();
 });

@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pt-BR\n"
 
+#: src/ui/ItemLink.tsx
+msgid "(sem nome)"
+msgstr "(sem nome)"
+
 #. placeholder {0}: g.count
 #. placeholder {1}: n(g.count)
 #. placeholder {2}: n(g.count)
@@ -56,14 +60,48 @@ msgstr "{0, plural, one {{1} receita} other {{2} receitas}}"
 msgid "{0, plural, one {{1} recurso} other {{2} recursos}}"
 msgstr "{0, plural, one {{1} recurso} other {{2} recursos}}"
 
+#: src/screens/ItemsScreen.tsx
+msgid "{crumb} · PW Database"
+msgstr "{crumb} · PW Database"
+
 #: src/screens/HomeScreen.tsx
 msgid "{title} · PW Database"
 msgstr "{title} · PW Database"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
+msgid "list.DECORATION_ESSENCE"
+msgstr "Acessório"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
 msgid "group.accessories"
 msgstr "Acessórios"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.EQUIPMENT_ADDON"
+msgstr "Addon"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.QUIVER_ESSENCE"
+msgstr "Aljava"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.8"
+msgstr "Arcano"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.WEAPON_ESSENCE"
+msgstr "Arma"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ARMOR_ESSENCE"
+msgstr "Armadura"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -74,6 +112,31 @@ msgstr "Armaduras"
 #: src/i18n/domain.ts
 msgid "group.weapons"
 msgstr "Armas"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.6"
+msgstr "Arqueiro"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.WINGMANWING_ESSENCE"
+msgstr "Asas"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.5"
+msgstr "Assassino"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.4"
+msgstr "Bárbaro"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.REFINE_TICKET_ESSENCE"
+msgstr "Bilhete de Refino"
 
 #: src/screens/HomeScreen.tsx
 msgid "Buscar"
@@ -91,9 +154,24 @@ msgstr "Buscar itens, monstros, NPCs, quests ou ID"
 msgid "Buscar no banco de dados"
 msgstr "Buscar no banco de dados"
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.PET_FOOD_ESSENCE"
+msgstr "Comida de Mascote"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.SUITE_ESSENCE"
+msgstr "Conjunto"
+
 #: src/layout/Shell.tsx
 msgid "Conteúdo do jogo disponível só em português."
 msgstr "Conteúdo do jogo disponível só em português."
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.TASKDICE_ESSENCE"
+msgstr "Dado de Quest"
 
 #: src/layout/Footer.tsx
 msgid "elements.data v{elementsVersion}"
@@ -105,17 +183,55 @@ msgstr "Em construção"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
+msgid "list.GOBLIN_EQUIP_ESSENCE"
+msgstr "Equipamento de Gênio"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FIREWORKS_ESSENCE"
+msgstr "Fogos de Artifício"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.STONE_ESSENCE"
+msgstr "Fragmento"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
 msgid "group.gems"
 msgstr "Fragmentos e Pedras"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.GOBLIN_ESSENCE"
+msgstr "Gênio"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.genies"
 msgstr "Gênios"
 
+#: src/screens/ItemsScreen.tsx
+msgid "Grade"
+msgstr "Grade"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.0"
+msgstr "Guerreiro"
+
+#: src/screens/ItemsScreen.tsx
+msgid "ID"
+msgstr "ID"
+
 #: src/layout/Footer.tsx
 msgid "importado em {importedAt}"
 msgstr "importado em {importedAt}"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.TASKMATTER_ESSENCE"
+msgstr "Item de Quest"
 
 #: src/layout/Shell.tsx
 msgid "Itens"
@@ -128,8 +244,23 @@ msgstr "Itens de Quest"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
+msgid "list.SKILLTOME_ESSENCE"
+msgstr "Livro de Habilidade"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
 msgid "group.books"
 msgstr "Livros de Habilidade e Tomos"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.NPC_SELL_SERVICE"
+msgstr "Loja de NPC"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.1"
+msgstr "Mago"
 
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
@@ -146,6 +277,21 @@ msgstr "Mascotes"
 msgid "group.materials"
 msgstr "Materiais"
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MATERIAL_ESSENCE"
+msgstr "Material"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.9"
+msgstr "Místico"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MONSTER_ESSENCE"
+msgstr "Monstro"
+
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Monstros"
@@ -158,12 +304,26 @@ msgstr "Munição"
 
 #: src/screens/ErrorScreen.tsx
 #: src/screens/HomeScreen.tsx
+#: src/screens/ItemsScreen.tsx
 msgid "Não foi possível carregar os dados. Tente de novo em alguns instantes."
 msgstr "Não foi possível carregar os dados. Tente de novo em alguns instantes."
 
 #: src/screens/ErrorScreen.tsx
 msgid "Nenhuma versão do jogo disponível no momento."
 msgstr "Nenhuma versão do jogo disponível no momento."
+
+#: src/screens/ItemsScreen.tsx
+msgid "Nível"
+msgstr "Nível"
+
+#: src/screens/ItemsScreen.tsx
+msgid "Nome"
+msgstr "Nome"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.NPC_ESSENCE"
+msgstr "NPC"
 
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
@@ -175,14 +335,59 @@ msgstr "NPCs"
 msgid "group.other"
 msgstr "Outros"
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.PET_EGG_ESSENCE"
+msgstr "Ovo de Mascote"
+
+#: src/ui/Pager.tsx
+msgid "página {page} de {pages} · {totalText} no total"
+msgstr "página {page} de {pages} · {totalText} no total"
+
+#: src/ui/Pager.tsx
+msgid "Página anterior"
+msgstr "Página anterior"
+
 #: src/screens/NotFoundScreen.tsx
 msgid "Página não encontrada"
 msgstr "Página não encontrada"
+
+#: src/ui/Pager.tsx
+msgid "Paginação"
+msgstr "Paginação"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ELEMENT_ESSENCE"
+msgstr "Pedra de Refino"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MEDICINE_ESSENCE"
+msgstr "Poção"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.potions"
 msgstr "Poções e Talismãs"
+
+#: src/ui/Pager.tsx
+msgid "Primeira página"
+msgstr "Primeira página"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.PROJECTILE_ESSENCE"
+msgstr "Projétil"
+
+#: src/ui/Pager.tsx
+msgid "Próxima página"
+msgstr "Próxima página"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.2"
+msgstr "Psíquico"
 
 #: src/layout/BrandMark.tsx
 msgid "PW Database"
@@ -193,15 +398,35 @@ msgstr "PW Database"
 msgid "Quests"
 msgstr "Quests"
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.RECIPE_ESSENCE"
+msgstr "Receita"
+
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Receitas"
 msgstr "Receitas"
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MINE_ESSENCE"
+msgstr "Recurso"
+
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Recursos"
 msgstr "Recursos"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.10"
+msgstr "Retalhador"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.7"
+msgstr "Sacerdote"
 
 #: src/layout/Shell.tsx
 msgid "Seções"
@@ -215,14 +440,55 @@ msgstr "tasks.data v{tasksVersion}"
 msgid "Tentar de novo"
 msgstr "Tentar de novo"
 
+#: src/screens/ItemsScreen.tsx
+msgid "Tipo"
+msgstr "Tipo"
+
+#: src/screens/ItemsScreen.tsx
+msgid "Tipos de item"
+msgstr "Tipos de item"
+
+#: src/screens/ItemsScreen.tsx
+msgid "Todos: {groupName}"
+msgstr "Todos: {groupName}"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.BIBLE_ESSENCE"
+msgstr "Tomo"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.11"
+msgstr "Tormentador"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FASHION_ESSENCE"
+msgstr "Traje"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.fashion"
 msgstr "Trajes"
 
+#: src/ui/Pager.tsx
+msgid "Última página"
+msgstr "Última página"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "class.3"
+msgstr "Venomante"
+
 #: src/layout/Shell.tsx
 msgid "Versão"
 msgstr "Versão"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FLYSWORD_ESSENCE"
+msgstr "Voador"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts

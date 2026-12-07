@@ -6,6 +6,7 @@ import { defaultVersion, resolveDataset } from './datasets/resolveDataset';
 import { activateLocale, localeFromParam } from './i18n/locales';
 import { Shell } from './layout/Shell';
 import { HomeScreen } from './screens/HomeScreen';
+import { ItemsScreen } from './screens/ItemsScreen';
 import { ErrorScreen, NoDatasetsScreen } from './screens/ErrorScreen';
 import { NotFoundScreen } from './screens/NotFoundScreen';
 import { PlaceholderScreen } from './screens/PlaceholderScreen';
@@ -54,21 +55,38 @@ export const versionRoute = createRoute({
 
 const homeRoute = createRoute({ getParentRoute: () => versionRoute, path: '/', component: HomeScreen });
 
-const SECTIONS = ['itens', 'monstros', 'npcs', 'recursos', 'receitas', 'quests', 'mapas'] as const;
-const sectionRoutes = SECTIONS.filter((path) => path !== 'itens').map((path) =>
-  createRoute({ getParentRoute: () => versionRoute, path, component: PlaceholderScreen })
-);
+const SECTIONS = ['monstros', 'npcs', 'recursos', 'receitas', 'quests', 'mapas'] as const;
+const sectionRoutes = SECTIONS.map((path) => createRoute({ getParentRoute: () => versionRoute, path, component: PlaceholderScreen }));
 
-// Grupo escolhido na home (?g=weapons); os outros filtros chegam na fase 3.
-const ItemsSearchSchema = z.object({ g: z.string().optional().catch(undefined) });
+// Páginas de detalhe que chegam nas fases 4 e 5: por enquanto "Em construção".
+const detailRoutes = [
+  createRoute({ getParentRoute: () => versionRoute, path: 'monstros/$id', component: PlaceholderScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'npcs/$id', component: PlaceholderScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'recursos/$id', component: PlaceholderScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'receitas/$id', component: PlaceholderScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'quests/$id', component: PlaceholderScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'mapas/$path', component: PlaceholderScreen }),
+] as const;
+
+const optionalInt = z.coerce.number().int().optional().catch(undefined);
+/** Paginação e ordenação de qualquer lista: tudo na URL; página 1 e ordem padrão ficam fora dela. */
+const Paging = {
+  page: z.coerce.number().int().min(1).optional().catch(undefined),
+  sort: z.string().max(32).optional().catch(undefined),
+  dir: z.enum(['asc', 'desc']).optional().catch(undefined),
+};
+
+const ItemsSearchSchema = z.object({ g: z.string().optional().catch(undefined), l: optionalInt, maj: optionalInt, sub: optionalInt, ...Paging });
 const itemsRoute = createRoute({
   getParentRoute: () => versionRoute,
   path: 'itens',
   validateSearch: (search) => ItemsSearchSchema.parse(search),
-  component: PlaceholderScreen,
+  component: ItemsScreen,
 });
+const itemRoute = createRoute({ getParentRoute: () => versionRoute, path: 'itens/$id', component: PlaceholderScreen });
+const recordRoute = createRoute({ getParentRoute: () => versionRoute, path: 'registros/$list/$id', component: PlaceholderScreen });
 
-const SearchSchema = z.object({ q: z.string().catch('') });
+const SearchSchema = z.object({ q: z.string().catch(''), ...Paging });
 const searchRoute = createRoute({
   getParentRoute: () => versionRoute,
   path: 'busca',
@@ -78,5 +96,5 @@ const searchRoute = createRoute({
 
 export const routeTree = rootRoute.addChildren([
   indexRoute,
-  versionRoute.addChildren([homeRoute, itemsRoute, ...sectionRoutes, searchRoute]),
+  versionRoute.addChildren([homeRoute, itemsRoute, itemRoute, recordRoute, ...sectionRoutes, ...detailRoutes, searchRoute]),
 ]);
