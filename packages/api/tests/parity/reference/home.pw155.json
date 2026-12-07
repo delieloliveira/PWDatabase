@@ -1,0 +1,66 @@
+{
+  "groups": [
+    {
+      "label": "Weapons",
+      "count": 2611
+    },
+    {
+      "label": "Armor",
+      "count": 2515
+    },
+    {
+      "label": "Accessories",
+      "count": 965
+    },
+    {
+      "label": "Fashion",
+      "count": 2816
+    },
+    {
+      "label": "Flyers & Wings",
+      "count": 1053
+    },
+    {
+      "label": "Potions & Charms",
+      "count": 255
+    },
+    {
+      "label": "Materials",
+      "count": 1057
+    },
+    {
+      "label": "Shards & Stones",
+      "count": 435
+    },
+    {
+      "label": "Ammo",
+      "count": 75
+    },
+    {
+      "label": "Skill Books & Tomes",
+      "count": 1532
+    },
+    {
+      "label": "Pets",
+      "count": 821
+    },
+    {
+      "label": "Genies",
+      "count": 386
+    },
+    {
+      "label": "Quest Items",
+      "count": 9095
+    },
+    {
+      "label": "Other",
+      "count": 1097
+    }
+  ],
+  "quests": 13951,
+  "monsters": 7746,
+  "npcs": 4491,
+  "resources": 1520,
+  "recipes": 7676,
+  "maps": 70
+}
