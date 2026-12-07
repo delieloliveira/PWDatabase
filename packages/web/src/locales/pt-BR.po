@@ -22,6 +22,10 @@ msgstr "Armaduras"
 msgid "group.weapons"
 msgstr "Armas"
 
+#: src/screens/PlaceholderScreen.tsx
+msgid "Em construção"
+msgstr "Em construção"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.gems"
@@ -62,6 +66,10 @@ msgstr "Munição"
 msgid "group.other"
 msgstr "Outros"
 
+#: src/screens/NotFoundScreen.tsx
+msgid "Página não encontrada"
+msgstr "Página não encontrada"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.potions"
@@ -76,3 +84,7 @@ msgstr "Trajes"
 #: src/i18n/domain.ts
 msgid "group.flyers"
 msgstr "Voadores e Asas"
+
+#: src/screens/NotFoundScreen.tsx
+msgid "Voltar para o início"
+msgstr "Voltar para o início"
