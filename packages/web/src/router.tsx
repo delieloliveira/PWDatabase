@@ -6,6 +6,7 @@ import { defaultVersion, resolveDataset } from './datasets/resolveDataset';
 import { activateLocale, localeFromParam } from './i18n/locales';
 import { Shell } from './layout/Shell';
 import { HomeScreen } from './screens/HomeScreen';
+import { ErrorScreen, NoDatasetsScreen } from './screens/ErrorScreen';
 import { NotFoundScreen } from './screens/NotFoundScreen';
 import { PlaceholderScreen } from './screens/PlaceholderScreen';
 
@@ -16,6 +17,7 @@ export interface RouterContext {
 const rootRoute = createRootRouteWithContext<RouterContext>()({
   component: Outlet,
   notFoundComponent: NotFoundScreen,
+  errorComponent: ErrorScreen,
 });
 
 const indexRoute = createRoute({
@@ -23,8 +25,11 @@ const indexRoute = createRoute({
   path: '/',
   beforeLoad: async ({ context }) => {
     const datasets = await context.queryClient.ensureQueryData(datasetsQuery);
+    // Sem nenhum Data set não há para onde ir: a tela avisa (redirecionar para '' voltaria para cá).
+    if (datasets.length === 0) return;
     throw redirect({ to: '/{-$lang}/$version', params: { version: defaultVersion(datasets) } });
   },
+  component: NoDatasetsScreen,
 });
 
 /** Layout de uma Versão: valida o idioma do prefixo e a Versão, e escolhe o Data set. */

@@ -156,8 +156,13 @@ msgstr ""
 msgid "group.ammo"
 msgstr ""
 
+#: src/screens/ErrorScreen.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Não foi possível carregar os dados. Tente de novo em alguns instantes."
+msgstr ""
+
+#: src/screens/ErrorScreen.tsx
+msgid "Nenhuma versão do jogo disponível no momento."
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -204,6 +209,10 @@ msgstr ""
 
 #: src/layout/Footer.tsx
 msgid "tasks.data v{tasksVersion}"
+msgstr ""
+
+#: src/screens/ErrorScreen.tsx
+msgid "Tentar de novo"
 msgstr ""
 
 #. js-lingui-explicit-id
