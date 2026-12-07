@@ -1,0 +1,164 @@
+{
+    "natural": true,
+    "sorts": [
+        {
+            "sort": "",
+            "dir": "",
+            "sql": "DEFAULT"
+        },
+        {
+            "sort": "name",
+            "dir": "asc",
+            "sql": "(COALESCE(REGEXP_REPLACE(name, '^[[:space:]　]+|[[:space:]　]+$', ''), '') = ''), natural_sort_key(REGEXP_REPLACE(name, '^[[:space:]　]+|[[:space:]　]+$', '')), name, id"
+        },
+        {
+            "sort": "name",
+            "dir": "desc",
+            "sql": "(COALESCE(REGEXP_REPLACE(name, '^[[:space:]　]+|[[:space:]　]+$', ''), '') = ''), natural_sort_key(REGEXP_REPLACE(name, '^[[:space:]　]+|[[:space:]　]+$', '')) DESC, name, id"
+        },
+        {
+            "sort": "type",
+            "dir": "asc",
+            "sql": "natural_sort_key(COALESCE((SELECT t.name FROM type_name t WHERE t.list = item.list AND t.kind = 'sub' AND t.id = item.sub),\n                                  (SELECT l.label FROM el_list l WHERE l.idx = item.list))), name, id"
+        },
+        {
+            "sort": "lv",
+            "dir": "desc",
+            "sql": "(req_level IS NULL), req_level DESC, name, id"
+        },
+        {
+            "sort": "grade",
+            "dir": "x",
+            "sql": "(grade IS NULL), grade, name, id"
+        },
+        {
+            "sort": "id",
+            "dir": "asc",
+            "sql": "id, name, id"
+        },
+        {
+            "sort": "multi",
+            "dir": "desc",
+            "sql": "a DESC, b DESC, name, id"
+        },
+        {
+            "sort": "bogus",
+            "dir": "asc",
+            "sql": "DEFAULT"
+        }
+    ],
+    "classRows": [
+        {
+            "name": "Guerreiro",
+            "classId": 0
+        },
+        {
+            "name": "Mago",
+            "classId": 1
+        },
+        {
+            "name": "Espiritualista",
+            "classId": 2
+        },
+        {
+            "name": "Feiticeira",
+            "classId": 3
+        },
+        {
+            "name": "Barbaro",
+            "classId": 4
+        },
+        {
+            "name": "Mercenário",
+            "classId": 5
+        },
+        {
+            "name": "Arqueiro",
+            "classId": 6
+        },
+        {
+            "name": "Sacerdote",
+            "classId": 7
+        },
+        {
+            "name": "Arcano",
+            "classId": 8
+        },
+        {
+            "name": "Mistico",
+            "classId": 9
+        },
+        {
+            "name": "Retalhador",
+            "classId": 10
+        },
+        {
+            "name": "Tormentador",
+            "classId": 11
+        }
+    ],
+    "classNames": [
+        "Blademaster",
+        "Wizard",
+        "Psychic",
+        "Venomancer",
+        "Barbarian",
+        "Assassin",
+        "Archer",
+        "Cleric",
+        "Seeker",
+        "Mystic",
+        "Duskblade",
+        "Stormbringer"
+    ],
+    "chips": [
+        {
+            "mask": 0,
+            "all": false,
+            "none": true,
+            "on": 0
+        },
+        {
+            "mask": 1,
+            "all": false,
+            "none": false,
+            "on": 1
+        },
+        {
+            "mask": 3,
+            "all": false,
+            "none": false,
+            "on": 2
+        },
+        {
+            "mask": 2047,
+            "all": false,
+            "none": false,
+            "on": 11
+        },
+        {
+            "mask": 4095,
+            "all": true,
+            "none": false,
+            "on": 1
+        },
+        {
+            "mask": 2048,
+            "all": false,
+            "none": false,
+            "on": 1
+        },
+        {
+            "mask": 1048576,
+            "all": false,
+            "none": true,
+            "on": 0
+        },
+        {
+            "mask": 2147483647,
+            "all": true,
+            "none": false,
+            "on": 1
+        }
+    ]
+}
