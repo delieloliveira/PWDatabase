@@ -1,0 +1,116 @@
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import type { FastifyInstance } from 'fastify';
+import { buildApp } from '../src/app.js';
+import type { DatasetReader, HomeCounts } from '../src/datasets/reader.js';
+import type { DatasetInfo } from '../src/datasets/registry.js';
+
+const PW155: DatasetInfo = {
+  key: 'pw155',
+  database: 'pwdb_pw155',
+  version: 'pw155',
+  lang: 'pt-BR',
+  title: 'PW 1.5.5',
+  default: true,
+};
+
+// A tabela meta do dump real traz caminhos locais de quem importou.
+const META = {
+  name: 'pw155',
+  title: 'PW 1.5.5',
+  elements_version: '145',
+  elements_cfg: 'PW_1.5.3_v145.cfg',
+  elements_file: 'C:\\Users\\Alguem\\PWI\\element\\data\\elements.data',
+  elements_size: '52384213',
+  imported_at: '2026-12-07 21:27:06Z',
+  tasks_version: '124',
+  tasks_file: 'C:\\Users\\Alguem\\PWI\\element\\data\\tasks.data',
+  npcgen_dir: 'C:\\Users\\Alguem\\npcgen',
+};
+
+const COUNTS: HomeCounts = {
+  groups: [
+    { key: 'weapons', label: 'Weapons', count: 2611 },
+    { key: 'ammo', label: 'Ammo', count: 0 },
+  ],
+  monsters: 3000,
+  npcs: 1500,
+  resources: 400,
+  recipes: 2500,
+  maps: 70,
+  quests: 9000,
+};
+
+function fakeReader(overrides: Partial<DatasetReader> = {}): DatasetReader {
+  return { meta: async () => META, homeCounts: async () => COUNTS, ...overrides };
+}
+
+let app: FastifyInstance;
+async function start(reader: DatasetReader = fakeReader()) {
+  app = await buildApp({ datasets: [PW155], reader: () => reader, logger: false });
+}
+
+beforeEach(async () => start());
+afterEach(async () => app.close());
+
+describe('GET /datasets', () => {
+  test('lista sem o nome do banco', async () => {
+    const res = await app.inject('/datasets');
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual([{ key: 'pw155', version: 'pw155', lang: 'pt-BR', title: 'PW 1.5.5', default: true }]);
+  });
+});
+
+describe('GET /:ds/meta', () => {
+  test('só expõe a lista branca, sem caminhos locais', async () => {
+    const body = (await app.inject('/pw155/meta')).json();
+    expect(body).toEqual({
+      title: 'PW 1.5.5',
+      elementsVersion: '145',
+      elementsCfg: 'PW_1.5.3_v145.cfg',
+      tasksVersion: '124',
+      importedAt: '2026-12-07T21:27:06Z',
+    });
+    expect(JSON.stringify(body)).not.toMatch(/Users|\\\\/);
+  });
+
+  test('sem tasks_version devolve null', async () => {
+    await app.close();
+    const { tasks_version: _omit, ...semTasks } = META;
+    await start(fakeReader({ meta: async () => semTasks }));
+    expect((await app.inject('/pw155/meta')).json().tasksVersion).toBeNull();
+  });
+});
+
+describe('GET /:ds/home', () => {
+  test('devolve as contagens do reader', async () => {
+    const res = await app.inject('/pw155/home');
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual(COUNTS);
+  });
+
+  test('Data set desconhecido → 404 com código', async () => {
+    const res = await app.inject('/pw999/home');
+    expect(res.statusCode).toBe(404);
+    expect(res.json()).toEqual({ code: 'NOT_FOUND', entity: 'dataset', id: 'pw999' });
+  });
+
+  test('erro do banco → 500 sem a mensagem do driver', async () => {
+    await app.close();
+    await start(
+      fakeReader({
+        homeCounts: async () => {
+          throw new Error('ER_ACCESS_DENIED_ERROR: senha x');
+        },
+      })
+    );
+    const res = await app.inject('/pw155/home');
+    expect(res.statusCode).toBe(500);
+    expect(res.json()).toEqual({ code: 'DATABASE_ERROR' });
+  });
+});
+
+test('OpenAPI publicado em /docs/json', async () => {
+  const res = await app.inject('/docs/json');
+  expect(res.statusCode).toBe(200);
+  expect(Object.keys(res.json().paths)).toEqual(expect.arrayContaining(['/datasets', '/{ds}/meta', '/{ds}/home']));
+});
