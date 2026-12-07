@@ -231,7 +231,43 @@ async function record() {
   return [await recordPage(0, 753), await recordPage(90, 28623), await recordPage(40, 2241)];
 }
 
-const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record };
+/** O painel "Locations": por mapa, o caminho, quantos pontos e as linhas (posição, quantidade, respawn, nota). */
+function locationsPanel($: Cheerio) {
+  const panel = $('section.panel').filter((_, s) => $(s).find('h2').first().text().trim().startsWith('Locations'));
+  return {
+    summary: panel.find('h2 .n').first().text().trim(),
+    note: panel.find('p.note').first().text().trim() || null,
+    maps: panel
+      .find('.loc')
+      .map((_, loc) => ({
+        path: new URLSearchParams(($(loc).find('h3 a').attr('href') ?? '').split('?')[1]).get('m'),
+        points: number($(loc).find('h3 .n').first().text()),
+        circles: $(loc).find('svg ellipse').length,
+        rows: $(loc)
+          .find('tbody tr')
+          .map((__, tr) => [
+            $(tr)
+              .find('td')
+              .map((___, td) => $(td).text().replace(/\s+/g, ' ').trim())
+              .get(),
+          ])
+          .get(),
+        more: $(loc).find('.loc-list p.note').text().trim() || null,
+      }))
+      .get(),
+  };
+}
+
+/** Referências de localização da fase 4: monstros, NPC e recurso. */
+async function locations() {
+  const out: unknown[] = [];
+  for (const [p, id] of [['mob', 1718], ['mob', 986], ['mob', 43549], ['npc', 2161], ['mine', 6849]] as const) {
+    out.push({ p, id, ...locationsPanel(await html(`p=${p}&id=${id}`)) });
+  }
+  return out;
+}
+
+const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record, locations };
 const name = process.argv[2] ?? '';
 if (!pages[name]) throw new Error(`Página desconhecida: "${name}". Use uma de: ${Object.keys(pages).join(', ')}`);
 const target = join(here, 'reference', `${name}.${DS}.json`);

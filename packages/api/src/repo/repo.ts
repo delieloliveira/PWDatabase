@@ -16,6 +16,7 @@ export type ListInfo = {
   types: string[];
 };
 
+export type MapInfo = { path: string; name: string; rows: number; cols: number; spawns: number; image: string | null };
 export type ItemRow = ItemRef & { list: number; grade: number | null; reqLevel: number | null };
 export type TaskRow = QuestRef & { parent: number; root: number };
 export type RecordValues = { id: number; name: string; values: Map<string, FieldValue> };
@@ -53,7 +54,6 @@ const uniq = (ids: number[]) => [...new Set(ids.filter((n) => Number.isInteger(n
 export class DatasetRepo {
   private listsCache?: Promise<Map<number, ListInfo>>;
   private capsCache?: Promise<{ natural: boolean; addonTable: boolean; refineColumn: boolean }>;
-  private mapsCache?: Promise<Map<string, string>>;
 
   constructor(readonly pool: Pool) {}
 
@@ -253,9 +253,25 @@ export class DatasetRepo {
   }
 
   mapNames(): Promise<Map<string, string>> {
-    return cached(() => this.mapsCache, (p) => (this.mapsCache = p), () =>
-      rows<{ path: string; name: string | null }>(this.pool, 'SELECT path, name FROM map').then(
-        (maps) => new Map(maps.map((m) => [m.path, m.name ?? '']))
+    return this.mapInfo().then((maps) => new Map([...maps].map(([path, m]) => [path, m.name])));
+  }
+
+  private mapInfoCache?: Promise<Map<string, MapInfo>>;
+
+  /** Mapas do Data set: nome, tamanho em tiles e imagem do minimapa (maps() do PHP). */
+  mapInfo(): Promise<Map<string, MapInfo>> {
+    return cached(() => this.mapInfoCache, (p) => (this.mapInfoCache = p), () =>
+      rows<{ path: string; name: string | null; rows_: number | null; cols_: number | null; spawns: number | null; image: string | null }>(
+        this.pool,
+        'SELECT path, name, rows_, cols_, spawns, image FROM map'
+      ).then(
+        (maps) =>
+          new Map(
+            maps.map((m) => [
+              m.path,
+              { path: m.path, name: m.name ?? '', rows: Number(m.rows_ ?? 0), cols: Number(m.cols_ ?? 0), spawns: Number(m.spawns ?? 0), image: m.image || null },
+            ])
+          )
       )
     );
   }
