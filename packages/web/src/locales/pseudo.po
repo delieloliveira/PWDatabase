@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-07 19:26-0300\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pseudo\n"
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.accessories"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.armor"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.weapons"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.gems"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.genies"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.quest"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.books"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.pets"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.materials"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.ammo"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.other"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.potions"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.fashion"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.flyers"
+msgstr ""
