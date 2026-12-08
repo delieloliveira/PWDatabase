@@ -134,6 +134,13 @@ withDb('rota do detalhe do item', () => {
     expect(d.json().points.length).toBe(2500);
     expect((await app.inject('/pw155/maps/nada')).json().entity).toBe('map');
   });
+  test('aba com nome herdado de Object.prototype cai em mon, sem 500', async () => {
+    for (const tab of ['constructor', 'toString', '__proto__']) {
+      const res = await app.inject(`/pw155/maps/a44?tab=${tab}`);
+      expect(res.statusCode).toBe(200);
+      expect(res.json().tab).toBe('mon');
+    }
+  });
   test('GET /pw155/classes: as 12 classes do Data set com o nome do banco', async () => {
     const res = await app.inject('/pw155/classes');
     expect(res.json()).toHaveLength(12);

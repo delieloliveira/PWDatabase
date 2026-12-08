@@ -57,7 +57,8 @@ export type MapDetail = {
 export async function mapDetail(repo: DatasetRepo, path: string, tabParam: string | undefined): Promise<MapDetail> {
   const info = (await repo.mapInfo()).get(path);
   if (!info) throw new NotFoundError('map', path);
-  const tab: MapTab = tabParam && tabParam in TABS ? (tabParam as MapTab) : 'mon';
+  // Object.hasOwn: "constructor", "toString" e afins não são abas (o isset do PHP também não os aceita)
+  const tab: MapTab = tabParam && Object.hasOwn(TABS, tabParam) ? (tabParam as MapTab) : 'mon';
 
   const per = new Map<number, { pts: number; num: number; x: number; y: number; z: number }>();
   for (const r of await rows<{ tid: number; pts: number; num: number; x: number; y: number; z: number }>(

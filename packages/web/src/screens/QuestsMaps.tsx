@@ -279,10 +279,10 @@ function QuestView({ d }: { d: QuestDetail }) {
         {r && (
           <Panel title={t`Recompensas`}>
             <dl className="sheet-grid">
-              {r.exp > 0 && <Field label={t`Experiência`}>{n(r.exp)}</Field>}
-              {r.sp > 0 && <Field label={t`Espírito`}>{n(r.sp)}</Field>}
-              {r.gold > 0 && <Field label={t`Moedas`}>{n(r.gold)}</Field>}
-              {r.rep > 0 && <Field label={t`Reputação`}>{n(r.rep)}</Field>}
+              {r.exp !== 0 && <Field label={t`Experiência`}>{n(r.exp)}</Field>}
+              {r.sp !== 0 && <Field label={t`Espírito`}>{n(r.sp)}</Field>}
+              {r.gold !== 0 && <Field label={t`Moedas`}>{n(r.gold)}</Field>}
+              {r.rep !== 0 && <Field label={t`Reputação`}>{n(r.rep)}</Field>}
             </dl>
             {r.groups.map((g, gi) => (
               <div key={gi}>

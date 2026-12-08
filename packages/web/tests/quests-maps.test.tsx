@@ -60,3 +60,16 @@ test('mapa desconhecido volta para a lista', async () => {
   const app = renderAt('/pw155/mapas/nada');
   await waitFor(() => expect(app.router.state.location.pathname).toBe('/pw155/mapas'));
 });
+
+test('recompensa negativa aparece (como no PHP, que mostra qualquer valor diferente de zero)', async () => {
+  const { http, HttpResponse } = await import('msw');
+  const { server } = await import('./server');
+  const base = (await import('./fixtures/quest-436.json')).default;
+  server.use(
+    http.get('*/api/:ds/quests/6304', () =>
+      HttpResponse.json({ ...base, quest: { ...base.quest, id: 6304 }, rewards: { exp: 0, sp: 0, gold: 0, rep: -4500, groups: [], pqAward: [], titles: [] } })
+    )
+  );
+  renderAt('/pw155/quests/6304');
+  expect(await screen.findByRole('region', { name: 'Recompensas' })).toHaveTextContent(/Reputação\s*-4\.500/);
+});
