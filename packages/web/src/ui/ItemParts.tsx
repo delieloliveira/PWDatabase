@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import type { ItemDetail } from '../api/client';
+import { plural } from '@lingui/core/macro';
+import type { ItemDetail, ItemRef } from '../api/client';
+import { useVersion } from '../layout/useVersion';
 import { formatChance } from '../game/format';
 import type { Locale } from '../i18n/locales';
 import { addonGroupLabel, humanizeField, requirementLabel, statLabel } from '../i18n/vocab';
@@ -170,8 +172,26 @@ export function RefineView({ refine, addonList }: { refine: NonNullable<ItemDeta
   );
 }
 
+type MatEntry = { id: number; item: ItemRef | null; amount?: number };
+
+/** Lista de itens em cartões (ícone, nome e quantidade), como os materiais de uma receita. */
+export function MatList({ label, items, current }: { label: string; items: MatEntry[]; current?: number }) {
+  const { locale } = useVersion();
+  return (
+    <ul className="materials" aria-label={label}>
+      {items.map((m, i) => (
+        <li key={i} aria-current={m.id === current ? 'true' : undefined} className={m.id === current ? 'is-current' : undefined}>
+          <ItemLink item={m.item} id={m.id} />
+          {m.amount ? <span className="mat-qty">×{num(m.amount, locale)}</span> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Um Conjunto: peças (a atual destacada) e o bônus por quantidade de peças. */
 export function SetView({ set, current }: { set: SetInfo; current?: number }) {
+  const { t } = useLingui();
   return (
     <div className="set-view">
       <p>
@@ -180,29 +200,26 @@ export function SetView({ set, current }: { set: SetInfo; current?: number }) {
       <h4>
         <Trans>Peças</Trans> <span className="tag tag-neutral">{set.pieces.length}</span>
       </h4>
-      <div className="item-chip-list">
-        {set.pieces.map((p) => (
-          <span key={p.id} className={p.id === current ? 'is-current' : undefined}>
-            <ItemLink item={p.item} id={p.id} />
-          </span>
-        ))}
-      </div>
+      <MatList label={t`Peças`} items={set.pieces} current={current} />
       {set.bonus.length > 0 && (
         <>
           <h4>
             <Trans>Bônus do conjunto</Trans>
           </h4>
-          <Rows
-            rows={set.bonus.map((b) => [
-              `${b.pieces}`,
-              b.addons.map((a, i) => (
-                <span key={a.id}>
-                  {i > 0 && <br />}
-                  {set.addonList === null ? (a.text ?? `#${a.id}`) : <RecordLink record={{ list: set.addonList, listName: 'EQUIPMENT_ADDON', id: a.id, name: a.text, kind: 'record' }} />}
+          <ul className="set-bonus" aria-label={t`Bônus do conjunto`}>
+            {set.bonus.map((b) => (
+              <li key={b.pieces}>
+                <span className="tag tag-neutral">{plural(b.pieces, { one: '# peça', other: '# peças' })}</span>
+                <span className="set-bonus-addons">
+                  {b.addons.map((a) => (
+                    <span key={a.id}>
+                      {set.addonList === null ? (a.text ?? `#${a.id}`) : <RecordLink record={{ list: set.addonList, listName: 'EQUIPMENT_ADDON', id: a.id, name: a.text, kind: 'record' }} />}
+                    </span>
+                  ))}
                 </span>
-              )),
-            ])}
-          />
+              </li>
+            ))}
+          </ul>
         </>
       )}
     </div>

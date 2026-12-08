@@ -74,6 +74,11 @@ msgstr "{0, plural, =0 {sem soquete} one {# soquete} other {# soquetes}}"
 msgid "{0, plural, one {# NPC} other {# NPCs}}"
 msgstr "{0, plural, one {# NPC} other {# NPCs}}"
 
+#. placeholder {0}: b.pieces
+#: src/ui/ItemParts.tsx
+msgid "{0, plural, one {# peça} other {# peças}}"
+msgstr "{0, plural, one {# peça} other {# peças}}"
+
 #. placeholder {0}: m.points
 #: src/ui/WhereText.tsx
 msgid "{0, plural, one {# ponto} other {# pontos}}"
@@ -514,10 +519,6 @@ msgstr "Coletores ao mesmo tempo"
 #: src/i18n/domain.ts
 msgid "list.PET_FOOD_ESSENCE"
 msgstr "Comida de Mascote"
-
-#: src/screens/ItemScreen.tsx
-msgid "Como"
-msgstr "Como"
 
 #: src/screens/ItemScreen.tsx
 msgid "Como conseguir"
@@ -1786,7 +1787,6 @@ msgstr "Qualquer tipo"
 msgid "Quando"
 msgstr "Quando"
 
-#: src/screens/ItemScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/ui/Locations.tsx
 msgid "Quantidade"
@@ -1797,7 +1797,6 @@ msgid "Quantidade de addons:"
 msgstr "Quantidade de addons:"
 
 #: src/screens/EntityDetails.tsx
-#: src/screens/ItemScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Quest"
@@ -1826,6 +1825,7 @@ msgstr "Quest #{raw} não encontrada"
 #: src/layout/Shell.tsx
 #: src/screens/EntityDetails.tsx
 #: src/screens/HomeScreen.tsx
+#: src/screens/ItemScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Quests"

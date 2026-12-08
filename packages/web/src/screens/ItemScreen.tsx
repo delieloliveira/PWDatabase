@@ -14,7 +14,7 @@ import { FieldsTable } from '../ui/FieldsTable';
 import { formatInteger } from '../ui/format';
 import { GameText } from '../ui/GameText';
 import { ItemIcon } from '../ui/ItemIcon';
-import { AddonsView, RefineView, SetView, StatsSections, StatValue } from '../ui/ItemParts';
+import { AddonsView, MatList, RefineView, SetView, StatsSections, StatValue } from '../ui/ItemParts';
 import { ItemLink } from '../ui/ItemLink';
 import { ShowingNote } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
@@ -451,28 +451,19 @@ function HowToGet({ d }: { d: ItemDetail }) {
       )}
       {d.questRewards.total > 0 && (
         <Source title={t`Recompensa de quest`}>
-          <Table head={[t`Quest`, t`Nível`, t`Quantidade`, t`Chance`]} numeric={[1, 2, 3]}>
+          <ul className="quest-cards" aria-label={t`Quests`}>
             {d.questRewards.rows.map((r, i) => (
-              <tr key={i}>
-                <td>
-                  <QuestLink quest={r.quest} id={r.quest.id} /> {r.kind !== 'award' && <QuestKind kind={r.kind} />}
-                </td>
-                <td className="num">{levelRange(r.quest.lvlMin, r.quest.lvlMax)}</td>
-                <td className="num">{r.amount || ''}</td>
-                <td className="num">{r.prob !== null ? formatChance(r.prob, locale) : ''}</td>
-              </tr>
+              <QuestCard key={i} quest={r.quest} amount={r.amount} prob={r.prob}>
+                {r.kind !== 'award' && <QuestKind kind={r.kind} />}
+              </QuestCard>
             ))}
-          </Table>
+          </ul>
           <ShowingNote shown={d.questRewards.rows.length} total={d.questRewards.total} locale={locale} />
         </Source>
       )}
       {d.obtainedByDecomposing.total > 0 && (
         <Source title={t`Obtido ao decompor`}>
-          <div className="item-chip-list">
-            {d.obtainedByDecomposing.rows.map((m, i) => (
-              <ItemLink key={i} item={m.item} id={m.id} amount={m.amount} />
-            ))}
-          </div>
+          <MatList label={t`Itens`} items={d.obtainedByDecomposing.rows} />
           <ShowingNote shown={d.obtainedByDecomposing.rows.length} total={d.obtainedByDecomposing.total} locale={locale} />
         </Source>
       )}
@@ -484,6 +475,28 @@ function QuestKind({ kind }: { kind: string }) {
   const { i18n } = useLingui();
   return <span className="muted">{questKindLabel(i18n, kind)}</span>;
 }
+
+/** Uma quest em cartão: nome (e detalhe opcional) à esquerda; nível, quantidade e chance à direita. */
+function QuestCard({ quest, amount, prob, children }: { quest: QuestRefRow; amount: number; prob: number | null; children?: ReactNode }) {
+  const { t } = useLingui();
+  const { locale } = useVersion();
+  const level = levelRange(quest.lvlMin, quest.lvlMax);
+  const qty = formatInteger(amount, locale);
+  return (
+    <li>
+      <span className="quest-card-name">
+        <QuestLink quest={quest} id={quest.id} /> {children}
+      </span>
+      <span className="quest-card-meta">
+        {level && <span className="muted">{t`Nível ${level}`}</span>}
+        {amount > 0 && <span className="mat-qty">×{qty}</span>}
+        {prob !== null && <span className="tag tag-accent">{formatChance(prob, locale)}</span>}
+      </span>
+    </li>
+  );
+}
+
+type QuestRefRow = ItemDetail['questRewards']['rows'][number]['quest'];
 
 /** Uma receita: nome, materiais com quantidade e onde é feita. */
 function RecipeCard({ c }: { c: ItemDetail['craftedWith'][number] }) {
@@ -509,14 +522,7 @@ function RecipeCard({ c }: { c: ItemDetail['craftedWith'][number] }) {
           {c.prob !== null && <span className="tag tag-accent">{formatChance(c.prob, locale)}</span>}
         </span>
       </header>
-      <ul className="materials" aria-label={t`Materiais`}>
-        {c.materials.map((m, i) => (
-          <li key={i}>
-            <ItemLink item={m.item} id={m.id} />
-            <span className="mat-qty">×{n(m.amount || 1)}</span>
-          </li>
-        ))}
-      </ul>
+      <MatList label={t`Materiais`} items={c.materials.map((m) => ({ ...m, amount: m.amount || 1 }))} />
       {c.npcs.total > 0 && (
         <div className="recipe-where">
           <span className="eyebrow">{t`Feito em`}</span>
@@ -603,31 +609,21 @@ function Uses({ d }: { d: ItemDetail }) {
       )}
       {d.questUses.total > 0 && (
         <Source title={t`Usado em quests`}>
-          <Table head={[t`Quest`, t`Nível`, t`Quantidade`, t`Como`]} numeric={[1, 2]}>
+          <ul className="quest-cards" aria-label={t`Quests`}>
             {d.questUses.rows.map((r, i) => (
-              <tr key={i}>
-                <td>
-                  <QuestLink quest={r.quest} id={r.quest.id} />
-                </td>
-                <td className="num">{levelRange(r.quest.lvlMin, r.quest.lvlMax)}</td>
-                <td className="num">{r.amount || ''}</td>
-                <td className="muted">
-                  {questKindLabel(i18n, r.kind)} {r.monster && <RecordLink record={r.monster} />}{' '}
-                  {r.kind === 'kill_item' && r.prob !== null && r.prob < 1 && <span className="tag tag-accent">{formatChance(r.prob, locale)}</span>}
-                </td>
-              </tr>
+              <QuestCard key={i} quest={r.quest} amount={r.amount} prob={r.kind === 'kill_item' && r.prob !== null && r.prob < 1 ? r.prob : null}>
+                <span className="muted">
+                  {questKindLabel(i18n, r.kind)} {r.monster && <RecordLink record={r.monster} />}
+                </span>
+              </QuestCard>
             ))}
-          </Table>
+          </ul>
           <ShowingNote shown={d.questUses.rows.length} total={d.questUses.total} locale={locale} />
         </Source>
       )}
       {d.decomposesInto.length > 0 && (
         <Source title={t`Decompõe em`}>
-          <div className="item-chip-list">
-            {d.decomposesInto.map((m, i) => (
-              <ItemLink key={i} item={m.item} id={m.id} amount={m.amount} />
-            ))}
-          </div>
+          <MatList label={t`Itens`} items={d.decomposesInto} />
         </Source>
       )}
       {d.toolFor.length > 0 && (

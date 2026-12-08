@@ -110,6 +110,57 @@ describe('Como conseguir', () => {
   });
 });
 
+describe('listas em cartões (como os materiais)', () => {
+  test('recompensa de quest: cartões com nível, quantidade e chance (28506, 4327)', async () => {
+    renderAt('/pw155/itens/28506');
+    const get = await screen.findByRole('region', { name: 'Como conseguir' });
+    const region = within(get).getByRole('region', { name: 'Recompensa de quest' });
+    expect(within(region).queryByRole('table')).toBeNull();
+    const card = within(within(region).getByRole('list', { name: 'Quests' })).getAllByRole('listitem')[0]!;
+    expect(within(card).getByRole('link', { name: 'Ferrão da Catástrofe' })).toBeInTheDocument();
+    expect(card).toHaveTextContent('Nível 101–150');
+    expect(card).toHaveTextContent('×1');
+  });
+
+  test('recompensa de quest com chance (4327)', async () => {
+    renderAt('/pw155/itens/4327');
+    const region = await screen.findByRole('region', { name: 'Recompensa de quest' });
+    const card = within(region).getByRole('link', { name: 'Bolsa de Dinheiro' }).closest('li')!;
+    expect(card).toHaveTextContent('×10');
+    expect(within(card).getByText('3%')).toBeInTheDocument();
+  });
+
+  test('usado em quests: cartão com o tipo de uso (9833)', async () => {
+    renderAt('/pw155/itens/9833');
+    const region = await screen.findByRole('region', { name: 'Usado em quests' });
+    expect(within(region).queryByRole('table')).toBeNull();
+    const card = within(region).getByRole('link', { name: 'A Troca da Armadura pa' }).closest('li')!;
+    expect(card).toHaveTextContent('Nível 150');
+  });
+
+  test('decompõe em: lista de itens com quantidade (16082)', async () => {
+    renderAt('/pw155/itens/16082');
+    const region = await screen.findByRole('region', { name: 'Decompõe em' });
+    const li = within(within(region).getByRole('list', { name: 'Itens' })).getByRole('listitem');
+    expect(li).toHaveTextContent('Pedra Perfeita');
+    expect(within(li).getByText('×16')).toHaveClass('mat-qty');
+  });
+
+  test('conjunto: peças em lista (a atual marcada) e bônus com quantidade de peças (28506)', async () => {
+    renderAt('/pw155/itens/28506');
+    const stats = await screen.findByRole('region', { name: 'Stats' });
+    const set = within(stats).getByText('Conjunto', { selector: 'summary *' }).closest('details')!;
+    await userEvent.click(within(set).getByText('Conjunto', { selector: 'summary *' }));
+    const pieces = within(set).getByRole('list', { name: 'Peças' });
+    expect(within(pieces).getAllByRole('listitem')).toHaveLength(6);
+    expect(within(pieces).getAllByRole('listitem').filter((li) => li.getAttribute('aria-current') === 'true')).toHaveLength(1);
+    const bonus = within(set).getByRole('list', { name: 'Bônus do conjunto' });
+    const first = within(bonus).getAllByRole('listitem')[0]!;
+    expect(within(first).getByText('2 peças')).toBeInTheDocument();
+    expect(first).toHaveTextContent('Nível de Def +10');
+  });
+});
+
 describe('Usos', () => {
   test('limite de 300 linhas com o total (15461)', async () => {
     renderAt('/pw155/itens/15461');

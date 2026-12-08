@@ -74,6 +74,11 @@ msgstr ""
 msgid "{0, plural, one {# NPC} other {# NPCs}}"
 msgstr ""
 
+#. placeholder {0}: b.pieces
+#: src/ui/ItemParts.tsx
+msgid "{0, plural, one {# peça} other {# peças}}"
+msgstr ""
+
 #. placeholder {0}: m.points
 #: src/ui/WhereText.tsx
 msgid "{0, plural, one {# ponto} other {# pontos}}"
@@ -513,10 +518,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.PET_FOOD_ESSENCE"
-msgstr ""
-
-#: src/screens/ItemScreen.tsx
-msgid "Como"
 msgstr ""
 
 #: src/screens/ItemScreen.tsx
@@ -1786,7 +1787,6 @@ msgstr ""
 msgid "Quando"
 msgstr ""
 
-#: src/screens/ItemScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/ui/Locations.tsx
 msgid "Quantidade"
@@ -1797,7 +1797,6 @@ msgid "Quantidade de addons:"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
-#: src/screens/ItemScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Quest"
@@ -1826,6 +1825,7 @@ msgstr ""
 #: src/layout/Shell.tsx
 #: src/screens/EntityDetails.tsx
 #: src/screens/HomeScreen.tsx
+#: src/screens/ItemScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Quests"
