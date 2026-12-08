@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import { formatChance, levelRange, respawn } from '../src/game/format';
 import { parseGameText, readableColor } from '../src/game/gameText';
 
-// Gerado pelo PHP: packages/api/tests/golden/generate.sh helpers
-const golden = JSON.parse(readFileSync(join(__dirname, '..', '..', 'api', 'tests', 'golden', 'helpers.json'), 'utf8'));
+// Gerado pelo PHP (packages/api/tests/golden/generate.sh helpers) e copiado para cá: o web não lê arquivos da API
+const golden = JSON.parse(readFileSync(join(__dirname, 'golden', 'helpers.json'), 'utf8'));
 
 describe('formatChance igual ao pct() do PHP', () => {
   test.each(golden.pct as [number, string][])('pct(%s) = %s (en-US)', (p, want) => expect(formatChance(p, 'en-US')).toBe(want));

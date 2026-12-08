@@ -5,6 +5,8 @@ import { lingui } from '@lingui/vite-plugin';
 
 // Em desenvolvimento, /api vai para a API Fastify (VITE_API_TARGET; padrão a porta 3001 do .env.example),
 // como o nginx faz em produção.
+process.env.TZ = 'America/Sao_Paulo';
+
 export default defineConfig({
   plugins: [react(), lingui({ macroTransform: true })],
   server: {
@@ -20,5 +22,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./tests/setup.ts'],
+    // fuso fixo: datas formatadas nos testes não dependem da máquina
+    env: { TZ: 'America/Sao_Paulo' },
   },
 });
