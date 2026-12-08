@@ -51,7 +51,7 @@ export async function searchRoutes(fastify: FastifyInstance, opts: ContentOption
         tags: ['Busca'],
         summary: 'Busca por nome ou ID: itens (paginados), quests e outros registros; ID exato redireciona',
         params: DsParams,
-        querystring: z.object({ q: z.string().max(200).catch('').default(''), ...PagingQuery }),
+        querystring: z.object({ q: z.string().max(200).default(''), ...PagingQuery }),
         response: { 200: SearchSchema, ...errors },
       },
     },

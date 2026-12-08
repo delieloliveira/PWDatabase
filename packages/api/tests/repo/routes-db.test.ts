@@ -141,6 +141,14 @@ withDb('rota do detalhe do item', () => {
       expect(res.json().tab).toBe('mon');
     }
   });
+  test('texto de filtro com mais de 200 caracteres → 400, não a lista inteira', async () => {
+    const long = 'a'.repeat(201);
+    for (const url of [`/pw155/search?q=${long}`, `/pw155/monsters?q=${long}`, `/pw155/resources?q=${long}`]) {
+      const res = await app.inject(url);
+      expect(res.statusCode).toBe(400);
+      expect(res.json()).toEqual({ code: 'BAD_REQUEST' });
+    }
+  });
   test('GET /pw155/classes: as 12 classes do Data set com o nome do banco', async () => {
     const res = await app.inject('/pw155/classes');
     expect(res.json()).toHaveLength(12);

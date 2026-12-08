@@ -15,7 +15,8 @@ const IdParams = DsParams.extend({ id: z.coerce.number().int().nonnegative() });
 const QuestListSchema = z.object({ total: int, rows: z.array(QuestRefSchema) });
 /** Filtro booleano na query: "1"/"true" liga. */
 const flag = z.preprocess((v) => v === '1' || v === 'true' || v === true, z.boolean()).default(false);
-const text = z.string().max(200).optional().catch(undefined);
+// texto longo demais é recusado (400), e não ignorado: ignorar devolveria a lista inteira
+const text = z.string().max(200).optional();
 
 export const LocationsSchema = z.object({
   total: int,

@@ -2,7 +2,7 @@ import { mapBounds, showHeight, showX, showY } from '../domain/coords.js';
 import { num } from '../domain/record.js';
 import { NotFoundError } from '../routes/datasets.routes.js';
 import type { RecordRef } from '../routes/schemas.js';
-import { inPlaceholders, rows } from './db.js';
+import { first, inPlaceholders, rows } from './db.js';
 import type { DatasetRepo } from './repo.js';
 
 const TABS = { mon: 'MONSTER_ESSENCE', npc: 'NPC_ESSENCE', res: 'MINE_ESSENCE' } as const;
@@ -74,11 +74,14 @@ export async function mapDetail(repo: DatasetRepo, path: string, tabParam: strin
   let tabList = -1;
   for (const [k, listName] of Object.entries(TABS) as [MapTab, string][]) {
     const l = await repo.listIdx(listName);
-    const recs = await repo.records(l, tids);
-    counts[k] = recs.size;
     if (k === tab) {
-      tabRecords = recs;
+      // só a aba aberta precisa dos registros; as outras só da contagem
+      tabRecords = await repo.records(l, tids);
       tabList = l ?? -1;
+      counts[k] = tabRecords.size;
+    } else if (l !== null && tids.length) {
+      const c = await first<{ n: number }>(repo.pool, `SELECT COUNT(DISTINCT id) n FROM el_record WHERE list = ? AND id IN (${inPlaceholders(tids.length)})`, [l, ...tids]);
+      counts[k] = Number(c?.n ?? 0);
     }
   }
 
@@ -89,6 +92,8 @@ export async function mapDetail(repo: DatasetRepo, path: string, tabParam: strin
   });
 
   const keys = sorted.map(([tid]) => tid);
+  // sem ORDER BY, como o PHP: a amostragem pega índices fixos da ordem que o banco devolve (o plano de execução é
+  // o mesmo das duas consultas hoje; um índice novo em spawn pode mudar quais pontos entram na amostra)
   let points = await rows<{ x: number; y: number; z: number; ext_x: number; ext_z: number }>(
     repo.pool,
     `SELECT tid, x, y, z, ext_x, ext_z FROM spawn WHERE map = ? AND tid IN (${keys.length ? inPlaceholders(keys.length) : '0'})`,

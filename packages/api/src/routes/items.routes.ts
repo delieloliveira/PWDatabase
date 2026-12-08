@@ -25,13 +25,19 @@ export function repoFor(opts: ContentOptions) {
   };
 }
 
-/** Falhas do banco viram DATABASE_ERROR; NotFoundError passa adiante. */
+/** Erro vindo do mysql2 (consulta ou conexão), e não do nosso código. */
+function isDatabaseError(err: unknown): boolean {
+  const e = err as { sqlState?: unknown; code?: unknown } | null;
+  return !!e && (typeof e.sqlState === 'string' || (typeof e.code === 'string' && /^(ER_|ECONN|PROTOCOL_|ETIMEDOUT|EHOSTUNREACH|ENOTFOUND)/.test(e.code)));
+}
+
+/** Falhas do banco viram DATABASE_ERROR; NotFoundError e erros do nosso código (INTERNAL_ERROR) passam adiante. */
 export async function read<T>(fn: () => Promise<T>): Promise<T> {
   try {
     return await fn();
   } catch (err) {
-    if (err instanceof NotFoundError) throw err;
-    throw new DatabaseError('database', { cause: err });
+    if (isDatabaseError(err)) throw new DatabaseError('database', { cause: err });
+    throw err;
   }
 }
 

@@ -120,3 +120,47 @@ test('rota desconhecida da API responde no contrato de erros', async () => {
   expect(res.statusCode).toBe(404);
   expect(res.json()).toEqual({ code: 'NOT_FOUND', entity: 'route', id: '/pw155/nada-aqui' });
 });
+
+describe('cache HTTP', () => {
+  test('rotas de um Data set: Cache-Control público de 5 min e ETag pela data da importação', async () => {
+    const res = await app.inject('/pw155/home');
+    expect(res.headers['cache-control']).toBe('public, max-age=300');
+    expect(res.headers.etag).toBe('"pw155:2026-12-07 21:27:06Z"');
+  });
+  test('If-None-Match igual → 304 sem corpo e sem consultar o banco', async () => {
+    let calls = 0;
+    await app.close();
+    await start(
+      fakeReader({
+        homeCounts: async () => {
+          calls++;
+          return COUNTS;
+        },
+      })
+    );
+    const res = await app.inject({ url: '/pw155/home', headers: { 'if-none-match': '"pw155:2026-12-07 21:27:06Z"' } });
+    expect(res.statusCode).toBe(304);
+    expect(res.body).toBe('');
+    expect(calls).toBe(0);
+  });
+  test('ETag de outro Data set ou de outra importação não vale', async () => {
+    const res = await app.inject({ url: '/pw155/home', headers: { 'if-none-match': '"pw155:2025-01-01 00:00:00Z"' } });
+    expect(res.statusCode).toBe(200);
+  });
+  test('erros não vão para o cache', async () => {
+    const res = await app.inject('/pw999/home');
+    expect(res.headers['cache-control']).toBe('no-store');
+  });
+  test('/datasets também tem cache', async () => {
+    const res = await app.inject('/datasets');
+    expect(res.headers['cache-control']).toBe('public, max-age=300');
+  });
+});
+
+test('erro de programação não é rotulado como erro do banco', async () => {
+  await app.close();
+  app = await buildApp({ datasets: [PW155], reader: () => fakeReader(), repo: () => ({}) as never, logger: false });
+  const res = await app.inject('/pw155/items/tree?g=weapons');
+  expect(res.statusCode).toBe(500);
+  expect(res.json()).toEqual({ code: 'INTERNAL_ERROR' });
+});

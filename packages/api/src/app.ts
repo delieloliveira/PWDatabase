@@ -52,6 +52,37 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
     },
     transform: jsonSchemaTransform,
   });
+  // Cache HTTP: os dados só mudam a cada importação. ETag = Data set + data da importação; erros não vão para o cache.
+  const etags = new Map<string, Promise<string>>();
+  const known = new Set(opts.datasets.map((d) => d.key));
+  const etagFor = (ds: string) => {
+    let p = etags.get(ds);
+    if (!p) {
+      p = opts.reader(ds).meta().then((m) => `"${ds}:${m.imported_at ?? ''}"`);
+      p.catch(() => etags.delete(ds));
+      etags.set(ds, p);
+    }
+    return p;
+  };
+  const allEtag = `"datasets:${opts.datasets.map((d) => d.key).join(',')}"`;
+  app.addHook('preHandler', async (request, reply) => {
+    if (request.method !== 'GET' || request.url.startsWith('/docs')) return;
+    const ds = (request.params as { ds?: string } | undefined)?.ds;
+    let etag: string | null = null;
+    if (ds !== undefined && known.has(ds)) etag = await etagFor(ds).catch(() => null);
+    else if (request.routeOptions.url === '/datasets') etag = allEtag;
+    if (etag === null) return;
+    reply.header('Cache-Control', 'public, max-age=300').header('ETag', etag);
+    if (request.headers['if-none-match'] === etag) return reply.code(304).send();
+  });
+  app.addHook('onSend', async (request, reply, payload) => {
+    if (reply.statusCode >= 400) {
+      reply.removeHeader('ETag');
+      reply.header('Cache-Control', 'no-store');
+    }
+    return payload;
+  });
+
   app.setNotFoundHandler((request, reply) =>
     reply.code(404).send({ code: 'NOT_FOUND', entity: 'route', id: request.url.split('?')[0] })
   );

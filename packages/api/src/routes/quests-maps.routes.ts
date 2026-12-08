@@ -9,7 +9,8 @@ import { ErrorSchema, ItemRefSchema, NotFoundSchema, page, PagingQuery, QuestRef
 const int = z.number().int();
 const errors = { 404: NotFoundSchema, 400: ErrorSchema, 500: ErrorSchema };
 const flag = z.preprocess((v) => v === '1' || v === 'true' || v === true, z.boolean()).default(false);
-const text = z.string().max(200).optional().catch(undefined);
+// texto longo demais é recusado (400), e não ignorado: ignorar devolveria a lista inteira
+const text = z.string().max(200).optional();
 const Mat = z.object({ id: int, item: ItemRefSchema.nullable(), amount: int });
 const QuestOrId = z.object({ id: int, quest: QuestRefSchema.nullable() });
 const NpcWhere = z.object({ npc: RecordRefSchema, where: WhereSchema });
