@@ -188,7 +188,7 @@ Cada regra abaixo deve virar uma **função pura em TypeScript com teste unitár
 | Texto do jogo (`pwtext`) | `app.php` | `^RRGGBB` troca a cor; `\r`, `\n` literais quebram a linha; **cores escuras (luminância < 0,35) clareadas 45% em direção ao branco** (`readable_color`) |
 | Nome de ordenação | `sort_name` | Ignora espaços e quebras nas pontas, inclusive o espaço largo U+3000; nomes vazios vão para o fim |
 
-O pw-api já tem um parser de texto do jogo mais completo (`packages/web/src/game/gameText.ts`: trata `\\`, `\^`, `\"` e remove tags `<Font>`). **Reaproveitar esse parser** e acrescentar o clareamento de cor como opção (ver 6.3).
+O texto do jogo é mostrado **exatamente como o `pwtext()` do PHP**, inclusive nos defeitos dos dados: barras soltas (`\^`, `\\`, `\"`) e tags `<Font>` antigas aparecem como texto. A cor depois de `\^RRGGBB` é aplicada e a barra continua visível. *Decisão de 2026-12-08: o parser do pw-api, que tratava esses escapes, foi descartado em favor da paridade. Afeta 6 itens do pw155 (23646, 38126, 39231, 39872, 39873 e 46314).*
 
 ---
 

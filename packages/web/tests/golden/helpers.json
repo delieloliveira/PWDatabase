@@ -285,6 +285,30 @@
         [
             "a\r\nb",
             "a<br>\r\nb"
+        ],
+        [
+            "a\\\"b",
+            "a\\&quot;b"
+        ],
+        [
+            "x\\\\y",
+            "x\\\\y"
+        ],
+        [
+            "a\\^zzzzzzb",
+            "a\\^zzzzzzb"
+        ],
+        [
+            "a\\\\r^ff0f85b",
+            "a\\<br>\n<span style=\"color:#ff7bbc\">b<\/span>"
+        ],
+        [
+            "a\n\rb",
+            "a<br>\n\rb"
+        ],
+        [
+            "<Font html:Color='#000000'>^ffcb4ax\\ry",
+            "&lt;Font html:Color=&#039;#000000&#039;&gt;<span style=\"color:#ffcb4a\">x<br>\ny<\/span>"
         ]
     ]
 }

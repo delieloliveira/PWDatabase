@@ -1,11 +1,10 @@
 /**
- * Texto do jogo (descrições, diálogos, nomes de quest), copiado do pw-api e acertado com o pwtext() do PHP:
+ * Texto do jogo (descrições, diálogos, nomes de quest), exatamente como o pwtext() do site PHP:
+ * - as sequências literais `\r\n`, `\r` e `\n` (barra invertida + letra) viram quebra de linha, nessa ordem
+ *   (str_replace do PHP); quebras reais também (nl2br: `\r\n` e `\n\r` contam como uma);
  * - `^RRGGBB` troca a cor do que vem depois, até o próximo código;
- * - a barra invertida seguida de "r" ou "n" quebra a linha (`\r\n` conta como uma quebra só), e a quebra de
- *   linha de verdade também;
- * - `\\`, `\^` e `\"` são a barra, o acento circunflexo e as aspas de verdade;
- * - tags `<Font ...>` e `</Font>` que sobraram de uma versão antiga do arquivo somem.
- * Qualquer outra coisa, inclusive um `^` que não é seguido de seis dígitos hexadecimais, é texto.
+ * - todo o resto é texto, inclusive barras soltas (`\^`, `\\`, `\"`), tags `<Font>` antigas e um `^` que não é
+ *   seguido de seis dígitos hexadecimais. (Decisão do dono, 2026-12-08: igual ao PHP, mesmo nos defeitos.)
  */
 
 export interface GameTextSegment {
@@ -17,8 +16,10 @@ export interface GameTextSegment {
 /** Uma linha por posição; linha vazia (duas quebras seguidas) é uma lista vazia. */
 export type GameTextLine = GameTextSegment[];
 
-const COLOR_CODE = /^\^([0-9a-fA-F]{6})/;
-const FONT_TAG = /<\/?Font[^>]*>/gi;
+const COLOR_SPLIT = /(\^[0-9a-fA-F]{6})/;
+const COLOR_CODE = /^\^([0-9a-fA-F]{6})$/;
+/** Quebras reais, como o nl2br do PHP. */
+const NEWLINE = /\r\n|\n\r|\n|\r/;
 
 /**
  * As cores do jogo foram escolhidas para o fundo do cliente; as muito escuras (luminância < 0,35) são
@@ -33,54 +34,20 @@ export function readableColor(hex: string): string {
 }
 
 export function parseGameText(raw: string, opts: { readable?: boolean } = {}): GameTextLine[] {
-  const text = raw.replace(FONT_TAG, '');
+  // str_replace(['\r\n', '\r', '\n'], "\n", $s) do PHP, com as sequências literais de barra + letra
+  const text = raw.split('\\r\\n').join('\n').split('\\r').join('\n').split('\\n').join('\n');
   const lines: GameTextLine[] = [[]];
   let color: string | null = null;
-  let buffer = '';
-
-  const flush = () => {
-    if (buffer) lines[lines.length - 1]!.push({ text: buffer, color });
-    buffer = '';
-  };
-  const newLine = () => {
-    flush();
-    lines.push([]);
-  };
-
-  for (let i = 0; i < text.length; ) {
-    const char = text[i]!;
-    if (char === '\n' || char === '\r') {
-      // quebras reais, como o nl2br do PHP: \r\n conta como uma
-      newLine();
-      i += char === '\r' && text[i + 1] === '\n' ? 2 : 1;
+  for (const part of text.split(COLOR_SPLIT)) {
+    const code = COLOR_CODE.exec(part);
+    if (code) {
+      color = `#${opts.readable ? readableColor(code[1]!) : code[1]!.toLowerCase()}`;
       continue;
     }
-    if (char === '\\' && i + 1 < text.length) {
-      const next = text[i + 1]!;
-      if (next === 'r' || next === 'n') {
-        newLine();
-        // \r\n é uma quebra só
-        i += next === 'r' && text[i + 2] === '\\' && text[i + 3] === 'n' ? 4 : 2;
-        continue;
-      }
-      if (next === '\\' || next === '^' || next === '"') buffer += next;
-      else buffer += char + next;
-      i += 2;
-      continue;
-    }
-    if (char === '^') {
-      const code = COLOR_CODE.exec(text.slice(i, i + 7));
-      if (code) {
-        flush();
-        const hex = code[1]!;
-        color = `#${opts.readable ? readableColor(hex) : hex.toLowerCase()}`;
-        i += 7;
-        continue;
-      }
-    }
-    buffer += char;
-    i += 1;
+    part.split(NEWLINE).forEach((piece, i) => {
+      if (i > 0) lines.push([]);
+      if (piece) lines[lines.length - 1]!.push({ text: piece, color });
+    });
   }
-  flush();
   return lines;
 }
