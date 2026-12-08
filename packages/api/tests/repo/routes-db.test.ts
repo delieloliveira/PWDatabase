@@ -80,6 +80,19 @@ withDb('rota do detalhe do item', () => {
     expect((await app.inject('/pw155/records/40/2241')).json().relations[0].rel).toBe('sell'));
   test('GET /pw155/records/3/12 → redirecionamento para o item', async () =>
     expect((await app.inject('/pw155/records/3/12')).json()).toEqual({ redirect: { kind: 'item', id: 12 } }));
+  test('GET /pw155/monsters?lv=30-39&sort=hp&dir=desc', async () => {
+    const res = await app.inject('/pw155/monsters?lv=30-39&sort=hp&dir=desc');
+    expect(res.statusCode).toBe(200);
+    expect(res.json().total).toBe(153);
+  });
+  test('GET /pw155/monsters/986 passa pelo schema', async () => {
+    const res = await app.inject('/pw155/monsters/986');
+    expect(res.statusCode).toBe(200);
+    expect(res.json().skills.some((s: { when: string }) => s.when === 'hp')).toBe(true);
+  });
+  test('GET /pw155/monsters/99999999 → 404 monster', async () =>
+    expect((await app.inject('/pw155/monsters/99999999')).json().entity).toBe('monster'));
+  test('GET /pw155/filters/monster-types', async () => expect((await app.inject('/pw155/filters/monster-types')).statusCode).toBe(200));
   test('GET /pw155/classes: as 12 classes do Data set com o nome do banco', async () => {
     const res = await app.inject('/pw155/classes');
     expect(res.json()).toHaveLength(12);

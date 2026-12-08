@@ -1,0 +1,1788 @@
+{
+  "lists": [
+    {
+      "query": "p=mobs",
+      "total": 4781,
+      "rows": [
+        {
+          "id": 11604,
+          "cells": [
+            "#11604 ●",
+            "0",
+            "5,000",
+            "0",
+            "Monstros Defensores",
+            "a18 356 549 (20), world 599 508 (22)",
+            "11604"
+          ]
+        },
+        {
+          "id": 11632,
+          "cells": [
+            "#11632 ●",
+            "0",
+            "5,000",
+            "0",
+            "Monstros Defensores",
+            "a20 28 spots",
+            "11632"
+          ]
+        },
+        {
+          "id": 11633,
+          "cells": [
+            "#11633 ●",
+            "0",
+            "5,000",
+            "0",
+            "Monstros Defensores",
+            "a20 7 spots",
+            "11633"
+          ]
+        },
+        {
+          "id": 11634,
+          "cells": [
+            "#11634 ●",
+            "0",
+            "5,000",
+            "0",
+            "Monstros Defensores",
+            "a20 4 spots",
+            "11634"
+          ]
+        },
+        {
+          "id": 11635,
+          "cells": [
+            "#11635 ●",
+            "0",
+            "5,000",
+            "0",
+            "Monstros Defensores",
+            "a20 4 spots",
+            "11635"
+          ]
+        },
+        {
+          "id": 11636,
+          "cells": [
+            "#11636 ●",
+            "0",
+            "5,000",
+            "0",
+            "Monstros Defensores",
+            "a20 3 spots",
+            "11636"
+          ]
+        },
+        {
+          "id": 11638,
+          "cells": [
+            "#11638 ●",
+            "0",
+            "5,000",
+            "0",
+            "Monstros Defensores",
+            "a20 2 spots",
+            "11638"
+          ]
+        },
+        {
+          "id": 39081,
+          "cells": [
+            "6",
+            "0",
+            "0",
+            "0",
+            "Evento de Feriado dos Monstros",
+            "world 478 820 (22)",
+            "39081"
+          ]
+        },
+        {
+          "id": 34394,
+          "cells": [
+            "#34394 ●",
+            "1",
+            "1",
+            "1",
+            "CHEFE para a Expansão 2011",
+            "a39 299 spots",
+            "34394"
+          ]
+        },
+        {
+          "id": 34395,
+          "cells": [
+            "#34395 ●",
+            "1",
+            "1",
+            "1",
+            "CHEFE para a Expansão 2011",
+            "a39 48 spots",
+            "34395"
+          ]
+        },
+        {
+          "id": 34398,
+          "cells": [
+            "#34398",
+            "1",
+            "99,999,999",
+            "1",
+            "CHEFE para a Expansão 2011",
+            "a39 350 548 (3)",
+            "34398"
+          ]
+        },
+        {
+          "id": 40793,
+          "cells": [
+            "#40793",
+            "1",
+            "260,000",
+            "0",
+            "",
+            "world 527 680 (15)",
+            "40793"
+          ]
+        },
+        {
+          "id": 41259,
+          "cells": [
+            "#41259",
+            "1",
+            "99,999,999",
+            "1",
+            "",
+            "a47 449 599 (12)",
+            "41259"
+          ]
+        },
+        {
+          "id": 41601,
+          "cells": [
+            "#41601",
+            "1",
+            "99,999,999",
+            "1",
+            "",
+            "world 536 693 (19)",
+            "41601"
+          ]
+        },
+        {
+          "id": 42400,
+          "cells": [
+            "#42400",
+            "1",
+            "99,999,999",
+            "1",
+            "",
+            "world 568 668 (22)",
+            "42400"
+          ]
+        },
+        {
+          "id": 42744,
+          "cells": [
+            "#42744",
+            "1",
+            "99,999,999",
+            "1",
+            "",
+            "world 568 668 (22)",
+            "42744"
+          ]
+        },
+        {
+          "id": 42745,
+          "cells": [
+            "#42745",
+            "1",
+            "99,999,999",
+            "1",
+            "",
+            "world 2 spots",
+            "42745"
+          ]
+        },
+        {
+          "id": 43126,
+          "cells": [
+            "#43126",
+            "1",
+            "99,999,999",
+            "1",
+            "Festival e Outros Eventos 2014",
+            "world 230 837 (22)",
+            "43126"
+          ]
+        },
+        {
+          "id": 43411,
+          "cells": [
+            "#43411",
+            "1",
+            "99,999,999",
+            "1",
+            "Festival e Outros Eventos 2014",
+            "world 209 312 (52)",
+            "43411"
+          ]
+        },
+        {
+          "id": 43725,
+          "cells": [
+            "#43725",
+            "1",
+            "99,999,999",
+            "1",
+            "PVP de Facções 2014",
+            "world 538 668 (22)",
+            "43725"
+          ]
+        },
+        {
+          "id": 43726,
+          "cells": [
+            "#43726 ●",
+            "1",
+            "7,699",
+            "1",
+            "PVP de Facções 2014",
+            "world 168 991 (25)",
+            "43726"
+          ]
+        },
+        {
+          "id": 43784,
+          "cells": [
+            "#43784 ●",
+            "1",
+            "8,740",
+            "1",
+            "PVP de Facções 2014",
+            "world 280 975 (22)",
+            "43784"
+          ]
+        },
+        {
+          "id": 43785,
+          "cells": [
+            "#43785 ●",
+            "1",
+            "9,582",
+            "1",
+            "PVP de Facções 2014",
+            "world 364 941 (24)",
+            "43785"
+          ]
+        },
+        {
+          "id": 43786,
+          "cells": [
+            "#43786 ●",
+            "1",
+            "10,104",
+            "1",
+            "PVP de Facções 2014",
+            "world 403 949 (22)",
+            "43786"
+          ]
+        },
+        {
+          "id": 43787,
+          "cells": [
+            "#43787 ●",
+            "1",
+            "11,192",
+            "1",
+            "PVP de Facções 2014",
+            "world 524 1004 (23)",
+            "43787"
+          ]
+        },
+        {
+          "id": 43788,
+          "cells": [
+            "#43788 ●",
+            "1",
+            "12,774",
+            "1",
+            "PVP de Facções 2014",
+            "world 671 960 (25)",
+            "43788"
+          ]
+        },
+        {
+          "id": 43789,
+          "cells": [
+            "#43789 ●",
+            "1",
+            "7,605",
+            "1",
+            "PVP de Facções 2014",
+            "world 159 885 (22)",
+            "43789"
+          ]
+        },
+        {
+          "id": 43790,
+          "cells": [
+            "#43790 ●",
+            "1",
+            "8,602",
+            "1",
+            "PVP de Facções 2014",
+            "world 265 842 (27)",
+            "43790"
+          ]
+        },
+        {
+          "id": 43791,
+          "cells": [
+            "#43791 ●",
+            "1",
+            "9,396",
+            "1",
+            "PVP de Facções 2014",
+            "world 334 904 (23)",
+            "43791"
+          ]
+        },
+        {
+          "id": 43792,
+          "cells": [
+            "#43792 ●",
+            "1",
+            "10,564",
+            "1",
+            "PVP de Facções 2014",
+            "world 448 834 (23)",
+            "43792"
+          ]
+        },
+        {
+          "id": 43793,
+          "cells": [
+            "#43793 ●",
+            "1",
+            "11,607",
+            "1",
+            "PVP de Facções 2014",
+            "world 557 917 (23)",
+            "43793"
+          ]
+        },
+        {
+          "id": 43794,
+          "cells": [
+            "#43794 ●",
+            "1",
+            "11,549",
+            "1",
+            "PVP de Facções 2014",
+            "world 560 898 (22)",
+            "43794"
+          ]
+        },
+        {
+          "id": 43795,
+          "cells": [
+            "#43795 ●",
+            "1",
+            "12,187",
+            "1",
+            "PVP de Facções 2014",
+            "world 626 749 (22)",
+            "43795"
+          ]
+        },
+        {
+          "id": 43796,
+          "cells": [
+            "#43796 ●",
+            "1",
+            "7,730",
+            "1",
+            "PVP de Facções 2014",
+            "world 174 724 (23)",
+            "43796"
+          ]
+        },
+        {
+          "id": 43797,
+          "cells": [
+            "#43797 ●",
+            "1",
+            "8,780",
+            "1",
+            "PVP de Facções 2014",
+            "world 285 727 (25)",
+            "43797"
+          ]
+        },
+        {
+          "id": 43798,
+          "cells": [
+            "#43798 ●",
+            "1",
+            "9,792",
+            "1",
+            "PVP de Facções 2014",
+            "world 387 758 (23)",
+            "43798"
+          ]
+        },
+        {
+          "id": 43799,
+          "cells": [
+            "#43799 ●",
+            "1",
+            "10,209",
+            "1",
+            "PVP de Facções 2014",
+            "world 427 726 (22)",
+            "43799"
+          ]
+        },
+        {
+          "id": 43800,
+          "cells": [
+            "#43800 ●",
+            "1",
+            "11,365",
+            "1",
+            "PVP de Facções 2014",
+            "world 529 776 (34)",
+            "43800"
+          ]
+        },
+        {
+          "id": 43801,
+          "cells": [
+            "#43801 ●",
+            "1",
+            "7,212",
+            "1",
+            "PVP de Facções 2014",
+            "world 115 625 (53)",
+            "43801"
+          ]
+        },
+        {
+          "id": 43802,
+          "cells": [
+            "#43802 ●",
+            "1",
+            "8,148",
+            "1",
+            "PVP de Facções 2014",
+            "world 209 543 (23)",
+            "43802"
+          ]
+        },
+        {
+          "id": 43803,
+          "cells": [
+            "#43803 ●",
+            "1",
+            "10,028",
+            "1",
+            "PVP de Facções 2014",
+            "world 398 647 (22)",
+            "43803"
+          ]
+        },
+        {
+          "id": 43804,
+          "cells": [
+            "#43804 ●",
+            "1",
+            "10,405",
+            "1",
+            "PVP de Facções 2014",
+            "world 446 626 (24)",
+            "43804"
+          ]
+        },
+        {
+          "id": 43805,
+          "cells": [
+            "#43805 ●",
+            "1",
+            "11,125",
+            "1",
+            "PVP de Facções 2014",
+            "world 507 675 (23)",
+            "43805"
+          ]
+        },
+        {
+          "id": 43806,
+          "cells": [
+            "#43806 ●",
+            "1",
+            "12,450",
+            "1",
+            "PVP de Facções 2014",
+            "world 641 603 (23)",
+            "43806"
+          ]
+        },
+        {
+          "id": 43807,
+          "cells": [
+            "#43807 ●",
+            "1",
+            "7,814",
+            "1",
+            "PVP de Facções 2014",
+            "world 177 587 (52)",
+            "43807"
+          ]
+        },
+        {
+          "id": 43808,
+          "cells": [
+            "#43808 ●",
+            "1",
+            "8,060",
+            "1",
+            "PVP de Facções 2014",
+            "world 210 530 (23)",
+            "43808"
+          ]
+        },
+        {
+          "id": 43809,
+          "cells": [
+            "#43809 ●",
+            "1",
+            "9,495",
+            "1",
+            "PVP de Facções 2014",
+            "world 348 598 (53)",
+            "43809"
+          ]
+        },
+        {
+          "id": 43810,
+          "cells": [
+            "#43810 ●",
+            "1",
+            "9,336",
+            "1",
+            "PVP de Facções 2014",
+            "world 339 501 (22)",
+            "43810"
+          ]
+        },
+        {
+          "id": 43811,
+          "cells": [
+            "#43811 ●",
+            "1",
+            "10,490",
+            "1",
+            "PVP de Facções 2014",
+            "world 447 588 (22)",
+            "43811"
+          ]
+        },
+        {
+          "id": 43812,
+          "cells": [
+            "#43812 ●",
+            "1",
+            "10,488",
+            "1",
+            "PVP de Facções 2014",
+            "world 449 539 (23)",
+            "43812"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "p=mobs&lv=30-39&sort=hp&dir=desc",
+      "total": 153,
+      "rows": [
+        {
+          "id": 30392,
+          "cells": [
+            "Rompe-céu·Tirano",
+            "35",
+            "411,555",
+            "1",
+            "N/D [KANJI]",
+            "a35 378 664 (3)",
+            "30392"
+          ]
+        },
+        {
+          "id": 30393,
+          "cells": [
+            "Túnica Azul·Tirano",
+            "35",
+            "336,727",
+            "1",
+            "N/D [KANJI]",
+            "a35 380 664 (3)",
+            "30393"
+          ]
+        },
+        {
+          "id": 8245,
+          "cells": [
+            "Mestre das Sombras ●",
+            "35",
+            "269,382",
+            "575",
+            "Chefe 200511",
+            "a08 396 558 (36)",
+            "8245"
+          ]
+        },
+        {
+          "id": 3504,
+          "cells": [
+            "Ju Mang ●",
+            "34",
+            "103,200",
+            "413",
+            "Testar Monstro",
+            "world 332 552 (31)",
+            "3504"
+          ]
+        },
+        {
+          "id": 3503,
+          "cells": [
+            "Raposa Voadora de Elite ●",
+            "34",
+            "103,200",
+            "455",
+            "Testar Monstro",
+            "world 445 913 (36)",
+            "3503"
+          ]
+        },
+        {
+          "id": 43422,
+          "cells": [
+            "Craca",
+            "30",
+            "78,987",
+            "1",
+            "Relacionado à Missão Principal",
+            "world 10 spots",
+            "43422"
+          ]
+        },
+        {
+          "id": 30511,
+          "cells": [
+            "Feitiço de Obsidiana",
+            "30",
+            "74,488",
+            "302",
+            "",
+            "world 433 235 (24)",
+            "30511"
+          ]
+        },
+        {
+          "id": 6770,
+          "cells": [
+            "Carniçal de Elite ●",
+            "35",
+            "37,460",
+            "803",
+            "Testar Monstro",
+            "a02 432 517 (22)",
+            "6770"
+          ]
+        },
+        {
+          "id": 3511,
+          "cells": [
+            "Mei Yao ●",
+            "33",
+            "30,280",
+            "330",
+            "Testar Monstro",
+            "world 9 spots",
+            "3511"
+          ]
+        },
+        {
+          "id": 8252,
+          "cells": [
+            "Predador ●",
+            "38",
+            "27,440",
+            "192",
+            "Monstro",
+            "world 570 539 (22)",
+            "8252"
+          ]
+        },
+        {
+          "id": 3509,
+          "cells": [
+            "Pao Chi ●",
+            "31",
+            "26,760",
+            "310",
+            "Testar Monstro",
+            "world 8 spots",
+            "3509"
+          ]
+        },
+        {
+          "id": 26024,
+          "cells": [
+            "Dente do Mar ●",
+            "30",
+            "25,140",
+            "600",
+            "09Monstros Comuns Nova Classe",
+            "world 694 210 (16)",
+            "26024"
+          ]
+        },
+        {
+          "id": 3506,
+          "cells": [
+            "Yan Sheng",
+            "30",
+            "25,140",
+            "389",
+            "Testar Monstro",
+            "world 474 679 (26)",
+            "3506"
+          ]
+        },
+        {
+          "id": 3514,
+          "cells": [
+            "Anta ●",
+            "30",
+            "22,760",
+            "392",
+            "Testar Monstro",
+            "world 211 645 (52)",
+            "3514"
+          ]
+        },
+        {
+          "id": 6747,
+          "cells": [
+            "Chama Fantasma do Submundo ●",
+            "39",
+            "21,621",
+            "641",
+            "Ferram. do Espírito Flutuante",
+            "a09 16 spots",
+            "6747"
+          ]
+        },
+        {
+          "id": 6737,
+          "cells": [
+            "Escaravelho Demônio do Submundo ●",
+            "39",
+            "21,621",
+            "640",
+            "Elemento Fogo",
+            "a09 8 spots",
+            "6737"
+          ]
+        },
+        {
+          "id": 10292,
+          "cells": [
+            "Guerreiro Réptil",
+            "31",
+            "20,691",
+            "914",
+            "Chefe engraçado",
+            "world 2 spots",
+            "10292"
+          ]
+        },
+        {
+          "id": 2901,
+          "cells": [
+            "Fang Qingzi ●",
+            "32",
+            "20,000",
+            "321",
+            "Testar Monstro",
+            "world 9 spots",
+            "2901"
+          ]
+        },
+        {
+          "id": 6731,
+          "cells": [
+            "Andarilho do Submundo ●",
+            "39",
+            "19,655",
+            "641",
+            "Horror da Caverna",
+            "a09 13 spots",
+            "6731"
+          ]
+        },
+        {
+          "id": 3886,
+          "cells": [
+            "Arvore Infernal ●",
+            "35",
+            "18,938",
+            "420",
+            "Testar Monstro",
+            "world 515 517 (22)",
+            "3886"
+          ]
+        },
+        {
+          "id": 13221,
+          "cells": [
+            "Tumba Fantasma e Torre Maligna ●",
+            "30",
+            "17,877",
+            "612",
+            "Nova versão intern. adicionada",
+            "a08 404 559 (34)",
+            "13221"
+          ]
+        },
+        {
+          "id": 6742,
+          "cells": [
+            "Demônio Zumbi ●",
+            "39",
+            "17,690",
+            "649",
+            "Esqueleto",
+            "a09 10 spots",
+            "6742"
+          ]
+        },
+        {
+          "id": 6741,
+          "cells": [
+            "Carniçal do Submundo ●",
+            "38",
+            "16,457",
+            "629",
+            "Esqueleto",
+            "a09 8 spots",
+            "6741"
+          ]
+        },
+        {
+          "id": 6842,
+          "cells": [
+            "Lanterna Metálica ●",
+            "30",
+            "15,295",
+            "612",
+            "Mímico",
+            "a08 4 spots",
+            "6842"
+          ]
+        },
+        {
+          "id": 3885,
+          "cells": [
+            "Carniçal Sanguinário ●",
+            "31",
+            "13,394",
+            "353",
+            "Testar Monstro",
+            "world 550 780 (32)",
+            "3885"
+          ]
+        },
+        {
+          "id": 6844,
+          "cells": [
+            "Esqueleto de Pedra ●",
+            "31",
+            "13,130",
+            "637",
+            "Esqueleto",
+            "a08 3 spots",
+            "6844"
+          ]
+        },
+        {
+          "id": 6843,
+          "cells": [
+            "Fogo Fantasma das Tumbas ●",
+            "30",
+            "12,514",
+            "617",
+            "Espírito Flutuante",
+            "a08 10 spots",
+            "6843"
+          ]
+        },
+        {
+          "id": 1515,
+          "cells": [
+            "Duende Protetor do Sol",
+            "38",
+            "6,707",
+            "189",
+            "Mímico",
+            "world 664 898 (22)",
+            "1515"
+          ]
+        },
+        {
+          "id": 1367,
+          "cells": [
+            "Soldado Escorpião ●",
+            "38",
+            "6,707",
+            "191",
+            "Escorpião",
+            "world 2 spots",
+            "1367"
+          ]
+        },
+        {
+          "id": 1366,
+          "cells": [
+            "Escorpião-rei Traiçoeiro ●",
+            "36",
+            "6,182",
+            "181",
+            "Escorpião",
+            "world 251 486 (31)",
+            "1366"
+          ]
+        },
+        {
+          "id": 30380,
+          "cells": [
+            "Geoporco ●",
+            "35",
+            "5,926",
+            "1",
+            "N/D [KANJI]",
+            "a35 9 spots",
+            "30380"
+          ]
+        },
+        {
+          "id": 1267,
+          "cells": [
+            "Bruxa do Fogo ●",
+            "39",
+            "5,899",
+            "239",
+            "Ferramentas do Fogoso",
+            "world 445 969 (71)",
+            "1267"
+          ]
+        },
+        {
+          "id": 994,
+          "cells": [
+            "Carniçal Ancestral ●",
+            "39",
+            "5,899",
+            "197",
+            "Ferramentas do Zumbi",
+            "a02 16 spots",
+            "994"
+          ]
+        },
+        {
+          "id": 1419,
+          "cells": [
+            "Rainha da Colméia ●",
+            "39",
+            "5,899",
+            "240",
+            "Ferramentas da Abelha",
+            "world 3 spots",
+            "1419"
+          ]
+        },
+        {
+          "id": 1780,
+          "cells": [
+            "Piranha Mutante ●",
+            "39",
+            "5,768",
+            "227",
+            "Peixe",
+            "world 7 spots",
+            "1780"
+          ]
+        },
+        {
+          "id": 1287,
+          "cells": [
+            "Goblin-líder",
+            "34",
+            "5,676",
+            "169",
+            "Horror da Caverna",
+            "world 238 412 (31)",
+            "1287"
+          ]
+        },
+        {
+          "id": 1266,
+          "cells": [
+            "Princesa do Fogo ●",
+            "38",
+            "5,488",
+            "232",
+            "Ferramentas do Fogoso",
+            "world 445 969 (71)",
+            "1266"
+          ]
+        },
+        {
+          "id": 1742,
+          "cells": [
+            "Raposa do Céu",
+            "38",
+            "5,488",
+            "232",
+            "Ferramentas da Fera Sagrada",
+            "world 265 366 (34)",
+            "1742"
+          ]
+        },
+        {
+          "id": 1741,
+          "cells": [
+            "Serpente dos Céus",
+            "38",
+            "5,488",
+            "232",
+            "Ferramentas da Cobra",
+            "world 2 spots",
+            "1741"
+          ]
+        },
+        {
+          "id": 1743,
+          "cells": [
+            "Serpente Ilusória ●",
+            "38",
+            "5,488",
+            "232",
+            "Ferramentas da Fera Sagrada",
+            "world 2 spots",
+            "1743"
+          ]
+        },
+        {
+          "id": 1482,
+          "cells": [
+            "Carniçal Andarilho ●",
+            "37",
+            "5,271",
+            "187",
+            "Ferramentas do Zumbi",
+            "a02 12 spots",
+            "1482"
+          ]
+        },
+        {
+          "id": 1432,
+          "cells": [
+            "Raposa Branca Voadora ●",
+            "37",
+            "5,271",
+            "227",
+            "Ferramentas da Fera Sagrada",
+            "world 633 846 (31)",
+            "1432"
+          ]
+        },
+        {
+          "id": 1417,
+          "cells": [
+            "Vespa Obscura ●",
+            "37",
+            "5,271",
+            "227",
+            "Ferramentas da Abelha",
+            "world 3 spots",
+            "1417"
+          ]
+        },
+        {
+          "id": 1422,
+          "cells": [
+            "Carniçal Subterrâneo ●",
+            "36",
+            "5,058",
+            "182",
+            "Ferramentas do Zumbi",
+            "a02 11 spots",
+            "1422"
+          ]
+        },
+        {
+          "id": 1416,
+          "cells": [
+            "Escorpião Verde ●",
+            "36",
+            "5,058",
+            "220",
+            "Ferramentas da Abelha",
+            "world 3 spots",
+            "1416"
+          ]
+        },
+        {
+          "id": 1168,
+          "cells": [
+            "Rei dos Caudas Venenosas ●",
+            "32",
+            "5,005",
+            "161",
+            "Escorpião",
+            "world 3 spots",
+            "1168"
+          ]
+        },
+        {
+          "id": 1239,
+          "cells": [
+            "Cobra Naga Azul-Celeste ●",
+            "36",
+            "4,946",
+            "208",
+            "Elemento Água",
+            "world 2 spots",
+            "1239"
+          ]
+        },
+        {
+          "id": 1238,
+          "cells": [
+            "Dama Demoníaca Aquática ●",
+            "36",
+            "4,946",
+            "208",
+            "Elemento Água",
+            "world 4 spots",
+            "1238"
+          ]
+        },
+        {
+          "id": 1479,
+          "cells": [
+            "Peixe de Seda Azul ●",
+            "36",
+            "4,946",
+            "209",
+            "Peixe",
+            "world 5 spots",
+            "1479"
+          ]
+        },
+        {
+          "id": 1728,
+          "cells": [
+            "Donzela das Chamas ●",
+            "35",
+            "4,849",
+            "215",
+            "Ferramentas do Fogoso",
+            "world 2 spots",
+            "1728"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "p=mobs&q=Aranha&all=1&pg=2",
+      "total": 54,
+      "rows": [
+        {
+          "id": 26718,
+          "cells": [
+            "Aranha Filhote",
+            "150",
+            "20,000",
+            "1",
+            "",
+            "world 6 spots",
+            "26718"
+          ]
+        },
+        {
+          "id": 36040,
+          "cells": [
+            "Aranha Invasora do Outono",
+            "150",
+            "72,316",
+            "1",
+            "",
+            "world 4 spots",
+            "36040"
+          ]
+        },
+        {
+          "id": 16995,
+          "cells": [
+            "Aranha Venenosa ●",
+            "150",
+            "26,296",
+            "1",
+            "FB Onda 3",
+            "a28 10 spots",
+            "16995"
+          ]
+        },
+        {
+          "id": 17079,
+          "cells": [
+            "Monstro Aranha Sanguinária ●",
+            "150",
+            "26,374",
+            "1",
+            "Monstro Especial da Fazenda",
+            "a28 20 spots",
+            "17079"
+          ]
+        }
+      ]
+    }
+  ],
+  "details": [
+    {
+      "id": 986,
+      "name": "Espadachim Minotauro",
+      "path": "Monster · Monstro Búfalo · ID 986 · world 31 spots",
+      "stats": {
+        "Level": "47",
+        "HP": "6,701",
+        "Experience": "235",
+        "Spirit": "50",
+        "Coins": "142 ± 112",
+        "Physical attack": "311 – 356",
+        "Magic attack": "414 – 506",
+        "Physical defense": "468",
+        "Magic defense": "Metal 588 · Wood 588 · Water 937 · Fire 588 · Earth 348",
+        "Accuracy": "2,423",
+        "Evasion": "46",
+        "Attack range": "2 m",
+        "Attack speed": "2.5 s",
+        "Speed": "walk 0.8 · run 4 m/s",
+        "Behaviour": "Aggressive",
+        "HP regeneration": "45",
+        "Captured as": "Emb. de Espad. Minotauro"
+      },
+      "desc": null,
+      "drops": [
+        {
+          "id": 8117,
+          "chance": "33.05%"
+        },
+        {
+          "id": 8123,
+          "chance": "17.91%"
+        },
+        {
+          "id": 8612,
+          "chance": "12.85%"
+        },
+        {
+          "id": 8642,
+          "chance": "8.57%"
+        },
+        {
+          "id": 826,
+          "chance": "8%"
+        },
+        {
+          "id": 1982,
+          "chance": "6.54%"
+        },
+        {
+          "id": 11094,
+          "chance": "2.62%"
+        },
+        {
+          "id": 779,
+          "chance": "2.62%"
+        },
+        {
+          "id": 230,
+          "chance": "1.11%"
+        },
+        {
+          "id": 378,
+          "chance": "0.5782%"
+        },
+        {
+          "id": 290,
+          "chance": "0.5684%"
+        },
+        {
+          "id": 283,
+          "chance": "0.556%"
+        },
+        {
+          "id": 249,
+          "chance": "0.556%"
+        },
+        {
+          "id": 306,
+          "chance": "0.5032%"
+        },
+        {
+          "id": 312,
+          "chance": "0.5032%"
+        },
+        {
+          "id": 377,
+          "chance": "0.4559%"
+        },
+        {
+          "id": 289,
+          "chance": "0.4536%"
+        },
+        {
+          "id": 149,
+          "chance": "0.4498%"
+        },
+        {
+          "id": 242,
+          "chance": "0.441%"
+        },
+        {
+          "id": 227,
+          "chance": "0.441%"
+        },
+        {
+          "id": 279,
+          "chance": "0.441%"
+        },
+        {
+          "id": 305,
+          "chance": "0.3945%"
+        },
+        {
+          "id": 311,
+          "chance": "0.3945%"
+        }
+      ],
+      "dropNote": "Items per roll: 0 → 64.76% · 1 → 26.43% · 2 → 7.05% · 3 → 1.76%. Each dropped item is picked by the chance below.",
+      "skills": [
+        [
+          "Ira #41",
+          "1",
+          "below 50% HP, 20%"
+        ],
+        [
+          "Frenesi #43",
+          "1",
+          "below 50% HP, 20%"
+        ]
+      ],
+      "quests": [
+        20325,
+        22662,
+        1518,
+        1880,
+        7852
+      ],
+      "fieldsSummary": "132 set of 287"
+    },
+    {
+      "id": 1718,
+      "name": "Lâmpada do Descaminho",
+      "path": "Monster · Ferramentas do Mímico · ID 1718 · world 2 spots",
+      "stats": {
+        "Level": "31",
+        "HP": "3,908",
+        "Experience": "190",
+        "Spirit": "41",
+        "Coins": "98 ± 73",
+        "Physical attack": "184 – 224",
+        "Magic attack": "257 – 314",
+        "Physical defense": "654",
+        "Magic defense": "Metal 810 · Wood 810 · Water 473 · Fire 1,316 · Earth 810",
+        "Accuracy": "1,663",
+        "Evasion": "33",
+        "Attack range": "4.6 m",
+        "Attack speed": "3.35 s",
+        "Speed": "walk 2.5 · run 4 m/s",
+        "Behaviour": "Aggressive",
+        "HP regeneration": "21"
+      },
+      "desc": null,
+      "drops": [
+        {
+          "id": 8103,
+          "chance": "51.91%"
+        },
+        {
+          "id": 8621,
+          "chance": "13.79%"
+        },
+        {
+          "id": 8651,
+          "chance": "9.19%"
+        },
+        {
+          "id": 1973,
+          "chance": "5.01%"
+        },
+        {
+          "id": 8114,
+          "chance": "4.58%"
+        },
+        {
+          "id": 778,
+          "chance": "3.13%"
+        },
+        {
+          "id": 11094,
+          "chance": "2.01%"
+        },
+        {
+          "id": 342,
+          "chance": "0.7166%"
+        },
+        {
+          "id": 326,
+          "chance": "0.7166%"
+        },
+        {
+          "id": 341,
+          "chance": "0.6839%"
+        },
+        {
+          "id": 325,
+          "chance": "0.6839%"
+        },
+        {
+          "id": 160,
+          "chance": "0.6664%"
+        },
+        {
+          "id": 149,
+          "chance": "0.6664%"
+        },
+        {
+          "id": 137,
+          "chance": "0.6664%"
+        },
+        {
+          "id": 265,
+          "chance": "0.6577%"
+        },
+        {
+          "id": 256,
+          "chance": "0.6577%"
+        },
+        {
+          "id": 272,
+          "chance": "0.6577%"
+        },
+        {
+          "id": 254,
+          "chance": "0.6185%"
+        },
+        {
+          "id": 271,
+          "chance": "0.6185%"
+        },
+        {
+          "id": 263,
+          "chance": "0.6185%"
+        },
+        {
+          "id": 376,
+          "chance": "0.5985%"
+        },
+        {
+          "id": 304,
+          "chance": "0.513%"
+        },
+        {
+          "id": 310,
+          "chance": "0.513%"
+        },
+        {
+          "id": 816,
+          "chance": "0.1298%"
+        }
+      ],
+      "dropNote": "Items per roll: 0 → 69.8% · 1 → 22.65% · 2 → 6.04% · 3 → 1.51%. Each dropped item is picked by the chance below.",
+      "skills": [
+        [
+          "Bola de Fogo #30",
+          "2",
+          "normal attack"
+        ],
+        [
+          "Ira #41",
+          "1",
+          "below 50% HP, 20%"
+        ],
+        [
+          "Perseverança #42",
+          "1",
+          "below 50% HP, 20%"
+        ],
+        [
+          "Frenesi #43",
+          "1",
+          "below 50% HP, 20%"
+        ],
+        [
+          "Bola de Fogo #30",
+          "4",
+          ""
+        ]
+      ],
+      "quests": [],
+      "fieldsSummary": "138 set of 287"
+    },
+    {
+      "id": 7048,
+      "name": "Espectro de Orquídea",
+      "path": "Monster · Ferramentas do Elemento Madeira · ID 7048 · world 32 spots",
+      "stats": {
+        "Level": "80",
+        "HP": "25,116",
+        "Experience": "400",
+        "Spirit": "83",
+        "Coins": "236 ± 191",
+        "Physical attack": "596 – 717",
+        "Magic attack": "822 – 1,004",
+        "Physical defense": "1,364",
+        "Magic defense": "Metal 1,016 · Wood 2,730 · Water 1,714 · Fire 1,714 · Earth 1,714",
+        "Accuracy": "3,990",
+        "Evasion": "79",
+        "Attack range": "4.6 m",
+        "Attack speed": "2.5 s",
+        "Speed": "walk 1 · run 4 m/s",
+        "Behaviour": "Aggressive",
+        "HP regeneration": "144",
+        "Captured as": "Semente de Espectro de Orquídea"
+      },
+      "desc": null,
+      "drops": [
+        {
+          "id": 12755,
+          "chance": "61.78%"
+        },
+        {
+          "id": 8616,
+          "chance": "9.71%"
+        },
+        {
+          "id": 833,
+          "chance": "8.28%"
+        },
+        {
+          "id": 8646,
+          "chance": "6.36%"
+        },
+        {
+          "id": 1983,
+          "chance": "5.52%"
+        },
+        {
+          "id": 783,
+          "chance": "1.62%"
+        },
+        {
+          "id": 11098,
+          "chance": "1.41%"
+        },
+        {
+          "id": 1869,
+          "chance": "0.3015%"
+        },
+        {
+          "id": 1899,
+          "chance": "0.2925%"
+        },
+        {
+          "id": 1883,
+          "chance": "0.2881%"
+        },
+        {
+          "id": 1881,
+          "chance": "0.2881%"
+        },
+        {
+          "id": 1885,
+          "chance": "0.2881%"
+        },
+        {
+          "id": 1875,
+          "chance": "0.2694%"
+        },
+        {
+          "id": 1887,
+          "chance": "0.2641%"
+        },
+        {
+          "id": 1889,
+          "chance": "0.2641%"
+        },
+        {
+          "id": 5281,
+          "chance": "0.2248%"
+        },
+        {
+          "id": 5278,
+          "chance": "0.2248%"
+        },
+        {
+          "id": 5284,
+          "chance": "0.2177%"
+        },
+        {
+          "id": 6217,
+          "chance": "0.21%"
+        },
+        {
+          "id": 6238,
+          "chance": "0.21%"
+        },
+        {
+          "id": 6259,
+          "chance": "0.21%"
+        },
+        {
+          "id": 5242,
+          "chance": "0.2052%"
+        },
+        {
+          "id": 5248,
+          "chance": "0.2052%"
+        },
+        {
+          "id": 5245,
+          "chance": "0.2052%"
+        },
+        {
+          "id": 6175,
+          "chance": "0.191%"
+        },
+        {
+          "id": 6196,
+          "chance": "0.191%"
+        },
+        {
+          "id": 5282,
+          "chance": "0.1655%"
+        },
+        {
+          "id": 5279,
+          "chance": "0.1655%"
+        },
+        {
+          "id": 5249,
+          "chance": "0.1508%"
+        },
+        {
+          "id": 5246,
+          "chance": "0.1508%"
+        },
+        {
+          "id": 5243,
+          "chance": "0.1508%"
+        },
+        {
+          "id": 8158,
+          "chance": "0%"
+        }
+      ],
+      "dropNote": "Items per roll: 0 → 75.94% · 1 → 18.05% · 2 → 4.81% · 3 → 1.2%. Each dropped item is picked by the chance below.",
+      "skills": [
+        [
+          "Maldição Cruel #26",
+          "5",
+          "normal attack"
+        ],
+        [
+          "Maldição Cruel #26",
+          "8",
+          ""
+        ]
+      ],
+      "quests": [
+        2216,
+        3174,
+        3406,
+        4546,
+        6881,
+        6883,
+        6886,
+        6888,
+        8844,
+        20320,
+        27375,
+        2061,
+        7868,
+        9544,
+        22714,
+        23346,
+        23364,
+        23382,
+        23400,
+        2514,
+        2273,
+        27498,
+        27636,
+        3036,
+        22445
+      ],
+      "fieldsSummary": "125 set of 287"
+    },
+    {
+      "id": 43549,
+      "name": "0.39.43549.0",
+      "path": "Monster · PVP de Facções 2014 · ID 43549",
+      "stats": {
+        "Level": "150",
+        "HP": "8,888",
+        "Experience": "1",
+        "Spirit": "1",
+        "Physical attack": "999,999 – 999,999",
+        "Magic attack": "999,999 – 999,999",
+        "Physical defense": "4,000",
+        "Magic defense": "Metal 4,000 · Wood 4,000 · Water 4,000 · Fire 4,000 · Earth 4,000",
+        "Accuracy": "999,999",
+        "Evasion": "2,000",
+        "Attack range": "5 m",
+        "Attack speed": "2 s",
+        "Speed": "walk 4 · run 4 m/s",
+        "Behaviour": "Passive",
+        "HP regeneration": "200"
+      },
+      "desc": null,
+      "drops": [],
+      "dropNote": null,
+      "skills": [],
+      "quests": [],
+      "fieldsSummary": "50 set of 287"
+    }
+  ]
+}

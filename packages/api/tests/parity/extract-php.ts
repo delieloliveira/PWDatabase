@@ -267,7 +267,84 @@ async function locations() {
   return out;
 }
 
-const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record, locations };
+/** Uma lista paginada de entidade (mobs, npcs, mines, recipes): ids da 1ª coluna com link de entidade, total e células. */
+async function entityList(query: string, linkP: string) {
+  const $ = await html(query);
+  const rows = $('table.grid tbody tr')
+    .map((_, tr) => [
+      {
+        id: linkId($(tr).find(`a[href*="p=${linkP}&"]`).first().attr('href')),
+        cells: $(tr)
+          .find('td')
+          .map((__, td) => $(td).text().replace(/\s+/g, ' ').trim())
+          .get(),
+      },
+    ])
+    .get();
+  const pinfo = $('.pager .pinfo').first().text();
+  return { query, total: pinfo ? number(pinfo.split('·')[1] ?? '') : rows.length, rows };
+}
+
+/** A ficha (dt → dd) e os painéis comuns de uma página de entidade. */
+function entityHead($: Cheerio) {
+  const stats: Record<string, string> = {};
+  $('.itemhead dl dt').each((_, dt) => {
+    stats[$(dt).text().trim()] = $(dt).next('dd').text().replace(/\s+/g, ' ').trim();
+  });
+  return {
+    name: $('.itemhead h1').first().text().trim(),
+    path: $('.itemhead .path').first().text().replace(/\s+/g, ' ').trim(),
+    stats,
+    desc: $('.itemhead .desc').first().text().trim() || null,
+  };
+}
+
+function questIds($: Cheerio, title: string) {
+  return $('section.panel')
+    .filter((_, s) => $(s).find('h2').first().clone().children().remove().end().text().trim() === title)
+    .find('tbody tr')
+    .map((_, tr) => linkId($(tr).find('a.quest').attr('href')))
+    .get();
+}
+
+async function mobDetail(id: number) {
+  const $ = await html(`p=mob&id=${id}`);
+  const drops = $('section.panel').filter((_, s) => $(s).find('h2').first().text().trim().startsWith('Drops'));
+  const skills = $('section.panel').filter((_, s) => $(s).find('h2').first().text().trim().startsWith('Skills'));
+  return {
+    id,
+    ...entityHead($),
+    drops: drops
+      .find('.mat')
+      .map((_, m) => ({ id: linkId($(m).find('a').attr('href')), chance: $(m).find('.chance').text().trim() }))
+      .get(),
+    dropNote: drops.find('p.note').text().replace(/\s+/g, ' ').trim() || null,
+    skills: skills
+      .find('tbody tr')
+      .map((_, tr) => [
+        $(tr)
+          .find('td')
+          .map((__, td) => $(td).text().replace(/\s+/g, ' ').trim())
+          .get(),
+      ])
+      .get(),
+    quests: questIds($, 'Quests'),
+    fieldsSummary: $('section.panel details summary h2 .n').last().text().trim(),
+  };
+}
+
+async function monsters() {
+  return {
+    lists: [
+      await entityList('p=mobs', 'mob'),
+      await entityList('p=mobs&lv=30-39&sort=hp&dir=desc', 'mob'),
+      await entityList('p=mobs&q=Aranha&all=1&pg=2', 'mob'),
+    ],
+    details: await Promise.all([986, 1718, 7048, 43549].map(mobDetail)),
+  };
+}
+
+const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record, locations, monsters };
 const name = process.argv[2] ?? '';
 if (!pages[name]) throw new Error(`Página desconhecida: "${name}". Use uma de: ${Object.keys(pages).join(', ')}`);
 const target = join(here, 'reference', `${name}.${DS}.json`);

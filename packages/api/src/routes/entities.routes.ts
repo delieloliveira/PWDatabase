@@ -1,0 +1,146 @@
+import type { FastifyInstance } from 'fastify';
+import type { ZodTypeProvider } from 'fastify-type-provider-zod';
+import { z } from 'zod';
+import { monsterDetail, monsterPage, monsterTypes } from '../repo/monsters.js';
+import { FieldsTableSchema } from './detail.schemas.js';
+import { DsParams, read, repoFor, type ContentOptions } from './items.routes.js';
+import { ErrorSchema, ItemRefSchema, NotFoundSchema, page, PagingQuery, QuestRefSchema, RecordRefSchema, WhereSchema } from './schemas.js';
+
+const int = z.number().int();
+const errors = { 404: NotFoundSchema, 400: ErrorSchema, 500: ErrorSchema };
+const IdParams = DsParams.extend({ id: z.coerce.number().int().nonnegative() });
+const QuestListSchema = z.object({ total: int, rows: z.array(QuestRefSchema) });
+/** Filtro booleano na query: "1"/"true" liga. */
+const flag = z.preprocess((v) => v === '1' || v === 'true' || v === true, z.boolean()).default(false);
+const text = z.string().max(200).optional().catch(undefined);
+
+export const LocationsSchema = z.object({
+  total: int,
+  anyMap: z.boolean(),
+  maps: z.array(
+    z.object({
+      path: z.string(),
+      name: z.string(),
+      points: z.array(z.object({ x: int, y: int, extX: z.number(), extZ: z.number() })),
+      rows: z.array(
+        z.object({
+          x: int,
+          y: int,
+          h: int,
+          num: int,
+          refresh: int,
+          ctrl: int,
+          ctrlName: z.string().nullable(),
+          activeAtStart: z.boolean().nullable(),
+          initGen: z.boolean(),
+          area: z.object({ x: int, z: int }).nullable(),
+        })
+      ),
+      more: int,
+      bounds: z.tuple([int, int, int, int]),
+      image: z.string().nullable(),
+    })
+  ),
+});
+
+const TypeCountSchema = z.array(z.object({ name: z.string(), count: int }));
+
+const MonsterRowSchema = z.object({
+  id: int,
+  name: z.string(),
+  aggressive: z.boolean(),
+  level: int,
+  life: z.number(),
+  exp: z.number(),
+  typeName: z.string().nullable(),
+  where: WhereSchema,
+});
+
+const MonsterDetailSchema = z.object({
+  monster: z.object({ id: int, name: z.string(), typeName: z.string().nullable(), list: int }),
+  where: WhereSchema,
+  stats: z.array(
+    z.object({
+      key: z.string(),
+      value: z.number().optional(),
+      variance: z.number().optional(),
+      min: z.number().optional(),
+      max: z.number().optional(),
+      walk: z.number().optional(),
+      run: z.number().optional(),
+      aggressive: z.boolean().optional(),
+      elements: z.array(z.object({ element: z.enum(['metal', 'wood', 'water', 'fire', 'earth']), value: z.number() })).optional(),
+    })
+  ),
+  links: z.object({
+    petEgg: z.object({ id: int, item: ItemRefSchema.nullable() }).nullable(),
+    leavesResource: z.object({ resource: RecordRefSchema, count: int }).nullable(),
+    summons: z.object({ monster: RecordRefSchema, count: int }).nullable(),
+    usedByNpcs: z.array(RecordRefSchema),
+  }),
+  drops: z.object({
+    rows: z.array(z.object({ id: int, item: ItemRefSchema.nullable(), prob: z.number() })),
+    dropTimes: int,
+    perRoll: z.array(z.object({ n: int, prob: z.number() })),
+  }),
+  skills: z.array(
+    z.object({
+      id: int,
+      name: z.string().nullable(),
+      level: z.number().nullable(),
+      when: z.enum(['always', 'normal', 'death', 'hp']),
+      hpBelow: int.nullable(),
+      prob: z.number().nullable(),
+    })
+  ),
+  quests: QuestListSchema,
+  locations: LocationsSchema,
+  fields: FieldsTableSchema,
+});
+
+export async function entitiesRoutes(fastify: FastifyInstance, opts: ContentOptions) {
+  const app = fastify.withTypeProvider<ZodTypeProvider>();
+  const repo = repoFor(opts);
+
+  app.get(
+    '/:ds/monsters',
+    {
+      schema: {
+        tags: ['Monstros'],
+        summary: 'Monstros com filtros (nome, faixa de nível, tipo; só os que estão em algum mapa, salvo all=1)',
+        params: DsParams,
+        querystring: z.object({ q: text, lv: text, t: text, all: flag, ...PagingQuery }),
+        response: { 200: page(MonsterRowSchema), ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => monsterPage(r, req.query));
+    }
+  );
+
+  app.get(
+    '/:ds/monsters/:id',
+    {
+      schema: {
+        tags: ['Monstros'],
+        summary: 'Monstro: ficha, drops, skills, quests, localizações e campos',
+        params: IdParams,
+        response: { 200: MonsterDetailSchema, ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => monsterDetail(r, req.params.id));
+    }
+  );
+
+  app.get(
+    '/:ds/filters/monster-types',
+    { schema: { tags: ['Monstros'], summary: 'Tipos de monstro para o filtro', params: DsParams, response: { 200: TypeCountSchema, ...errors } } },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => monsterTypes(r));
+    }
+  );
+}
