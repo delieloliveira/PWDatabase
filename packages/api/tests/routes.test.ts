@@ -212,8 +212,15 @@ describe('erro do banco × erro do código em /home e /meta', () => {
 });
 
 describe('erro do banco nas rotas de conteúdo (read)', () => {
-  /** Repo em que toda consulta falha com `err`. */
-  const failingRepo = (err: unknown) => new Proxy({}, { get: () => () => Promise.reject(err) }) as never;
+  /** Repo em que toda chamada falha com `err`, também em acessos encadeados (repo.pool.query(...)). */
+  const failingRepo = (err: unknown): never => {
+    const fn = () => Promise.reject(err);
+    const handler: ProxyHandler<typeof fn> = {
+      get: (_t, prop) => (prop === 'then' ? undefined : new Proxy(fn, handler)),
+      apply: () => Promise.reject(err),
+    };
+    return new Proxy(fn, handler) as never;
+  };
   test.each([
     ['EPIPE', Object.assign(new Error('write EPIPE'), { code: 'EPIPE' })],
     ['EAI_AGAIN', Object.assign(new Error('dns'), { code: 'EAI_AGAIN' })],

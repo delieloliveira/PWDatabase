@@ -31,7 +31,8 @@ const HomeSchema = z.object({
 });
 
 const NotFoundSchema = z.object({ code: z.literal('NOT_FOUND'), entity: z.string(), id: z.string() });
-const DatabaseErrorSchema = z.object({ code: z.literal('DATABASE_ERROR') });
+/** 500: falha do banco ou erro do nosso código. */
+const ServerErrorSchema = z.object({ code: z.enum(['DATABASE_ERROR', 'INTERNAL_ERROR']) });
 const DsParams = z.object({ ds: z.string() });
 
 /** '2026-12-07 21:27:06Z' (como o importador grava) → '2026-12-07T21:27:06Z'. */
@@ -106,7 +107,7 @@ export async function datasetRoutes(
         tags: ['Data sets'],
         summary: 'Versões dos arquivos e data da importação (rodapé)',
         params: DsParams,
-        response: { 200: MetaSchema, 404: NotFoundSchema, 500: DatabaseErrorSchema },
+        response: { 200: MetaSchema, 404: NotFoundSchema, 500: ServerErrorSchema },
       },
     },
     async (request) => {
@@ -129,7 +130,7 @@ export async function datasetRoutes(
         tags: ['Data sets'],
         summary: 'Contagens dos cartões da home',
         params: DsParams,
-        response: { 200: HomeSchema, 404: NotFoundSchema, 500: DatabaseErrorSchema },
+        response: { 200: HomeSchema, 404: NotFoundSchema, 500: ServerErrorSchema },
       },
     },
     async (request) => {
