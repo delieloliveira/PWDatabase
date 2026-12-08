@@ -101,6 +101,10 @@ msgstr ""
 msgid "{fee} moedas"
 msgstr ""
 
+#: src/ui/Locations.tsx
+msgid "{maps, plural, one {# mapa} other {# mapas}}"
+msgstr ""
+
 #: src/ui/FieldsTable.tsx
 msgid "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
 msgstr ""
@@ -118,7 +122,7 @@ msgid "{title} · PW Database"
 msgstr ""
 
 #: src/ui/Locations.tsx
-msgid "{total} pontos em {maps} mapas"
+msgid "{total, plural, one {# ponto} other {# pontos}}"
 msgstr ""
 
 #: src/ui/WhereText.tsx
@@ -311,6 +315,11 @@ msgid "ataques/s"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.randprop"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.4"
 msgstr ""
@@ -444,6 +453,11 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
+msgid "service.talk"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
 msgid "stats.mode.melee"
 msgstr ""
 
@@ -570,6 +584,7 @@ msgid "elements.data v{elementsVersion}"
 msgstr ""
 
 #: src/screens/ItemScreen.tsx
+#: src/ui/Locations.tsx
 msgid "em"
 msgstr ""
 
@@ -600,6 +615,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.skill"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.cross_server"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -718,6 +738,11 @@ msgid "req.strength"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.force"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.STONE_ESSENCE"
 msgstr ""
@@ -752,6 +777,11 @@ msgid "Grade"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.engrave"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.0"
 msgstr ""
@@ -767,6 +797,11 @@ msgstr ""
 
 #: src/screens/EntityDetails.tsx
 msgid "Habilidades"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.goblin_skill"
 msgstr ""
 
 #. js-lingui-explicit-id

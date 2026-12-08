@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
+import { plural } from '@lingui/core/macro';
 import type { Locations as Data } from '../api/client';
 import { respawn } from '../game/format';
 import { useVersion } from '../layout/useVersion';
@@ -44,7 +45,7 @@ export function Locations({ data }: { data: Data }) {
   return (
     <Panel
       title={t`Localizações`}
-      count={t`${total} pontos em ${maps} mapas`}
+      count={plural(total, { one: '# ponto', other: '# pontos' }) + ' ' + t`em` + ' ' + plural(maps, { one: '# mapa', other: '# mapas' })}
     >
       {data.maps.map((m) => (
         <div key={m.path} className="loc">

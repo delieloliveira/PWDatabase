@@ -70,6 +70,11 @@ function ListPage({ title, filters, page, error, head, children }: {
 function useFilters<T extends Search>(initial: T) {
   const navigate = useNavigate();
   const [values, setValues] = useState<T>(initial);
+  // o formulário acompanha a URL (voltar, avançar, link da barra lateral, troca de tipo)
+  const key = JSON.stringify(initial);
+  useEffect(() => {
+    setValues(JSON.parse(key) as T);
+  }, [key]);
   const set = (k: keyof T, v: T[keyof T]) => setValues((prev) => ({ ...prev, [k]: v }));
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -306,7 +311,8 @@ export function RecipesScreen() {
             value={f.values.maj}
             onChange={(e) => {
               // trocar o tipo limpa o subtipo e já filtra, como o PHP
-              const search: Search = { ...(s.q ? { q: s.q } : {}), ...(e.target.value ? { maj: e.target.value } : {}), ...(s.all ? { all: true } : {}) };
+              const q = f.values.q.trim();
+              const search: Search = { ...(q ? { q } : {}), ...(e.target.value ? { maj: e.target.value } : {}), ...(f.values.all ? { all: true } : {}) };
               void navigate({ to: '.', search: search as never });
             }}
           >

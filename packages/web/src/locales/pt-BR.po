@@ -101,6 +101,10 @@ msgstr "{crumb} · PW Database"
 msgid "{fee} moedas"
 msgstr "{fee} moedas"
 
+#: src/ui/Locations.tsx
+msgid "{maps, plural, one {# mapa} other {# mapas}}"
+msgstr "{maps, plural, one {# mapa} other {# mapas}}"
+
 #: src/ui/FieldsTable.tsx
 msgid "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
 msgstr "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
@@ -118,8 +122,8 @@ msgid "{title} · PW Database"
 msgstr "{title} · PW Database"
 
 #: src/ui/Locations.tsx
-msgid "{total} pontos em {maps} mapas"
-msgstr "{total} pontos em {maps} mapas"
+msgid "{total, plural, one {# ponto} other {# pontos}}"
+msgstr "{total, plural, one {# ponto} other {# pontos}}"
 
 #: src/ui/WhereText.tsx
 msgid "+{count} mapas"
@@ -311,6 +315,11 @@ msgid "ataques/s"
 msgstr "ataques/s"
 
 #. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.randprop"
+msgstr "Atributos aleatórios"
+
+#. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.4"
 msgstr "Bárbaro"
@@ -444,6 +453,11 @@ msgstr "Conteúdo do jogo disponível só em português."
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
+msgid "service.talk"
+msgstr "Conversa"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
 msgid "stats.mode.melee"
 msgstr "Corpo a corpo"
 
@@ -570,6 +584,7 @@ msgid "elements.data v{elementsVersion}"
 msgstr "elements.data v{elementsVersion}"
 
 #: src/screens/ItemScreen.tsx
+#: src/ui/Locations.tsx
 msgid "em"
 msgstr "em"
 
@@ -601,6 +616,11 @@ msgstr "Engasta"
 #: src/i18n/vocab.ts
 msgid "service.skill"
 msgstr "Ensina habilidades"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.cross_server"
+msgstr "Entre servidores"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -718,6 +738,11 @@ msgid "req.strength"
 msgstr "Força"
 
 #. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.force"
+msgstr "Forças"
+
+#. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.STONE_ESSENCE"
 msgstr "Fragmento"
@@ -752,6 +777,11 @@ msgid "Grade"
 msgstr "Grade"
 
 #. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.engrave"
+msgstr "Gravação"
+
+#. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.0"
 msgstr "Guerreiro"
@@ -768,6 +798,11 @@ msgstr "Habilidade de criação"
 #: src/screens/EntityDetails.tsx
 msgid "Habilidades"
 msgstr "Habilidades"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.goblin_skill"
+msgstr "Habilidades de gênio"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts

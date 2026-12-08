@@ -75,3 +75,38 @@ describe('detalhes', () => {
     expect(await screen.findByRole('heading', { name: 'Monstro #1 não encontrado' })).toBeInTheDocument();
   });
 });
+
+describe('regressões da revisão', () => {
+  test('receitas: trocar o tipo e depois Filtrar mantém o tipo novo e sem subtipo', async () => {
+    const app = renderAt('/pw155/receitas?maj=Novos%20Itens&sub=X');
+    const type = await screen.findByRole('combobox', { name: 'Tipo' });
+    await waitFor(() => expect(within(type).getAllByRole('option').length).toBeGreaterThan(1));
+    await userEvent.selectOptions(type, '+Chance de Refino');
+    await waitFor(() => expect(app.router.state.location.search).toEqual({ maj: '+Chance de Refino' }));
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Tipo' })).toHaveValue('+Chance de Refino'));
+    await userEvent.click(screen.getByRole('button', { name: 'Filtrar' }));
+    await waitFor(() => expect(app.router.state.location.search).toEqual({ maj: '+Chance de Refino' }));
+  });
+
+  test('monstros: sair do filtro pela URL limpa a caixa de nome', async () => {
+    const app = renderAt('/pw155/monstros?q=Aranha');
+    const box = await screen.findByRole('searchbox', { name: 'Nome do monstro' });
+    expect(box).toHaveValue('Aranha');
+    await app.router.navigate({ to: '/{-$lang}/$version/monstros', params: { version: 'pw155' } });
+    await waitFor(() => expect(screen.getByRole('searchbox', { name: 'Nome do monstro' })).toHaveValue(''));
+  });
+
+  test('localizações com plural: 1 ponto em 1 mapa', async () => {
+    renderAt('/pw155/npcs/2161');
+    expect(await screen.findByRole('region', { name: /Localizações/ })).toHaveTextContent(/2 pontos em 1 mapa(?!s)/);
+  });
+
+  test('serviços do NPC sempre em pt-BR', async () => {
+    const { humanizeField, serviceLabel } = await import('../src/i18n/vocab');
+    const { i18n } = await import('@lingui/core');
+    // sem chave no catálogo, o rótulo cai no nome do campo em inglês ("Goblin skill")
+    for (const core of ['talk', 'engrave', 'cross_server', 'force', 'randprop', 'goblin_skill']) {
+      expect(serviceLabel(i18n, core)).not.toBe(humanizeField(core));
+    }
+  });
+});

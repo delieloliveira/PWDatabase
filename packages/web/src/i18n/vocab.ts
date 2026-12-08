@@ -128,6 +128,12 @@ const SERVICES: Record<string, MessageDescriptor> = {
   equipbind: msg({ id: 'service.equipbind', message: 'Vincula equipamento' }),
   equipdestroy: msg({ id: 'service.equipdestroy', message: 'Destrói vínculo' }),
   equipundestroy: msg({ id: 'service.equipundestroy', message: 'Restaura vínculo' }),
+  talk: msg({ id: 'service.talk', message: 'Conversa' }),
+  engrave: msg({ id: 'service.engrave', message: 'Gravação' }),
+  cross_server: msg({ id: 'service.cross_server', message: 'Entre servidores' }),
+  force: msg({ id: 'service.force', message: 'Forças' }),
+  randprop: msg({ id: 'service.randprop', message: 'Atributos aleatórios' }),
+  goblin_skill: msg({ id: 'service.goblin_skill', message: 'Habilidades de gênio' }),
 };
 
 export const monsterStatLabel = pick(MONSTER_STATS);
