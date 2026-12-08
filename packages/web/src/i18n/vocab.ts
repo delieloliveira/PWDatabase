@@ -77,3 +77,59 @@ export function humanizeField(field: string): string {
   const s = field.replace(/_/g, ' ');
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+
+const MONSTER_STATS: Record<string, MessageDescriptor> = {
+  level: msg({ id: 'mstat.level', message: 'Nível' }),
+  hp: msg({ id: 'mstat.hp', message: 'HP' }),
+  exp: msg({ id: 'mstat.exp', message: 'Experiência' }),
+  spirit: msg({ id: 'mstat.spirit', message: 'Espírito' }),
+  coins: msg({ id: 'mstat.coins', message: 'Moedas' }),
+  physicalAttack: msg({ id: 'mstat.physicalAttack', message: 'Ataque físico' }),
+  magicAttack: msg({ id: 'mstat.magicAttack', message: 'Ataque mágico' }),
+  physicalDefense: msg({ id: 'mstat.physicalDefense', message: 'Defesa física' }),
+  magicDefense: msg({ id: 'mstat.magicDefense', message: 'Defesa mágica' }),
+  accuracy: msg({ id: 'mstat.accuracy', message: 'Precisão' }),
+  evasion: msg({ id: 'mstat.evasion', message: 'Esquiva' }),
+  attackRange: msg({ id: 'mstat.attackRange', message: 'Alcance' }),
+  attackSpeed: msg({ id: 'mstat.attackSpeed', message: 'Velocidade de ataque' }),
+  speed: msg({ id: 'mstat.speed', message: 'Velocidade' }),
+  behaviour: msg({ id: 'mstat.behaviour', message: 'Comportamento' }),
+  hpRegen: msg({ id: 'mstat.hpRegen', message: 'Regeneração de HP' }),
+  metal: msg({ id: 'element.metal', message: 'Metal' }),
+  wood: msg({ id: 'element.wood', message: 'Madeira' }),
+  water: msg({ id: 'element.water', message: 'Água' }),
+  fire: msg({ id: 'element.fire', message: 'Fogo' }),
+  earth: msg({ id: 'element.earth', message: 'Terra' }),
+};
+
+const SERVICES: Record<string, MessageDescriptor> = {
+  sell: msg({ id: 'service.sell', message: 'Vende' }),
+  buy: msg({ id: 'service.buy', message: 'Compra' }),
+  repair: msg({ id: 'service.repair', message: 'Conserta' }),
+  install: msg({ id: 'service.install', message: 'Engasta' }),
+  uninstall: msg({ id: 'service.uninstall', message: 'Desengasta' }),
+  task_out: msg({ id: 'service.task_out', message: 'Entrega quests' }),
+  task_in: msg({ id: 'service.task_in', message: 'Recebe quests' }),
+  task_matter: msg({ id: 'service.task_matter', message: 'Itens de quest' }),
+  skill: msg({ id: 'service.skill', message: 'Ensina habilidades' }),
+  heal: msg({ id: 'service.heal', message: 'Cura' }),
+  transmit: msg({ id: 'service.transmit', message: 'Teletransporte' }),
+  transport: msg({ id: 'service.transport', message: 'Transporte' }),
+  proxy: msg({ id: 'service.proxy', message: 'Procurador' }),
+  storage: msg({ id: 'service.storage', message: 'Armazém' }),
+  make: msg({ id: 'service.make', message: 'Cria' }),
+  decompose: msg({ id: 'service.decompose', message: 'Decompõe' }),
+  identify: msg({ id: 'service.identify', message: 'Identifica' }),
+  war_towerbuild: msg({ id: 'service.war_towerbuild', message: 'Torres de guerra' }),
+  resetprop: msg({ id: 'service.resetprop', message: 'Redistribui atributos' }),
+  petname: msg({ id: 'service.petname', message: 'Nome de mascote' }),
+  petlearnskill: msg({ id: 'service.petlearnskill', message: 'Habilidades de mascote' }),
+  petforgetskill: msg({ id: 'service.petforgetskill', message: 'Esquecer habilidade de mascote' }),
+  equipbind: msg({ id: 'service.equipbind', message: 'Vincula equipamento' }),
+  equipdestroy: msg({ id: 'service.equipdestroy', message: 'Destrói vínculo' }),
+  equipundestroy: msg({ id: 'service.equipundestroy', message: 'Restaura vínculo' }),
+};
+
+export const monsterStatLabel = pick(MONSTER_STATS);
+/** Serviço do NPC pelo nome do campo (sell, make, task_out…); sem tradução, o nome do campo legível. */
+export const serviceLabel = (i18n: I18n, core: string) => (SERVICES[core] ? i18n._(SERVICES[core]) : humanizeField(core));

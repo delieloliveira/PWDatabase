@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pt-BR\n"
 
+#: src/screens/EntityDetails.tsx
+msgid " ou "
+msgstr " ou "
+
 #: src/ui/ItemLink.tsx
 msgid "(sem nome)"
 msgstr "(sem nome)"
@@ -65,6 +69,11 @@ msgstr "{0, plural, one {{1} receita} other {{2} receitas}}"
 msgid "{0, plural, one {{1} recurso} other {{2} recursos}}"
 msgstr "{0, plural, one {{1} recurso} other {{2} recursos}}"
 
+#. placeholder {0}: d.npcs.total
+#: src/screens/EntityDetails.tsx
+msgid "{0, plural, one {# NPC} other {# NPCs}}"
+msgstr "{0, plural, one {# NPC} other {# NPCs}}"
+
 #. placeholder {0}: m.points
 #: src/ui/WhereText.tsx
 msgid "{0, plural, one {# ponto} other {# pontos}}"
@@ -75,6 +84,11 @@ msgstr "{0, plural, one {# ponto} other {# pontos}}"
 msgid "{0, plural, one {# receita} other {# receitas}}"
 msgstr "{0, plural, one {# receita} other {# receitas}}"
 
+#. placeholder {0}: m.more
+#: src/ui/Locations.tsx
+msgid "{0, plural, one {+# ponto a mais neste mapa.} other {+# pontos a mais neste mapa.}}"
+msgstr "{0, plural, one {+# ponto a mais neste mapa.} other {+# pontos a mais neste mapa.}}"
+
 #: src/ui/ItemParts.tsx
 msgid "{chance} de chance"
 msgstr "{chance} de chance"
@@ -83,15 +97,29 @@ msgstr "{chance} de chance"
 msgid "{crumb} · PW Database"
 msgstr "{crumb} · PW Database"
 
+#: src/screens/EntityDetails.tsx
+msgid "{fee} moedas"
+msgstr "{fee} moedas"
+
 #: src/ui/FieldsTable.tsx
 msgid "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
 msgstr "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
 
+#: src/screens/EntityDetails.tsx
+msgid "{skill} nível {level}"
+msgstr "{skill} nível {level}"
+
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/RecordScreen.tsx
 msgid "{title} · PW Database"
 msgstr "{title} · PW Database"
+
+#: src/ui/Locations.tsx
+msgid "{total} pontos em {maps} mapas"
+msgstr "{total} pontos em {maps} mapas"
 
 #: src/ui/WhereText.tsx
 msgid "+{count} mapas"
@@ -101,6 +129,18 @@ msgstr "+{count} mapas"
 #: src/i18n/vocab.ts
 msgid "stats.mode.ranged"
 msgstr "À distância"
+
+#: src/screens/EntityDetails.tsx
+msgid "abaixo de {hp}% do HP"
+msgstr "abaixo de {hp}% do HP"
+
+#: src/screens/EntityDetails.tsx
+msgid "abaixo de {hp}% do HP, {chance}"
+msgstr "abaixo de {hp}% do HP, {chance}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Ação"
+msgstr "Ação"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -132,9 +172,28 @@ msgstr "Addons"
 msgid "addonGroup.addons"
 msgstr "Addons"
 
+#: src/screens/EntityLists.tsx
+msgid "agressivo"
+msgstr "agressivo"
+
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
+msgid "Agressivo"
+msgstr "Agressivo"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "element.water"
+msgstr "Água"
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "stats.attackRange"
+msgstr "Alcance"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.attackRange"
 msgstr "Alcance"
 
 #. js-lingui-explicit-id
@@ -146,6 +205,10 @@ msgstr "Alcance fraco"
 #: src/i18n/domain.ts
 msgid "list.QUIVER_ESSENCE"
 msgstr "Aljava"
+
+#: src/screens/EntityDetails.tsx
+msgid "andando {walk} · correndo {run} m/s"
+msgstr "andando {walk} · correndo {run} m/s"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -162,10 +225,22 @@ msgstr "Ao dropar"
 msgid "addonGroup.dropOrCraft"
 msgstr "Ao dropar ou criar"
 
+#: src/screens/EntityDetails.tsx
+msgid "ao morrer"
+msgstr "ao morrer"
+
+#: src/screens/EntityDetails.tsx
+msgid "Aprimora"
+msgstr "Aprimora"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.8"
 msgstr "Arcano"
+
+#: src/ui/Locations.tsx
+msgid "área {ax}×{az}"
+msgstr "área {ax}×{az}"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -186,6 +261,11 @@ msgstr "Armaduras"
 #: src/i18n/domain.ts
 msgid "group.weapons"
 msgstr "Armas"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.storage"
+msgstr "Armazém"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -209,8 +289,22 @@ msgstr "Ataque físico"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
+msgid "mstat.physicalAttack"
+msgstr "Ataque físico"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
 msgid "stats.magicAttack"
 msgstr "Ataque mágico"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.magicAttack"
+msgstr "Ataque mágico"
+
+#: src/screens/EntityDetails.tsx
+msgid "ataque normal"
+msgstr "ataque normal"
 
 #: src/ui/ItemParts.tsx
 msgid "ataques/s"
@@ -220,6 +314,10 @@ msgstr "ataques/s"
 #: src/i18n/domain.ts
 msgid "class.4"
 msgstr "Bárbaro"
+
+#: src/screens/EntityDetails.tsx
+msgid "Baseado no monstro"
+msgstr "Baseado no monstro"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -266,9 +364,25 @@ msgstr "Buscar itens, monstros, NPCs, quests ou ID"
 msgid "Buscar no banco de dados"
 msgstr "Buscar no banco de dados"
 
+#: src/screens/EntityDetails.tsx
+msgid "Cada item coletado é escolhido pelas chances mostradas."
+msgstr "Cada item coletado é escolhido pelas chances mostradas."
+
+#: src/screens/EntityDetails.tsx
+msgid "Cada item dropado é escolhido pela chance abaixo."
+msgstr "Cada item dropado é escolhido pela chance abaixo."
+
+#: src/screens/EntityDetails.tsx
+msgid "Capturado como"
+msgstr "Capturado como"
+
 #: src/screens/ItemScreen.tsx
 msgid "Chance"
 msgstr "Chance"
+
+#: src/screens/EntityDetails.tsx
+msgid "Chance de falha"
+msgstr "Chance de falha"
 
 #: src/ui/ClassChips.tsx
 msgid "Classes que podem usar"
@@ -277,6 +391,10 @@ msgstr "Classes que podem usar"
 #: src/screens/ItemScreen.tsx
 msgid "Coletado de"
 msgstr "Coletado de"
+
+#: src/screens/EntityDetails.tsx
+msgid "Coletores ao mesmo tempo"
+msgstr "Coletores ao mesmo tempo"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -291,6 +409,20 @@ msgstr "Como"
 msgid "Como o jogo mostra: tipo de propriedade {addonType} do configs\\item_ext_prop.txt."
 msgstr "Como o jogo mostra: tipo de propriedade {addonType} do configs\\item_ext_prop.txt."
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.behaviour"
+msgstr "Comportamento"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.buy"
+msgstr "Compra"
+
+#: src/screens/EntityDetails.tsx
+msgid "Conclui quests"
+msgstr "Conclui quests"
+
 #: src/screens/ItemScreen.tsx
 #: src/screens/RecordScreen.tsx
 msgid "Conjunto"
@@ -301,6 +433,11 @@ msgstr "Conjunto"
 msgid "list.SUITE_ESSENCE"
 msgstr "Conjunto"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.repair"
+msgstr "Conserta"
+
 #: src/layout/Shell.tsx
 msgid "Conteúdo do jogo disponível só em português."
 msgstr "Conteúdo do jogo disponível só em português."
@@ -310,9 +447,23 @@ msgstr "Conteúdo do jogo disponível só em português."
 msgid "stats.mode.melee"
 msgstr "Corpo a corpo"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.make"
+msgstr "Cria"
+
 #: src/screens/ItemScreen.tsx
 msgid "Criado com"
 msgstr "Criado com"
+
+#: src/screens/EntityDetails.tsx
+msgid "Criado em"
+msgstr "Criado em"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.heal"
+msgstr "Cura"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -323,6 +474,11 @@ msgstr "Dado de Quest"
 #: src/i18n/vocab.ts
 msgid "quest.use.given"
 msgstr "Dado pela quest"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.decompose"
+msgstr "Decompõe"
 
 #: src/screens/ItemScreen.tsx
 msgid "Decompõe em"
@@ -342,14 +498,42 @@ msgstr "Decomposição"
 msgid "stats.physicalDefense"
 msgstr "Defesa física"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.physicalDefense"
+msgstr "Defesa física"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.magicDefense"
+msgstr "Defesa mágica"
+
+#: src/screens/EntityDetails.tsx
+msgid "Deixa o recurso"
+msgstr "Deixa o recurso"
+
+#: src/screens/EntityDetails.tsx
+msgid "Deixado por"
+msgstr "Deixado por"
+
 #: src/screens/ItemScreen.tsx
 msgid "Descrição"
 msgstr "Descrição"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
+msgid "service.uninstall"
+msgstr "Desengasta"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
 msgid "req.dexterity"
 msgstr "Destreza"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.equipdestroy"
+msgstr "Destrói vínculo"
 
 #: src/screens/ItemScreen.tsx
 msgid "Detalhes do item"
@@ -367,6 +551,10 @@ msgstr "Dropa"
 #: src/screens/ItemScreen.tsx
 msgid "Dropado por"
 msgstr "Dropado por"
+
+#: src/screens/EntityDetails.tsx
+msgid "Drops"
+msgstr "Drops"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -406,6 +594,21 @@ msgstr "Em construção"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
+msgid "service.install"
+msgstr "Engasta"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.skill"
+msgstr "Ensina habilidades"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.task_out"
+msgstr "Entrega quests"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
 msgid "quest.use.want_item"
 msgstr "Entregar para concluir"
 
@@ -414,11 +617,45 @@ msgstr "Entregar para concluir"
 msgid "list.GOBLIN_EQUIP_ESSENCE"
 msgstr "Equipamento de Gênio"
 
+#: src/screens/EntityDetails.tsx
+msgid "Espírito"
+msgstr "Espírito"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.spirit"
+msgstr "Espírito"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.petforgetskill"
+msgstr "Esquecer habilidade de mascote"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.evasion"
+msgstr "Esquiva"
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "stats.evasion"
 msgstr "Evasão"
 
+#: src/screens/EntityLists.tsx
+msgid "Exp"
+msgstr "Exp"
+
+#: src/screens/EntityDetails.tsx
+msgid "Experiência"
+msgstr "Experiência"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.exp"
+msgstr "Experiência"
+
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Faz"
 msgstr "Faz"
@@ -428,13 +665,47 @@ msgstr "Faz"
 msgid "relation.recipe_out"
 msgstr "Faz"
 
+#: src/screens/EntityDetails.tsx
+msgid "Faz por criação"
+msgstr "Faz por criação"
+
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
+msgid "Ferramenta"
+msgstr "Ferramenta"
+
 #: src/screens/ItemScreen.tsx
 msgid "Ferramenta de coleta de"
 msgstr "Ferramenta de coleta de"
 
+#: src/screens/EntityDetails.tsx
+msgid "Ficha da receita"
+msgstr "Ficha da receita"
+
 #: src/screens/ItemScreen.tsx
 msgid "Ficha do item"
 msgstr "Ficha do item"
+
+#: src/screens/EntityDetails.tsx
+msgid "Ficha do monstro"
+msgstr "Ficha do monstro"
+
+#: src/screens/EntityDetails.tsx
+msgid "Ficha do NPC"
+msgstr "Ficha do NPC"
+
+#: src/screens/EntityDetails.tsx
+msgid "Ficha do recurso"
+msgstr "Ficha do recurso"
+
+#: src/screens/EntityLists.tsx
+msgid "Filtrar"
+msgstr "Filtrar"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "element.fire"
+msgstr "Fogo"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -455,6 +726,14 @@ msgstr "Fragmento"
 #: src/i18n/domain.ts
 msgid "group.gems"
 msgstr "Fragmentos e Pedras"
+
+#: src/ui/Locations.tsx
+msgid "gatilho de evento #{ctrl}"
+msgstr "gatilho de evento #{ctrl}"
+
+#: src/ui/Locations.tsx
+msgid "gatilho de evento #{ctrl}, desligado no início"
+msgstr "gatilho de evento #{ctrl}, desligado no início"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -477,11 +756,40 @@ msgstr "Grade"
 msgid "class.0"
 msgstr "Guerreiro"
 
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
+msgid "Habilidade"
+msgstr "Habilidade"
+
+#: src/screens/EntityDetails.tsx
+msgid "Habilidade de criação"
+msgstr "Habilidade de criação"
+
+#: src/screens/EntityDetails.tsx
+msgid "Habilidades"
+msgstr "Habilidades"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.petlearnskill"
+msgstr "Habilidades de mascote"
+
+#: src/screens/EntityLists.tsx
+msgid "HP"
+msgstr "HP"
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "stats.hp"
 msgstr "HP"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.hp"
+msgstr "HP"
+
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/ItemsScreen.tsx
 #: src/screens/SearchScreen.tsx
@@ -492,13 +800,42 @@ msgstr "ID"
 msgid "ID {recordId}"
 msgstr "ID {recordId}"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.identify"
+msgstr "Identifica"
+
 #: src/layout/Footer.tsx
 msgid "importado em {importedAt}"
 msgstr "importado em {importedAt}"
 
+#: src/screens/EntityLists.tsx
+msgid "incluir monstros fora dos mapas"
+msgstr "incluir monstros fora dos mapas"
+
+#: src/screens/EntityLists.tsx
+msgid "incluir NPCs sem nome ou fora dos mapas"
+msgstr "incluir NPCs sem nome ou fora dos mapas"
+
+#: src/screens/EntityLists.tsx
+msgid "incluir receitas que nenhum NPC oferece"
+msgstr "incluir receitas que nenhum NPC oferece"
+
+#: src/screens/EntityLists.tsx
+msgid "incluir recursos sem nome ou fora dos mapas"
+msgstr "incluir recursos sem nome ou fora dos mapas"
+
 #: src/screens/ItemScreen.tsx
 msgid "Inicia quest"
 msgstr "Inicia quest"
+
+#: src/screens/EntityDetails.tsx
+msgid "Inicia quests"
+msgstr "Inicia quests"
+
+#: src/screens/EntityDetails.tsx
+msgid "Invoca"
+msgstr "Invoca"
 
 #: src/screens/ItemScreen.tsx
 msgid "Item #{id} não encontrado"
@@ -515,9 +852,22 @@ msgid "Itens"
 msgstr "Itens"
 
 #. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.task_matter"
+msgstr "Itens de quest"
+
+#. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.quest"
 msgstr "Itens de Quest"
+
+#: src/screens/EntityDetails.tsx
+msgid "Itens por coleta"
+msgstr "Itens por coleta"
+
+#: src/screens/EntityDetails.tsx
+msgid "Itens por sorteio: {perRoll}."
+msgstr "Itens por sorteio: {perRoll}."
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -529,10 +879,19 @@ msgstr "Livro de Habilidade"
 msgid "group.books"
 msgstr "Livros de Habilidade e Tomos"
 
+#: src/ui/Locations.tsx
+msgid "Localizações"
+msgstr "Localizações"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.NPC_SELL_SERVICE"
 msgstr "Loja de NPC"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "element.wood"
+msgstr "Madeira"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -544,6 +903,14 @@ msgstr "Magia"
 msgid "class.1"
 msgstr "Mago"
 
+#: src/screens/EntityDetails.tsx
+msgid "Mais"
+msgstr "Mais"
+
+#: src/screens/EntityLists.tsx
+msgid "Mapa"
+msgstr "Mapa"
+
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Mapas"
@@ -553,6 +920,10 @@ msgstr "Mapas"
 #: src/i18n/domain.ts
 msgid "group.pets"
 msgstr "Mascotes"
+
+#: src/screens/EntityDetails.tsx
+msgid "Materiais"
+msgstr "Materiais"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -570,10 +941,21 @@ msgid "list.MATERIAL_ESSENCE"
 msgstr "Material"
 
 #. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "element.metal"
+msgstr "Metal"
+
+#. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.9"
 msgstr "Místico"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.coins"
+msgstr "Moedas"
+
+#: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Monstro"
 msgstr "Monstro"
@@ -583,7 +965,20 @@ msgstr "Monstro"
 msgid "list.MONSTER_ESSENCE"
 msgstr "Monstro"
 
+#: src/screens/EntityDetails.tsx
+msgid "Monstro · {typeName} · ID {monsterId}"
+msgstr "Monstro · {typeName} · ID {monsterId}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Monstro · ID {monsterId}"
+msgstr "Monstro · ID {monsterId}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Monstro #{id} não encontrado"
+msgstr "Monstro #{id} não encontrado"
+
 #: src/layout/Shell.tsx
+#: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Monstros"
 msgstr "Monstros"
@@ -615,6 +1010,16 @@ msgstr "na falha"
 msgid "Nada encontrado para “{q}”."
 msgstr "Nada encontrado para “{q}”."
 
+#: src/screens/EntityDetails.tsx
+msgid "Não"
+msgstr "Não"
+
+#: src/ui/Locations.tsx
+msgid "Não está em nenhum mapa do npcgen.data (pode ser invocado, de script ou não usado)."
+msgstr "Não está em nenhum mapa do npcgen.data (pode ser invocado, de script ou não usado)."
+
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
 #: src/screens/ErrorScreen.tsx
 #: src/screens/HomeScreen.tsx
 #: src/screens/ItemScreen.tsx
@@ -623,6 +1028,10 @@ msgstr "Nada encontrado para “{q}”."
 #: src/screens/SearchScreen.tsx
 msgid "Não foi possível carregar os dados. Tente de novo em alguns instantes."
 msgstr "Não foi possível carregar os dados. Tente de novo em alguns instantes."
+
+#: src/ui/Locations.tsx
+msgid "não nasce no início"
+msgstr "não nasce no início"
 
 #: src/screens/ItemScreen.tsx
 msgid "Necessário"
@@ -641,12 +1050,28 @@ msgstr "nenhuma"
 msgid "Nenhuma versão do jogo disponível no momento."
 msgstr "Nenhuma versão do jogo disponível no momento."
 
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/ItemsScreen.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Nível"
 msgstr "Nível"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.level"
+msgstr "Nível"
+
+#: src/screens/EntityLists.tsx
+msgid "Nível {b}"
+msgstr "Nível {b}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Nível da receita"
+msgstr "Nível da receita"
+
+#: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Nível exigido"
 msgstr "Nível exigido"
@@ -656,12 +1081,54 @@ msgstr "Nível exigido"
 msgid "Nome"
 msgstr "Nome"
 
+#: src/screens/EntityLists.tsx
+msgid "Nome da receita ou do item"
+msgstr "Nome da receita ou do item"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.petname"
+msgstr "Nome de mascote"
+
+#: src/screens/EntityLists.tsx
+msgid "Nome do monstro"
+msgstr "Nome do monstro"
+
+#: src/screens/EntityLists.tsx
+msgid "Nome do NPC"
+msgstr "Nome do NPC"
+
+#: src/screens/EntityLists.tsx
+msgid "Nome do recurso ou do item"
+msgstr "Nome do recurso ou do item"
+
+#: src/ui/Locations.tsx
+msgid "Nota"
+msgstr "Nota"
+
+#: src/screens/EntityLists.tsx
+msgid "NPC"
+msgstr "NPC"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.NPC_ESSENCE"
 msgstr "NPC"
 
+#: src/screens/EntityDetails.tsx
+msgid "NPC · {typeName} · ID {npcId}"
+msgstr "NPC · {typeName} · ID {npcId}"
+
+#: src/screens/EntityDetails.tsx
+msgid "NPC · ID {npcId}"
+msgstr "NPC · ID {npcId}"
+
+#: src/screens/EntityDetails.tsx
+msgid "NPC #{id} não encontrado"
+msgstr "NPC #{id} não encontrado"
+
 #: src/layout/Shell.tsx
+#: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 msgid "NPCs"
 msgstr "NPCs"
@@ -680,6 +1147,7 @@ msgstr "Obtido de"
 msgid "quest.use.pk_item"
 msgstr "Obtido de jogadores"
 
+#: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Onde"
 msgstr "Onde"
@@ -693,6 +1161,10 @@ msgstr "Outros"
 #: src/i18n/domain.ts
 msgid "list.PET_EGG_ESSENCE"
 msgstr "Ovo de Mascote"
+
+#: src/screens/EntityDetails.tsx
+msgid "Página {n}"
+msgstr "Página {n}"
 
 #: src/ui/Pager.tsx
 msgid "página {page} de {pages} · {totalText} no total"
@@ -710,6 +1182,10 @@ msgstr "Página não encontrada"
 msgid "Paginação"
 msgstr "Paginação"
 
+#: src/screens/EntityDetails.tsx
+msgid "Passivo"
+msgstr "Passivo"
+
 #: src/screens/SearchScreen.tsx
 msgid "passo"
 msgstr "passo"
@@ -722,6 +1198,10 @@ msgstr "Peças"
 #: src/i18n/domain.ts
 msgid "list.ELEMENT_ESSENCE"
 msgstr "Pedra de Refino"
+
+#: src/screens/EntityDetails.tsx
+msgid "Permanente"
+msgstr "Permanente"
 
 #: src/screens/ItemScreen.tsx
 msgid "Pilha"
@@ -737,6 +1217,23 @@ msgstr "Poção"
 msgid "group.potions"
 msgstr "Poções e Talismãs"
 
+#: src/screens/EntityDetails.tsx
+msgid "Pode invocar ao coletar"
+msgstr "Pode invocar ao coletar"
+
+#: src/ui/MiniMap.tsx
+msgid "Pontos de spawn em {name}"
+msgstr "Pontos de spawn em {name}"
+
+#: src/ui/Locations.tsx
+msgid "Posição"
+msgstr "Posição"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.accuracy"
+msgstr "Precisão"
+
 #: src/screens/ItemScreen.tsx
 msgid "Preço"
 msgstr "Preço"
@@ -744,6 +1241,11 @@ msgstr "Preço"
 #: src/ui/Pager.tsx
 msgid "Primeira página"
 msgstr "Primeira página"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.proxy"
+msgstr "Procurador"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -763,7 +1265,28 @@ msgstr "Psíquico"
 msgid "PW Database"
 msgstr "PW Database"
 
+#: src/screens/EntityLists.tsx
+msgid "Qualquer mapa"
+msgstr "Qualquer mapa"
+
+#: src/screens/EntityLists.tsx
+msgid "Qualquer nível"
+msgstr "Qualquer nível"
+
+#: src/screens/EntityLists.tsx
+msgid "Qualquer subtipo"
+msgstr "Qualquer subtipo"
+
+#: src/screens/EntityLists.tsx
+msgid "Qualquer tipo"
+msgstr "Qualquer tipo"
+
+#: src/screens/EntityDetails.tsx
+msgid "Quando"
+msgstr "Quando"
+
 #: src/screens/ItemScreen.tsx
+#: src/ui/Locations.tsx
 msgid "Quantidade"
 msgstr "Quantidade"
 
@@ -771,12 +1294,14 @@ msgstr "Quantidade"
 msgid "Quantidade de addons:"
 msgstr "Quantidade de addons:"
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Quest"
 msgstr "Quest"
 
 #: src/layout/Shell.tsx
+#: src/screens/EntityDetails.tsx
 #: src/screens/HomeScreen.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Quests"
@@ -787,6 +1312,12 @@ msgstr "Quests"
 msgid "quest.reward.ranking"
 msgstr "ranking"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.task_in"
+msgstr "Recebe quests"
+
+#: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Receita"
 msgstr "Receita"
@@ -796,7 +1327,20 @@ msgstr "Receita"
 msgid "list.RECIPE_ESSENCE"
 msgstr "Receita"
 
+#: src/screens/EntityDetails.tsx
+msgid "Receita · {path} · ID {recipeId}"
+msgstr "Receita · {path} · ID {recipeId}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Receita · ID {recipeId}"
+msgstr "Receita · ID {recipeId}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Receita #{id} não encontrada"
+msgstr "Receita #{id} não encontrada"
+
 #: src/layout/Shell.tsx
+#: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Receitas"
 msgstr "Receitas"
@@ -805,6 +1349,7 @@ msgstr "Receitas"
 msgid "Recompensa de quest"
 msgstr "Recompensa de quest"
 
+#: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Recurso"
 msgstr "Recurso"
@@ -814,10 +1359,28 @@ msgstr "Recurso"
 msgid "list.MINE_ESSENCE"
 msgstr "Recurso"
 
+#: src/screens/EntityDetails.tsx
+msgid "Recurso · {typeName} · ID {resourceId}"
+msgstr "Recurso · {typeName} · ID {resourceId}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Recurso · ID {resourceId}"
+msgstr "Recurso · ID {resourceId}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Recurso #{id} não encontrado"
+msgstr "Recurso #{id} não encontrado"
+
 #: src/layout/Shell.tsx
+#: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Recursos"
 msgstr "Recursos"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.resetprop"
+msgstr "Redistribui atributos"
 
 #: src/screens/ItemScreen.tsx
 msgid "Refino"
@@ -828,9 +1391,19 @@ msgstr "Refino"
 msgid "addonSlot.refine"
 msgstr "Refino, por nível"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.hpRegen"
+msgstr "Regeneração de HP"
+
 #: src/screens/RecordScreen.tsx
 msgid "Registro não encontrado"
 msgstr "Registro não encontrado"
+
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
+msgid "Rende"
+msgstr "Rende"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -871,6 +1444,15 @@ msgstr "Resistência a Metal"
 msgid "stats.resistEarth"
 msgstr "Resistência a Terra"
 
+#: src/ui/Locations.tsx
+msgid "Respawn"
+msgstr "Respawn"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.equipundestroy"
+msgstr "Restaura vínculo"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.10"
@@ -881,35 +1463,87 @@ msgstr "Retalhador"
 msgid "class.7"
 msgstr "Sacerdote"
 
+#: src/screens/EntityDetails.tsx
+msgid "Saudação"
+msgstr "Saudação"
+
 #: src/layout/Shell.tsx
 msgid "Seções"
 msgstr "Seções"
+
+#: src/screens/EntityDetails.tsx
+msgid "Serviço:"
+msgstr "Serviço:"
+
+#: src/screens/EntityDetails.tsx
+msgid "Serviços"
+msgstr "Serviços"
+
+#: src/screens/EntityDetails.tsx
+msgid "Sim"
+msgstr "Sim"
 
 #: src/ui/ItemParts.tsx
 msgid "Soquetes"
 msgstr "Soquetes"
 
+#: src/screens/EntityDetails.tsx
+msgid "Sorteado {times} vezes por morte."
+msgstr "Sorteado {times} vezes por morte."
+
 #: src/screens/ItemScreen.tsx
 msgid "Stats"
 msgstr "Stats"
+
+#: src/screens/EntityLists.tsx
+msgid "Subtipo"
+msgstr "Subtipo"
 
 #: src/layout/Footer.tsx
 msgid "tasks.data v{tasksVersion}"
 msgstr "tasks.data v{tasksVersion}"
 
+#: src/screens/EntityDetails.tsx
+#: src/screens/EntityLists.tsx
+msgid "Taxa"
+msgstr "Taxa"
+
 #: src/screens/ItemScreen.tsx
 msgid "Taxa {fee}"
 msgstr "Taxa {fee}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Taxa de aprimoramento"
+msgstr "Taxa de aprimoramento"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "stats.attackRate"
 msgstr "Taxa de ataque"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.transmit"
+msgstr "Teletransporte"
+
+#: src/screens/EntityDetails.tsx
+msgid "Tempo de coleta"
+msgstr "Tempo de coleta"
+
+#: src/screens/EntityDetails.tsx
+msgid "Tempo de criação"
+msgstr "Tempo de criação"
+
 #: src/screens/ErrorScreen.tsx
 msgid "Tentar de novo"
 msgstr "Tentar de novo"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "element.earth"
+msgstr "Terra"
+
+#: src/screens/EntityLists.tsx
 #: src/screens/ItemsScreen.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Tipo"
@@ -947,6 +1581,11 @@ msgid "class.11"
 msgstr "Tormentador"
 
 #. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.war_towerbuild"
+msgstr "Torres de guerra"
+
+#. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.FASHION_ESSENCE"
 msgstr "Traje"
@@ -956,9 +1595,18 @@ msgstr "Traje"
 msgid "group.fashion"
 msgstr "Trajes"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.transport"
+msgstr "Transporte"
+
 #: src/ui/Pager.tsx
 msgid "Última página"
 msgstr "Última página"
+
+#: src/screens/EntityDetails.tsx
+msgid "Um destes é feito, pelas chances mostradas."
+msgstr "Um destes é feito, pelas chances mostradas."
 
 #: src/screens/ItemScreen.tsx
 msgid "Usado em quests"
@@ -972,13 +1620,32 @@ msgstr "Usado em receitas"
 msgid "Usado por"
 msgstr "Usado por"
 
+#: src/screens/EntityDetails.tsx
+msgid "Usado por NPC"
+msgstr "Usado por NPC"
+
 #: src/ui/FieldsTable.tsx
 msgid "Valores brutos do elements.data ({listName}); campos zerados e vazios ficam ocultos."
 msgstr "Valores brutos do elements.data ({listName}); campos zerados e vazios ficam ocultos."
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
+msgid "mstat.speed"
+msgstr "Velocidade"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "mstat.attackSpeed"
+msgstr "Velocidade de ataque"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
 msgid "relation.sell"
+msgstr "Vende"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.sell"
 msgstr "Vende"
 
 #: src/screens/ItemScreen.tsx
@@ -993,6 +1660,11 @@ msgstr "Venomante"
 #: src/layout/Shell.tsx
 msgid "Versão"
 msgstr "Versão"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "service.equipbind"
+msgstr "Vincula equipamento"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts

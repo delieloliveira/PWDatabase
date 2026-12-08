@@ -10,6 +10,8 @@ import { ItemsScreen } from './screens/ItemsScreen';
 import { ItemScreen } from './screens/ItemScreen';
 import { RecordScreen } from './screens/RecordScreen';
 import { SearchScreen } from './screens/SearchScreen';
+import { MonstersScreen, NpcsScreen, RecipesScreen, ResourcesScreen } from './screens/EntityLists';
+import { MonsterScreen, NpcScreen, RecipeScreen, ResourceScreen } from './screens/EntityDetails';
 import { ErrorScreen, NoDatasetsScreen } from './screens/ErrorScreen';
 import { NotFoundScreen } from './screens/NotFoundScreen';
 import { PlaceholderScreen } from './screens/PlaceholderScreen';
@@ -58,15 +60,15 @@ export const versionRoute = createRoute({
 
 const homeRoute = createRoute({ getParentRoute: () => versionRoute, path: '/', component: HomeScreen });
 
-const SECTIONS = ['monstros', 'npcs', 'recursos', 'receitas', 'quests', 'mapas'] as const;
+const SECTIONS = ['quests', 'mapas'] as const;
 const sectionRoutes = SECTIONS.map((path) => createRoute({ getParentRoute: () => versionRoute, path, component: PlaceholderScreen }));
 
 // Páginas de detalhe que chegam nas fases 4 e 5: por enquanto "Em construção".
 const detailRoutes = [
-  createRoute({ getParentRoute: () => versionRoute, path: 'monstros/$id', component: PlaceholderScreen }),
-  createRoute({ getParentRoute: () => versionRoute, path: 'npcs/$id', component: PlaceholderScreen }),
-  createRoute({ getParentRoute: () => versionRoute, path: 'recursos/$id', component: PlaceholderScreen }),
-  createRoute({ getParentRoute: () => versionRoute, path: 'receitas/$id', component: PlaceholderScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'monstros/$id', component: MonsterScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'npcs/$id', component: NpcScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'recursos/$id', component: ResourceScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'receitas/$id', component: RecipeScreen }),
   createRoute({ getParentRoute: () => versionRoute, path: 'quests/$id', component: PlaceholderScreen }),
   createRoute({ getParentRoute: () => versionRoute, path: 'mapas/$path', component: PlaceholderScreen }),
 ] as const;
@@ -86,6 +88,34 @@ const itemsRoute = createRoute({
   validateSearch: (search) => ItemsSearchSchema.parse(search),
   component: ItemsScreen,
 });
+const text = z.union([z.string(), z.number()]).transform(String).optional().catch(undefined);
+const flag = z.union([z.boolean(), z.literal('1'), z.literal(1)]).transform(Boolean).optional().catch(undefined);
+const entityRoutes = [
+  createRoute({
+    getParentRoute: () => versionRoute,
+    path: 'monstros',
+    validateSearch: (search) => z.object({ q: text, lv: text, t: text, all: flag, ...Paging }).parse(search),
+    component: MonstersScreen,
+  }),
+  createRoute({
+    getParentRoute: () => versionRoute,
+    path: 'npcs',
+    validateSearch: (search) => z.object({ q: text, m: text, all: flag, ...Paging }).parse(search),
+    component: NpcsScreen,
+  }),
+  createRoute({
+    getParentRoute: () => versionRoute,
+    path: 'recursos',
+    validateSearch: (search) => z.object({ q: text, t: text, all: flag, ...Paging }).parse(search),
+    component: ResourcesScreen,
+  }),
+  createRoute({
+    getParentRoute: () => versionRoute,
+    path: 'receitas',
+    validateSearch: (search) => z.object({ q: text, maj: text, sub: text, all: flag, ...Paging }).parse(search),
+    component: RecipesScreen,
+  }),
+] as const;
 const itemRoute = createRoute({ getParentRoute: () => versionRoute, path: 'itens/$id', component: ItemScreen });
 const recordRoute = createRoute({ getParentRoute: () => versionRoute, path: 'registros/$list/$id', component: RecordScreen });
 
@@ -100,5 +130,5 @@ const searchRoute = createRoute({
 
 export const routeTree = rootRoute.addChildren([
   indexRoute,
-  versionRoute.addChildren([homeRoute, itemsRoute, itemRoute, recordRoute, ...sectionRoutes, ...detailRoutes, searchRoute]),
+  versionRoute.addChildren([homeRoute, itemsRoute, itemRoute, recordRoute, ...entityRoutes, ...sectionRoutes, ...detailRoutes, searchRoute]),
 ]);

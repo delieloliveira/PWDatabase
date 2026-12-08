@@ -86,3 +86,72 @@ export const recordQuery = (ds: string, list: number, id: number) =>
     queryKey: ['record', ds, list, id],
     queryFn: () => unwrap(api.GET('/{ds}/records/{list}/{id}', { params: { path: { ds, list, id } } })),
   });
+
+export type MonsterPage = Ok<'/{ds}/monsters'>;
+export type NpcPage = Ok<'/{ds}/npcs'>;
+export type ResourcePage = Ok<'/{ds}/resources'>;
+export type RecipePage = Ok<'/{ds}/recipes'>;
+
+type Paging = { page?: number; sort?: string; dir?: 'asc' | 'desc' };
+const paging = (q: Paging) => ({ page: q.page ?? 1, dir: q.dir ?? 'asc', ...(q.sort ? { sort: q.sort } : {}) });
+const detail = <T>(key: string, ds: string, id: number, fn: () => Promise<T>) => queryOptions({ queryKey: [key, ds, id], queryFn: fn });
+
+export const monstersQuery = (ds: string, q: Paging & { q?: string; lv?: string; t?: string; all?: boolean }) =>
+  queryOptions({
+    queryKey: ['monsters', ds, q],
+    queryFn: () => unwrap(api.GET('/{ds}/monsters', { params: { path: { ds }, query: { ...paging(q), q: q.q, lv: q.lv, t: q.t, all: q.all } } })),
+  });
+export const monsterQuery = (ds: string, id: number) =>
+  detail('monster', ds, id, () => fetchMonsterDetail(ds, id));
+export const monsterTypesQuery = (ds: string) =>
+  queryOptions({ queryKey: ['monster-types', ds], queryFn: () => unwrap(api.GET('/{ds}/filters/monster-types', { params: { path: { ds } } })), staleTime: Infinity });
+
+export const npcsQuery = (ds: string, q: Paging & { q?: string; m?: string; all?: boolean }) =>
+  queryOptions({
+    queryKey: ['npcs', ds, q],
+    queryFn: () => unwrap(api.GET('/{ds}/npcs', { params: { path: { ds }, query: { ...paging(q), q: q.q, m: q.m, all: q.all } } })),
+  });
+export const npcQuery = (ds: string, id: number) => detail('npc', ds, id, () => fetchNpcDetail(ds, id));
+export const mapsQuery = (ds: string) =>
+  queryOptions({ queryKey: ['maps', ds], queryFn: () => unwrap(api.GET('/{ds}/filters/maps', { params: { path: { ds } } })), staleTime: Infinity });
+
+export const resourcesQuery = (ds: string, q: Paging & { q?: string; t?: string; all?: boolean }) =>
+  queryOptions({
+    queryKey: ['resources', ds, q],
+    queryFn: () => unwrap(api.GET('/{ds}/resources', { params: { path: { ds }, query: { ...paging(q), q: q.q, t: q.t, all: q.all } } })),
+  });
+export const resourceQuery = (ds: string, id: number) =>
+  detail('resource', ds, id, () => fetchResourceDetail(ds, id));
+export const resourceTypesQuery = (ds: string) =>
+  queryOptions({ queryKey: ['resource-types', ds], queryFn: () => unwrap(api.GET('/{ds}/filters/resource-types', { params: { path: { ds } } })), staleTime: Infinity });
+
+export const recipesQuery = (ds: string, q: Paging & { q?: string; maj?: string; sub?: string; all?: boolean }) =>
+  queryOptions({
+    queryKey: ['recipes', ds, q],
+    queryFn: () => unwrap(api.GET('/{ds}/recipes', { params: { path: { ds }, query: { ...paging(q), q: q.q, maj: q.maj, sub: q.sub, all: q.all } } })),
+  });
+export const recipeQuery = (ds: string, id: number) =>
+  detail('recipe', ds, id, () => fetchRecipeDetail(ds, id));
+export const recipeTypesQuery = (ds: string, maj?: string) =>
+  queryOptions({
+    queryKey: ['recipe-types', ds, maj ?? ''],
+    queryFn: () => unwrap(api.GET('/{ds}/filters/recipe-types', { params: { path: { ds }, query: { maj } } })),
+    staleTime: Infinity,
+  });
+
+const fetchMonsterDetail = (ds: string, id: number) => unwrap(api.GET('/{ds}/monsters/{id}', { params: { path: { ds, id } } }));
+/** O detalhe como a tela recebe (inferido da chamada, não do schema). */
+export type MonsterDetail = Awaited<ReturnType<typeof fetchMonsterDetail>>;
+
+const fetchNpcDetail = (ds: string, id: number) => unwrap(api.GET('/{ds}/npcs/{id}', { params: { path: { ds, id } } }));
+/** O detalhe como a tela recebe (inferido da chamada, não do schema). */
+export type NpcDetail = Awaited<ReturnType<typeof fetchNpcDetail>>;
+
+const fetchResourceDetail = (ds: string, id: number) => unwrap(api.GET('/{ds}/resources/{id}', { params: { path: { ds, id } } }));
+/** O detalhe como a tela recebe (inferido da chamada, não do schema). */
+export type ResourceDetail = Awaited<ReturnType<typeof fetchResourceDetail>>;
+
+const fetchRecipeDetail = (ds: string, id: number) => unwrap(api.GET('/{ds}/recipes/{id}', { params: { path: { ds, id } } }));
+/** O detalhe como a tela recebe (inferido da chamada, não do schema). */
+export type RecipeDetail = Awaited<ReturnType<typeof fetchRecipeDetail>>;
+export type Locations = MonsterDetail['locations'];

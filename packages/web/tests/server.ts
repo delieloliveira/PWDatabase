@@ -6,6 +6,28 @@ import item15461 from './fixtures/item-15461.json';
 import item28506 from './fixtures/item-28506.json';
 import searchEspada from './fixtures/search-espada.json';
 import record2241 from './fixtures/record-40-2241.json';
+import monsters from './fixtures/monsters.json';
+import monster986 from './fixtures/monster-986.json';
+import monsterTypes from './fixtures/monster-types.json';
+import npcs from './fixtures/npcs.json';
+import npc2161 from './fixtures/npc-2161.json';
+import maps from './fixtures/maps.json';
+import resources from './fixtures/resources.json';
+import resource40090 from './fixtures/resource-40090.json';
+import resourceTypes from './fixtures/resource-types.json';
+import recipes from './fixtures/recipes.json';
+import recipe4983 from './fixtures/recipe-4983.json';
+import recipeTypes from './fixtures/recipe-types.json';
+
+/** Lista: a página da fixture; um filtro que não bate nada devolve vazio. */
+const list = (data: { rows: unknown[] }) => ({ request }: { request: Request }) => {
+  const q = new URL(request.url).searchParams.get('q');
+  return HttpResponse.json(q === 'nada' ? { ...data, rows: [], total: 0 } : data);
+};
+const one = (fixtures: Record<string, object>, entity: string) => ({ params }: { params: Record<string, unknown> }) => {
+  const id = String(params.id);
+  return id in fixtures ? HttpResponse.json(fixtures[id]) : notFound(entity, id);
+};
 
 const ITEMS: Record<string, object> = { '12': item12, '15461': item15461, '28506': item28506 };
 const notFound = (entity: string, id: string) => HttpResponse.json({ code: 'NOT_FOUND', entity, id }, { status: 404 });
@@ -29,6 +51,18 @@ export const handlers = [
       : HttpResponse.json({ code: 'NOT_FOUND', entity: 'group', id: 'x' }, { status: 404 })
   ),
   http.get('*/api/:ds/classes', () => HttpResponse.json(CLASSES)),
+  http.get('*/api/:ds/monsters', list(monsters)),
+  http.get('*/api/:ds/monsters/:id', one({ '986': monster986 }, 'monster')),
+  http.get('*/api/:ds/filters/monster-types', () => HttpResponse.json(monsterTypes)),
+  http.get('*/api/:ds/npcs', list(npcs)),
+  http.get('*/api/:ds/npcs/:id', one({ '2161': npc2161 }, 'npc')),
+  http.get('*/api/:ds/filters/maps', () => HttpResponse.json(maps)),
+  http.get('*/api/:ds/resources', list(resources)),
+  http.get('*/api/:ds/resources/:id', one({ '40090': resource40090 }, 'resource')),
+  http.get('*/api/:ds/filters/resource-types', () => HttpResponse.json(resourceTypes)),
+  http.get('*/api/:ds/recipes', list(recipes)),
+  http.get('*/api/:ds/recipes/:id', one({ '4983': recipe4983 }, 'recipe')),
+  http.get('*/api/:ds/filters/recipe-types', () => HttpResponse.json(recipeTypes)),
   http.get('*/api/:ds/items/:id', ({ params }) => {
     const id = String(params.id);
     return id in ITEMS ? HttpResponse.json(ITEMS[id]) : notFound('item', id);
