@@ -236,6 +236,36 @@ msgstr ""
 msgid "list.QUIVER_ESSENCE"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.SPEAKER_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.TARGET_ITEM_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.DAMAGERUNE_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ARMORRUNE_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.AUTOHP_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.AUTOMP_ESSENCE"
+msgstr ""
+
 #: src/screens/EntityDetails.tsx
 msgid "andando {walk} · correndo {run} m/s"
 msgstr ""
@@ -288,6 +318,11 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
+msgid "list.TOSSMATTER_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
 msgid "list.ARMOR_ESSENCE"
 msgstr ""
 
@@ -319,6 +354,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.5"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ASTROLABE_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -432,12 +472,27 @@ msgstr ""
 msgid "Carregando…"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.POKER_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.SELL_CERTIFICATE_ESSENCE"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
 msgid "Chance"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
 msgid "Chance de falha"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MONEY_CONVERTIBLE_ESSENCE"
 msgstr ""
 
 #: src/ui/ClassChips.tsx
@@ -512,6 +567,16 @@ msgid "service.talk"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.WEDDING_INVITECARD_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.CONGREGATE_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "stats.mode.melee"
 msgstr ""
@@ -532,11 +597,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.heal"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/i18n/domain.ts
-msgid "list.TASKDICE_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -626,6 +686,11 @@ msgid "Digite o nome de um item, quest, monstro ou NPC, ou um ID, na caixa de bu
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FACETICKET_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "relation.drop"
 msgstr ""
@@ -672,6 +737,11 @@ msgid "addonSlot.weapon"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.INC_SKILL_ABILITY_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.install"
 msgstr ""
@@ -714,8 +784,18 @@ msgstr ""
 msgid "list.GOBLIN_EQUIP_ESSENCE"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.DYNSKILLEQUIP_ESSENCE"
+msgstr ""
+
 #: src/screens/QuestsMaps.tsx
 msgid "Escolha {n}"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ASTROLABE_RANDOM_ADDON_ESSENCE"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -726,6 +806,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "mstat.spirit"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.MONSTER_SPIRIT_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -762,6 +847,11 @@ msgstr ""
 msgid "mstat.exp"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.DOUBLE_EXP_ESSENCE"
+msgstr ""
+
 #: src/screens/QuestsMaps.tsx
 msgid "Fala"
 msgstr ""
@@ -794,6 +884,11 @@ msgstr ""
 msgid "Ficha da receita"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.SHOP_TOKEN_ESSENCE"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
 msgid "Ficha do item"
 msgstr ""
@@ -808,6 +903,11 @@ msgstr ""
 
 #: src/screens/EntityDetails.tsx
 msgid "Ficha do recurso"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.UNIVERSAL_TOKEN_ESSENCE"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
@@ -830,6 +930,11 @@ msgid "list.FIREWORKS_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FIREWORKS2_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "req.strength"
 msgstr ""
@@ -837,16 +942,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.force"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/i18n/domain.ts
-msgid "list.STONE_ESSENCE"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/i18n/domain.ts
-msgid "group.gems"
 msgstr ""
 
 #: src/ui/Locations.tsx
@@ -978,13 +1073,33 @@ msgstr ""
 msgid "Invoca"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.GM_GENERATOR_ESSENCE"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
 msgid "Item #{id} não encontrado"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
+msgid "list.SKILLMATTER_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
 msgid "list.TASKMATTER_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.TASKNORMALMATTER_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.DESTROYING_ESSENCE"
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -1082,6 +1197,16 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.MATERIAL_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FACTION_MATERIAL_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.PET_FACETICKET_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1317,6 +1442,11 @@ msgstr ""
 msgid "Objetivos"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.LOOK_INFO_ESSENCE"
+msgstr ""
+
 #: src/screens/QuestsMaps.tsx
 msgid "Obter de jogadores"
 msgstr ""
@@ -1344,6 +1474,11 @@ msgstr ""
 msgid "Opção"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FORCE_TOKEN_ESSENCE"
+msgstr ""
+
 #: src/ui/SortHeader.tsx
 msgid "Ordenar por {what}"
 msgstr ""
@@ -1360,6 +1495,21 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.PET_EGG_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.POKER_DICE_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.TASKDICE_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ITEM_PACKAGE_BY_PROFESSION_ESSENCE"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -1412,7 +1562,22 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
+msgid "list.STONE_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
 msgid "list.ELEMENT_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.TRANSMITSCROLL_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "group.gems"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1435,12 +1600,37 @@ msgstr ""
 msgid "reward.variant.items"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.REVIVESCROLL_ESSENCE"
+msgstr ""
+
 #: src/screens/EntityDetails.tsx
 msgid "Permanente"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ASTROLABE_INC_INNER_POINT_VALUE_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.ASTROLABE_INC_EXP_ESSENCE"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
 msgid "Pilha"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.GOBLIN_EXPPILL_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FACEPILL_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1471,6 +1661,11 @@ msgstr ""
 
 #: src/ui/MiniMap.tsx
 msgid "Pontos de spawn em {name}"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.TOWNSCROLL_ESSENCE"
 msgstr ""
 
 #: src/screens/QuestsMaps.tsx
@@ -1727,6 +1922,11 @@ msgid "Requisitos"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.WEDDING_BOOKCARD_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "stats.resistWater"
 msgstr ""
@@ -1763,6 +1963,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.10"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.SHARPENER_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1842,6 +2047,11 @@ msgid "stats.attackRate"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.FIX_POSITION_TRANSMIT_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.transmit"
 msgstr ""
@@ -1869,6 +2079,11 @@ msgstr ""
 
 #: src/screens/QuestsMaps.tsx
 msgid "Textos"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.DYE_TICKET_ESSENCE"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
@@ -1978,6 +2193,11 @@ msgstr ""
 
 #: src/ui/FieldsTable.tsx
 msgid "Valores brutos do elements.data ({listName}); campos zerados e vazios ficam ocultos."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/domain.ts
+msgid "list.WAR_TANKCALLIN_ESSENCE"
 msgstr ""
 
 #. js-lingui-explicit-id
