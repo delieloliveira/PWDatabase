@@ -1,0 +1,1461 @@
+{
+  "lists": [
+    {
+      "query": "p=mines",
+      "total": 1053,
+      "rows": [
+        {
+          "id": 3536,
+          "cells": [
+            "Agérato",
+            "1",
+            "",
+            "Agérato",
+            "world 225 spots",
+            "3536"
+          ]
+        },
+        {
+          "id": 8593,
+          "cells": [
+            "Alma Maligna do Monólito Mágico",
+            "1",
+            "",
+            "",
+            "a14 408 562 (33)",
+            "8593"
+          ]
+        },
+        {
+          "id": 8595,
+          "cells": [
+            "Altar de Sacrifício dos Deuses",
+            "1",
+            "",
+            "",
+            "a14 429 571 (34)",
+            "8595"
+          ]
+        },
+        {
+          "id": 8596,
+          "cells": [
+            "Altar do Oceano",
+            "1",
+            "",
+            "",
+            "a15 434 534 (33)",
+            "8596"
+          ]
+        },
+        {
+          "id": 12251,
+          "cells": [
+            "Armazém do Palácio dos Dragões",
+            "1",
+            "",
+            "Chave de Água da Lua, Manual de Ataque Violento, Manual de Mordida Violenta +13",
+            "a18 36 spots",
+            "12251"
+          ]
+        },
+        {
+          "id": 12252,
+          "cells": [
+            "Armazém do Palácio dos Dragões",
+            "1",
+            "",
+            "O Emblema do vigor., Portal da Cidade, Pergaminho da Ressurreição +4",
+            "a18 35 spots",
+            "12252"
+          ]
+        },
+        {
+          "id": 12253,
+          "cells": [
+            "Armazém do Palácio dos Dragões",
+            "1",
+            "",
+            "O Emblema do vigor., Fruta Escarlate, Manual - Contrachoque +13",
+            "a18 5 spots",
+            "12253"
+          ]
+        },
+        {
+          "id": 12254,
+          "cells": [
+            "Armazém do Palácio dos Dragões",
+            "1",
+            "",
+            "O Emblema do vigor.",
+            "a18 20 spots",
+            "12254"
+          ]
+        },
+        {
+          "id": 12255,
+          "cells": [
+            "Armazém do Palácio dos Dragões",
+            "1",
+            "",
+            "Tomo 1 do Palácio dos Dragões, Tomo 2 do Palácio dos Dragões, Tomo 3 do Palácio dos Dragões +2",
+            "a18 32 spots",
+            "12255"
+          ]
+        },
+        {
+          "id": 31445,
+          "cells": [
+            "Ashura: Destruidor",
+            "1",
+            "",
+            "Super Lâmina",
+            "b01 399 559 (28)",
+            "31445"
+          ]
+        },
+        {
+          "id": 47137,
+          "cells": [
+            "Baú da Benção",
+            "1",
+            "Chave Misteriosa",
+            "10 GOLD de evento",
+            "world 26 spots",
+            "47137"
+          ]
+        },
+        {
+          "id": 11639,
+          "cells": [
+            "Baú de Tesouro Disponível",
+            "1",
+            "",
+            "O Emblema do poder.",
+            "b04 5 spots",
+            "11639"
+          ]
+        },
+        {
+          "id": 11640,
+          "cells": [
+            "Baú de Tesouro Disponível",
+            "1",
+            "",
+            "O Emblema do poder.",
+            "b04 3 spots",
+            "11640"
+          ]
+        },
+        {
+          "id": 11641,
+          "cells": [
+            "Baú de Tesouro Disponível",
+            "1",
+            "",
+            "Pergaminho da Ressurreição , Pedra Vermelha Ardente Nv.3, Pedra das Nuvens Nv.3 +13",
+            "b04 9 spots",
+            "11641"
+          ]
+        },
+        {
+          "id": 11642,
+          "cells": [
+            "Baú de Tesouro Disponível",
+            "1",
+            "",
+            "Fio de Seda, Seda Sintética, Cola Concentrada +13",
+            "b04 9 spots",
+            "11642"
+          ]
+        },
+        {
+          "id": 11643,
+          "cells": [
+            "Baú de Tesouro Disponível",
+            "1",
+            "",
+            "Pedra Imortal, Pedra Vermelha Ardente Nv.5, Pedra das Nuvens Nv.5 +6",
+            "b04 5 spots",
+            "11643"
+          ]
+        },
+        {
+          "id": 11115,
+          "cells": [
+            "Baú de Tesouros",
+            "1",
+            "",
+            "",
+            "world 323 426 (22)",
+            "11115"
+          ]
+        },
+        {
+          "id": 11116,
+          "cells": [
+            "Baú de Tesouros",
+            "1",
+            "",
+            "",
+            "world 253 677 (25)",
+            "11116"
+          ]
+        },
+        {
+          "id": 11117,
+          "cells": [
+            "Baú de Tesouros",
+            "1",
+            "",
+            "",
+            "world 425 873 (27)",
+            "11117"
+          ]
+        },
+        {
+          "id": 11645,
+          "cells": [
+            "Baú do Derbi Mensal",
+            "1",
+            "",
+            "★Crina dos Garanhões Selvagens",
+            "world 5 spots",
+            "11645"
+          ]
+        },
+        {
+          "id": 12090,
+          "cells": [
+            "Baú do Derbi Mensal",
+            "1",
+            "",
+            "★Crina dos Garanhões Selvagens",
+            "world 5 spots",
+            "12090"
+          ]
+        },
+        {
+          "id": 12091,
+          "cells": [
+            "Baú do Derbi Mensal",
+            "1",
+            "",
+            "★Crina dos Garanhões Selvagens",
+            "world 5 spots",
+            "12091"
+          ]
+        },
+        {
+          "id": 37197,
+          "cells": [
+            "Beldroega",
+            "1",
+            "",
+            "",
+            "world 2 spots",
+            "37197"
+          ]
+        },
+        {
+          "id": 36202,
+          "cells": [
+            "Boneca Vodu de Himalaya",
+            "1",
+            "",
+            "",
+            "world 2 spots",
+            "36202"
+          ]
+        },
+        {
+          "id": 37196,
+          "cells": [
+            "Cacho de Lótus",
+            "1",
+            "Lanterna de Lotus",
+            "",
+            "world 6 spots",
+            "37196"
+          ]
+        },
+        {
+          "id": 3405,
+          "cells": [
+            "Cadáver sem Nome",
+            "1",
+            "",
+            "",
+            "world 565 934 (24)",
+            "3405"
+          ]
+        },
+        {
+          "id": 4307,
+          "cells": [
+            "Caixa da Arvore Entalhada",
+            "1",
+            "",
+            "Lâmina de Ouro, Minério de Ferro, ☆Espada das Cem Forjas +13",
+            "world 3 spots",
+            "4307"
+          ]
+        },
+        {
+          "id": 8594,
+          "cells": [
+            "Caixa de Tesouro Misterioso",
+            "1",
+            "",
+            "",
+            "world 676 465 (25)",
+            "8594"
+          ]
+        },
+        {
+          "id": 37191,
+          "cells": [
+            "Caixa do Ritual",
+            "1",
+            "Panquecas Entrelaçadas",
+            "Panqueca amarrada",
+            "world 4 spots",
+            "37191"
+          ]
+        },
+        {
+          "id": 11644,
+          "cells": [
+            "Caixa para o Derbi",
+            "1",
+            "",
+            "",
+            "a20 5 spots",
+            "11644"
+          ]
+        },
+        {
+          "id": 4370,
+          "cells": [
+            "Cogumelo Aquático Misterioso",
+            "1",
+            "",
+            "",
+            "world 3 spots",
+            "4370"
+          ]
+        },
+        {
+          "id": 37198,
+          "cells": [
+            "Cogumelo de Esmeralda",
+            "1",
+            "",
+            "",
+            "world 3 spots",
+            "37198"
+          ]
+        },
+        {
+          "id": 11118,
+          "cells": [
+            "Corpo de Evan Nance",
+            "1",
+            "",
+            "",
+            "world 609 395 (22)",
+            "11118"
+          ]
+        },
+        {
+          "id": 14440,
+          "cells": [
+            "Crachá de Zhang San",
+            "1",
+            "",
+            "O conta \"Wang Er Nunca Perde\"",
+            "world 518 663 (22)",
+            "14440"
+          ]
+        },
+        {
+          "id": 11152,
+          "cells": [
+            "Depósito Subaquático",
+            "1",
+            "",
+            "Madeira Bruta, Cola Misturada",
+            "world 459 581 (20)",
+            "11152"
+          ]
+        },
+        {
+          "id": 8591,
+          "cells": [
+            "Erva do Desvio",
+            "1",
+            "",
+            "",
+            "world 3 spots",
+            "8591"
+          ]
+        },
+        {
+          "id": 3103,
+          "cells": [
+            "Erva Emenagoga",
+            "1",
+            "",
+            "Erva Emenagoga",
+            "world 228 spots",
+            "3103"
+          ]
+        },
+        {
+          "id": 37199,
+          "cells": [
+            "Espírito Abençoado Celestial",
+            "1",
+            "",
+            "",
+            "world 2 spots",
+            "37199"
+          ]
+        },
+        {
+          "id": 37195,
+          "cells": [
+            "Espírito da Noite de Luar",
+            "1",
+            "",
+            "",
+            "world 2 spots",
+            "37195"
+          ]
+        },
+        {
+          "id": 37315,
+          "cells": [
+            "Espírito Pálido Celestial",
+            "1",
+            "",
+            "",
+            "world 3 spots",
+            "37315"
+          ]
+        },
+        {
+          "id": 33663,
+          "cells": [
+            "Essência da Cidade da Tormenta",
+            "1",
+            "",
+            "",
+            "world 656 134 (24)",
+            "33663"
+          ]
+        },
+        {
+          "id": 33662,
+          "cells": [
+            "Essência da Cidade das Espadas",
+            "1",
+            "",
+            "",
+            "world 442 903 (27)",
+            "33662"
+          ]
+        },
+        {
+          "id": 33664,
+          "cells": [
+            "Essência da Cidade das Plumas",
+            "1",
+            "",
+            "",
+            "world 330 418 (22)",
+            "33664"
+          ]
+        },
+        {
+          "id": 33661,
+          "cells": [
+            "Essência da Cidade de Tellus",
+            "1",
+            "",
+            "",
+            "world 367 213 (22)",
+            "33661"
+          ]
+        },
+        {
+          "id": 33659,
+          "cells": [
+            "Essência da Cidade do Dragão",
+            "1",
+            "",
+            "",
+            "world 552 653 (20)",
+            "33659"
+          ]
+        },
+        {
+          "id": 33660,
+          "cells": [
+            "Essência da Cidade Perdida",
+            "1",
+            "",
+            "",
+            "world 261 656 (25)",
+            "33660"
+          ]
+        },
+        {
+          "id": 3098,
+          "cells": [
+            "Eufórbio",
+            "1",
+            "",
+            "Eufórbio",
+            "world 240 spots",
+            "3098"
+          ]
+        },
+        {
+          "id": 3604,
+          "cells": [
+            "Flor Sangrenta",
+            "1",
+            "",
+            "",
+            "world 3 spots",
+            "3604"
+          ]
+        },
+        {
+          "id": 36203,
+          "cells": [
+            "Fragmento do Portão da Barreira",
+            "1",
+            "",
+            "",
+            "world 4 spots",
+            "36203"
+          ]
+        },
+        {
+          "id": 4373,
+          "cells": [
+            "Gelo Profundo Cristalizado",
+            "1",
+            "",
+            "",
+            "world 580 983 (21)",
+            "4373"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "p=mines&sort=yields&dir=desc&pg=3",
+      "total": 1053,
+      "rows": [
+        {
+          "id": 37191,
+          "cells": [
+            "Caixa do Ritual",
+            "1",
+            "Panquecas Entrelaçadas",
+            "Panqueca amarrada",
+            "world 4 spots",
+            "37191"
+          ]
+        },
+        {
+          "id": 32918,
+          "cells": [
+            "Tesouro do Clã",
+            "5",
+            "",
+            "Ovo Medalha de Escudo Redondo, Ovo de Lacre da Lâmina, Ovo de Rocha de Lacre da Alma +1",
+            "a35 8 spots, a40 2 spots",
+            "32918"
+          ]
+        },
+        {
+          "id": 31623,
+          "cells": [
+            "Ovo de Pássaro Gigante",
+            "",
+            "Bico Afiado",
+            "Ovo de Pássaro Gigante",
+            "a35 4 spots",
+            "31623"
+          ]
+        },
+        {
+          "id": 3101,
+          "cells": [
+            "Orvalho do Imortal",
+            "4",
+            "",
+            "Orvalho do Imortal",
+            "world 94 spots, a21 30 spots, +1 maps",
+            "3101"
+          ]
+        },
+        {
+          "id": 47511,
+          "cells": [
+            "Nuema de Ordem 7",
+            "",
+            "",
+            "Origem da Longevidade - Nv 7, Origem da Durabilidade - Nv 7, Origem do Auge da Alma - Nv 7 +9",
+            "a67 19 spots",
+            "47511"
+          ]
+        },
+        {
+          "id": 8584,
+          "cells": [
+            "Ordem do Metal",
+            "",
+            "",
+            "Ordem do Metal",
+            "a11 384 589 (31)",
+            "8584"
+          ]
+        },
+        {
+          "id": 8587,
+          "cells": [
+            "Ordem do Fogo",
+            "",
+            "",
+            "Ordem do Fogo",
+            "a11 410 515 (31)",
+            "8587"
+          ]
+        },
+        {
+          "id": 39248,
+          "cells": [
+            "Ordem de Yama",
+            "",
+            "",
+            "Ordem de Yama",
+            "a01 15 spots",
+            "39248"
+          ]
+        },
+        {
+          "id": 39250,
+          "cells": [
+            "Ordem de Yama",
+            "",
+            "",
+            "Ordem de Yama",
+            "a01 15 spots",
+            "39250"
+          ]
+        },
+        {
+          "id": 39252,
+          "cells": [
+            "Ordem de Yama",
+            "",
+            "",
+            "Ordem de Yama",
+            "a01 15 spots",
+            "39252"
+          ]
+        },
+        {
+          "id": 39254,
+          "cells": [
+            "Ordem de Yama",
+            "",
+            "",
+            "Ordem de Yama",
+            "a01 15 spots",
+            "39254"
+          ]
+        },
+        {
+          "id": 8588,
+          "cells": [
+            "Ordem da Terra",
+            "",
+            "",
+            "Ordem da Terra",
+            "a11 368 531 (29)",
+            "8588"
+          ]
+        },
+        {
+          "id": 8585,
+          "cells": [
+            "Ordem da Madeira",
+            "",
+            "",
+            "Ordem da Madeira",
+            "a11 423 593 (32)",
+            "8585"
+          ]
+        },
+        {
+          "id": 8586,
+          "cells": [
+            "Ordem da Água",
+            "",
+            "",
+            "Ordem da Água",
+            "a11 436 530 (31)",
+            "8586"
+          ]
+        },
+        {
+          "id": 38440,
+          "cells": [
+            "Lanterna Espectral",
+            "",
+            "",
+            "O Louvor da Tecelã",
+            "world 636 565 (21)",
+            "38440"
+          ]
+        },
+        {
+          "id": 12252,
+          "cells": [
+            "Armazém do Palácio dos Dragões",
+            "1",
+            "",
+            "O Emblema do vigor., Portal da Cidade, Pergaminho da Ressurreição +4",
+            "a18 35 spots",
+            "12252"
+          ]
+        },
+        {
+          "id": 12253,
+          "cells": [
+            "Armazém do Palácio dos Dragões",
+            "1",
+            "",
+            "O Emblema do vigor., Fruta Escarlate, Manual - Contrachoque +13",
+            "a18 5 spots",
+            "12253"
+          ]
+        },
+        {
+          "id": 12254,
+          "cells": [
+            "Armazém do Palácio dos Dragões",
+            "1",
+            "",
+            "O Emblema do vigor.",
+            "a18 20 spots",
+            "12254"
+          ]
+        },
+        {
+          "id": 12231,
+          "cells": [
+            "Baú Enferrujado",
+            "",
+            "",
+            "O Emblema do vigor., Pedra Imortal",
+            "a18 364 515 (18)",
+            "12231"
+          ]
+        },
+        {
+          "id": 11639,
+          "cells": [
+            "Baú de Tesouro Disponível",
+            "1",
+            "",
+            "O Emblema do poder.",
+            "b04 5 spots",
+            "11639"
+          ]
+        },
+        {
+          "id": 11640,
+          "cells": [
+            "Baú de Tesouro Disponível",
+            "1",
+            "",
+            "O Emblema do poder.",
+            "b04 3 spots",
+            "11640"
+          ]
+        },
+        {
+          "id": 14440,
+          "cells": [
+            "Crachá de Zhang San",
+            "1",
+            "",
+            "O conta \"Wang Er Nunca Perde\"",
+            "world 518 663 (22)",
+            "14440"
+          ]
+        },
+        {
+          "id": 3095,
+          "cells": [
+            "Néctar",
+            "1",
+            "",
+            "Néctar",
+            "world 227 spots",
+            "3095"
+          ]
+        },
+        {
+          "id": 3542,
+          "cells": [
+            "Mu Xiang",
+            "2",
+            "",
+            "Mu Xiang",
+            "world 86 spots",
+            "3542"
+          ]
+        },
+        {
+          "id": 3079,
+          "cells": [
+            "Minério de Ferro",
+            "1",
+            "",
+            "Minério de Ferro",
+            "world 227 spots",
+            "3079"
+          ]
+        },
+        {
+          "id": 23657,
+          "cells": [
+            "Colméia",
+            "",
+            "",
+            "Mel Fresco",
+            "world 6 spots",
+            "23657"
+          ]
+        },
+        {
+          "id": 31681,
+          "cells": [
+            "Mel da Cidade do Dragão",
+            "",
+            "Bico Afiado",
+            "Mel da Cidade do Dragão",
+            "a35 4 spots",
+            "31681"
+          ]
+        },
+        {
+          "id": 3100,
+          "cells": [
+            "Meimendro",
+            "3",
+            "",
+            "Meimendro",
+            "world 72 spots",
+            "3100"
+          ]
+        },
+        {
+          "id": 8549,
+          "cells": [
+            "Madeira Espiral",
+            "",
+            "",
+            "Madeira Espiral",
+            "world 624 565 (23)",
+            "8549"
+          ]
+        },
+        {
+          "id": 11152,
+          "cells": [
+            "Depósito Subaquático",
+            "1",
+            "",
+            "Madeira Bruta, Cola Misturada",
+            "world 459 581 (20)",
+            "11152"
+          ]
+        },
+        {
+          "id": 3075,
+          "cells": [
+            "Tronco Velho",
+            "2",
+            "",
+            "Madeira Bruta",
+            "world 92 spots",
+            "3075"
+          ]
+        },
+        {
+          "id": 14684,
+          "cells": [
+            "Livro de Yi An",
+            "1",
+            "",
+            "Livro de Yi An",
+            "world 691 835 (13)",
+            "14684"
+          ]
+        },
+        {
+          "id": 3082,
+          "cells": [
+            "Minério de Ferro Negro",
+            "4",
+            "",
+            "Liga de Aço",
+            "world 88 spots",
+            "3082"
+          ]
+        },
+        {
+          "id": 4307,
+          "cells": [
+            "Caixa da Arvore Entalhada",
+            "1",
+            "",
+            "Lâmina de Ouro, Minério de Ferro, ☆Espada das Cem Forjas +13",
+            "world 3 spots",
+            "4307"
+          ]
+        },
+        {
+          "id": 43423,
+          "cells": [
+            "Buraco Suspeito",
+            "",
+            "Pá Pequena",
+            "Lama Suja, Pérola",
+            "world 4 spots",
+            "43423"
+          ]
+        },
+        {
+          "id": 38966,
+          "cells": [
+            "Caverna dos Caranguejos",
+            "",
+            "",
+            "Lama Suja, Caranguejo Vivo",
+            "world 10 spots",
+            "38966"
+          ]
+        },
+        {
+          "id": 24675,
+          "cells": [
+            "Jade de Ilusão",
+            "1",
+            "",
+            "Jóia do Brado de Batalha",
+            "a25 379 546 (20)",
+            "24675"
+          ]
+        },
+        {
+          "id": 3551,
+          "cells": [
+            "Jasmim Laranja",
+            "5",
+            "",
+            "Jasmim Laranja",
+            "a21 30 spots, a22 25 spots",
+            "3551"
+          ]
+        },
+        {
+          "id": 35177,
+          "cells": [
+            "Lâmpada Mágica Exótica",
+            "",
+            "",
+            "Gravura Mágica Exótica",
+            "a41 406 575 (3)",
+            "35177"
+          ]
+        },
+        {
+          "id": 3540,
+          "cells": [
+            "Grama para Cultivo Espiritual",
+            "2",
+            "",
+            "Grama para Cultivo Espiritual",
+            "world 86 spots",
+            "3540"
+          ]
+        },
+        {
+          "id": 8581,
+          "cells": [
+            "Grama da Areia da Ira",
+            "",
+            "",
+            "Grama da Areia da Ira",
+            "world 2 spots",
+            "8581"
+          ]
+        },
+        {
+          "id": 27373,
+          "cells": [
+            "Esperança Natalina",
+            "",
+            "",
+            "Gorro do Noel",
+            "world 27 spots",
+            "27373"
+          ]
+        },
+        {
+          "id": 3539,
+          "cells": [
+            "Ginseng Azul",
+            "3",
+            "",
+            "Ginseng Azul",
+            "world 71 spots",
+            "3539"
+          ]
+        },
+        {
+          "id": 23655,
+          "cells": [
+            "Luz de Esperança",
+            "",
+            "Garrafa Vazia",
+            "Garrafa Cheia de Esperança",
+            "world 327 426 (42)",
+            "23655"
+          ]
+        },
+        {
+          "id": 37220,
+          "cells": [
+            "Fungo de Erva Lunar",
+            "",
+            "",
+            "Fungo de Erva Lunar",
+            "a22 7 spots",
+            "37220"
+          ]
+        },
+        {
+          "id": 31619,
+          "cells": [
+            "Fungo",
+            "",
+            "Bico Afiado",
+            "Fungo",
+            "a35 4 spots",
+            "31619"
+          ]
+        },
+        {
+          "id": 3096,
+          "cells": [
+            "Fuling",
+            "2",
+            "",
+            "Fuling",
+            "world 79 spots",
+            "3096"
+          ]
+        },
+        {
+          "id": 31620,
+          "cells": [
+            "Fruta Vermelha",
+            "",
+            "Bico Afiado",
+            "Fruta Vermelha",
+            "a35 4 spots",
+            "31620"
+          ]
+        },
+        {
+          "id": 8550,
+          "cells": [
+            "Fruta Maravilhosa",
+            "",
+            "",
+            "Fruta Maravilhosa",
+            "world 3 spots",
+            "8550"
+          ]
+        },
+        {
+          "id": 3102,
+          "cells": [
+            "Fruta Anciã",
+            "2",
+            "",
+            "Fruta Anciã",
+            "world 84 spots",
+            "3102"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "p=mines&q=Ferro&all=1",
+      "total": 19,
+      "rows": [
+        {
+          "id": 12248,
+          "cells": [
+            "Arca do Tesouro",
+            "1",
+            "",
+            "Pedra Vermelha Ardente Nv.5, Pedra das Nuvens Nv.5, Pedra Afiada Nv.5 +13",
+            "",
+            "12248"
+          ]
+        },
+        {
+          "id": 12249,
+          "cells": [
+            "Arca do Tesouro",
+            "1",
+            "",
+            "Pedra Vermelha Ardente Nv.5, Pedra das Nuvens Nv.5, Pedra Afiada Nv.5 +13",
+            "",
+            "12249"
+          ]
+        },
+        {
+          "id": 12253,
+          "cells": [
+            "Armazém do Palácio dos Dragões",
+            "1",
+            "",
+            "O Emblema do vigor., Fruta Escarlate, Manual - Contrachoque +13",
+            "a18 5 spots",
+            "12253"
+          ]
+        },
+        {
+          "id": 4307,
+          "cells": [
+            "Caixa da Arvore Entalhada",
+            "1",
+            "",
+            "Lâmina de Ouro, Minério de Ferro, ☆Espada das Cem Forjas +13",
+            "world 3 spots",
+            "4307"
+          ]
+        },
+        {
+          "id": 3079,
+          "cells": [
+            "Minério de Ferro",
+            "1",
+            "",
+            "Minério de Ferro",
+            "world 227 spots",
+            "3079"
+          ]
+        },
+        {
+          "id": 4308,
+          "cells": [
+            "Baú de Ferro Negro",
+            "2",
+            "Chave de Ferro Negro",
+            "Folha Dourada, Minério de Ferro, ☆Espada de Ponta Azulada +13",
+            "a02 4 spots, world 3 spots",
+            "4308"
+          ]
+        },
+        {
+          "id": 3080,
+          "cells": [
+            "Minério de Ferro Negro",
+            "2",
+            "",
+            "Aço de Alto Carbono",
+            "world 90 spots",
+            "3080"
+          ]
+        },
+        {
+          "id": 3081,
+          "cells": [
+            "Minério de Ferro-manganês",
+            "3",
+            "",
+            "Aço Temperado",
+            "world 73 spots",
+            "3081"
+          ]
+        },
+        {
+          "id": 3082,
+          "cells": [
+            "Minério de Ferro Negro",
+            "4",
+            "",
+            "Liga de Aço",
+            "world 88 spots",
+            "3082"
+          ]
+        },
+        {
+          "id": 9007,
+          "cells": [
+            "Cápsula do Verdadeiro Dragão",
+            "5",
+            "Chave do Verdadeiro Dragão",
+            "Madeira da Alma, Ferro Místico, (no name) +13",
+            "",
+            "9007"
+          ]
+        },
+        {
+          "id": 9006,
+          "cells": [
+            "Chave da Floresta Densa",
+            "5",
+            "Chave da Floresta Densa",
+            "Ferro Místico, Fio da Cigarra, Madeira da Alma +13",
+            "",
+            "9006"
+          ]
+        },
+        {
+          "id": 9008,
+          "cells": [
+            "Chave do Fantasma Resentido",
+            "5",
+            "Chave do Fantasma Resentido",
+            "Ferro Místico, Fio da Cigarra, (no name) +13",
+            "a13 2 spots",
+            "9008"
+          ]
+        },
+        {
+          "id": 3083,
+          "cells": [
+            "Mina de Ferro Meteórico",
+            "5",
+            "",
+            "Aço Damasco",
+            "a21 21 spots, a22 20 spots",
+            "3083"
+          ]
+        },
+        {
+          "id": 46822,
+          "cells": [
+            "Arca de Ferro do Recife",
+            "",
+            "",
+            "",
+            "a63 19 spots",
+            "46822"
+          ]
+        },
+        {
+          "id": 47678,
+          "cells": [
+            "Caixa de Ferro Empoeirada",
+            "",
+            "",
+            "Carta Rasgada",
+            "world 259 653 (25)",
+            "47678"
+          ]
+        },
+        {
+          "id": 29685,
+          "cells": [
+            "Ferro Caído do Céu",
+            "",
+            "",
+            "",
+            "a22 2 spots",
+            "29685"
+          ]
+        },
+        {
+          "id": 29662,
+          "cells": [
+            "Ferro Forjado",
+            "",
+            "",
+            "",
+            "world 5 spots",
+            "29662"
+          ]
+        },
+        {
+          "id": 35985,
+          "cells": [
+            "Ferro Nublado",
+            "",
+            "",
+            "",
+            "world 427 338 (28)",
+            "35985"
+          ]
+        },
+        {
+          "id": 29710,
+          "cells": [
+            "Minério de Ferro Congelado",
+            "",
+            "",
+            "",
+            "world 6 spots",
+            "29710"
+          ]
+        }
+      ]
+    }
+  ],
+  "details": [
+    {
+      "id": 6849,
+      "name": "Lacre do Louva-a-deus Maldito",
+      "path": "Resource · Mina Especial · ID 6849",
+      "stats": {
+        "Gather time": "30 s",
+        "Permanent": "No"
+      },
+      "desc": null,
+      "yields": null,
+      "summons": [
+        {
+          "id": 3360,
+          "text": "Louva-a-Deus Maldito."
+        }
+      ],
+      "leftBy": null,
+      "quests": [],
+      "fieldsSummary": "13 set of 94"
+    },
+    {
+      "id": 40090,
+      "name": "Nuema de ordem 1",
+      "path": "Resource · Nuema · ID 40090",
+      "stats": {
+        "Gather time": "10–20 s",
+        "Items per gather": "1 (100%)",
+        "Gatherers at once": "10",
+        "Permanent": "No"
+      },
+      "desc": null,
+      "yields": [
+        {
+          "id": 40133,
+          "text": "1º Ordem 13.79%"
+        },
+        {
+          "id": 40098,
+          "text": "Origem da Destruição de Ordem 1 13.1%"
+        },
+        {
+          "id": 40105,
+          "text": "Origem da Batalha de Ordem 1 13.1%"
+        },
+        {
+          "id": 40112,
+          "text": "Primeira Ordem 13.1%"
+        },
+        {
+          "id": 40119,
+          "text": "1º Lugar 13.1%"
+        },
+        {
+          "id": 40126,
+          "text": "1º Ordem 13.1%"
+        },
+        {
+          "id": 42313,
+          "text": "Essên. Auge da Alma de Ordem 1 3.45%"
+        },
+        {
+          "id": 42319,
+          "text": "Essên. Auge da Vida de Ordem 1 3.45%"
+        },
+        {
+          "id": 42289,
+          "text": "Essência da Destr. de Ordem 1 3.45%"
+        },
+        {
+          "id": 42295,
+          "text": "Essência da Batalha de Ordem 1 3.45%"
+        },
+        {
+          "id": 42301,
+          "text": "Essência da Longev. de Ordem 1 3.45%"
+        },
+        {
+          "id": 42307,
+          "text": "Essência da Durab. de Ordem 1 3.45%"
+        }
+      ],
+      "summons": null,
+      "leftBy": [
+        {
+          "id": 2869,
+          "text": "Pahana 50%"
+        },
+        {
+          "id": 2870,
+          "text": "Escorpião das Sombras 50%"
+        },
+        {
+          "id": 2871,
+          "text": "Fenris 50%"
+        },
+        {
+          "id": 32164,
+          "text": "N/D测试怪Mo1 25%"
+        }
+      ],
+      "quests": [],
+      "fieldsSummary": "39 set of 94"
+    },
+    {
+      "id": 3089,
+      "name": "Mina de Carvão Bruto",
+      "path": "Resource · Fontes de Energia · ID 3089 · world 199 spots",
+      "stats": {
+        "Level": "1",
+        "Required level": "1",
+        "Gather time": "1 s",
+        "Items per gather": "25 (100%)",
+        "Experience": "10",
+        "Spirit": "5",
+        "Permanent": "No"
+      },
+      "desc": null,
+      "yields": [
+        {
+          "id": 815,
+          "text": "Pó de Carvão 100%"
+        }
+      ],
+      "summons": null,
+      "leftBy": null,
+      "quests": [],
+      "fieldsSummary": "15 set of 94"
+    }
+  ]
+}

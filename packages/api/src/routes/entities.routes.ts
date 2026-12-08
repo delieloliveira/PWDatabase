@@ -3,6 +3,8 @@ import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { z } from 'zod';
 import { monsterDetail, monsterPage, monsterTypes } from '../repo/monsters.js';
 import { npcDetail, npcMaps, npcPage } from '../repo/npcs.js';
+import { resourceDetail, resourcePage, resourceTypes } from '../repo/resources.js';
+import { recipeDetail, recipePage, recipeTypes } from '../repo/recipes.js';
 import { FieldsTableSchema } from './detail.schemas.js';
 import { DsParams, read, repoFor, type ContentOptions } from './items.routes.js';
 import { ErrorSchema, ItemRefSchema, NotFoundSchema, page, PagingQuery, QuestRefSchema, RecordRefSchema, WhereSchema } from './schemas.js';
@@ -134,6 +136,76 @@ const NpcDetailSchema = z.object({
   fields: FieldsTableSchema,
 });
 
+const ItemWithId = z.object({ id: int, item: ItemRefSchema.nullable() });
+
+const ResourceRowSchema = z.object({
+  id: int,
+  name: z.string(),
+  level: int,
+  icon: int,
+  tool: ItemWithId.nullable(),
+  yields: z.array(ItemWithId),
+  moreYields: int,
+  where: WhereSchema,
+});
+
+const ResourceDetailSchema = z.object({
+  resource: z.object({ id: int, name: z.string(), typeName: z.string().nullable(), icon: int, list: int }),
+  where: WhereSchema,
+  stats: z.object({
+    level: z.number().nullable(),
+    requiredLevel: z.number().nullable(),
+    gatherTime: z.object({ min: int, max: int }).nullable(),
+    perGather: z.array(z.object({ num: int, prob: z.number() })),
+    exp: z.number().nullable(),
+    spirit: z.number().nullable(),
+    gatherersAtOnce: int.nullable(),
+    permanent: z.boolean().nullable(),
+    action: z.string().nullable(),
+  }),
+  tool: ItemWithId.nullable(),
+  yields: z.array(ItemWithId.extend({ prob: z.number() })),
+  summons: z.array(z.object({ monster: RecordRefSchema, num: int, prob: z.number().nullable() })),
+  leftBy: z.array(z.object({ monster: RecordRefSchema, amount: int, prob: z.number().nullable() })),
+  quests: QuestListSchema,
+  locations: LocationsSchema,
+  fields: FieldsTableSchema,
+});
+
+const RecipeRowSchema = z.object({
+  id: int,
+  name: z.string(),
+  makes: z.array(ItemWithId),
+  moreMakes: int,
+  num: int,
+  majorName: z.string().nullable(),
+  subName: z.string().nullable(),
+  level: int,
+  skill: z.object({ id: int, name: z.string().nullable(), level: int }).nullable(),
+  price: z.number(),
+});
+
+const RecipeDetailSchema = z.object({
+  recipe: z.object({ id: int, name: z.string(), majorName: z.string().nullable(), subName: z.string().nullable(), icon: int, list: int }),
+  stats: z.object({
+    recipeLevel: z.number().nullable(),
+    skill: z.object({ id: int, name: z.string().nullable(), level: int }).nullable(),
+    makesPerCraft: int.nullable(),
+    fee: z.number().nullable(),
+    failChance: z.number().nullable(),
+    craftTime: z.number().nullable(),
+    exp: z.number().nullable(),
+    spirit: z.number().nullable(),
+    upgradeRate: z.number().nullable(),
+  }),
+  makes: z.array(ItemWithId.extend({ amount: int, prob: z.number().nullable() })),
+  upgrades: z.array(ItemWithId),
+  materials: z.array(ItemWithId.extend({ amount: int })),
+  services: z.array(RecordRefSchema),
+  npcs: z.object({ total: int, rows: z.array(z.object({ npc: RecordRefSchema, where: WhereSchema })) }),
+  fields: FieldsTableSchema,
+});
+
 export async function entitiesRoutes(fastify: FastifyInstance, opts: ContentOptions) {
   const app = fastify.withTypeProvider<ZodTypeProvider>();
   const repo = repoFor(opts);
@@ -226,6 +298,84 @@ export async function entitiesRoutes(fastify: FastifyInstance, opts: ContentOpti
     async (req) => {
       const r = repo(req.params.ds);
       return read(() => npcMaps(r));
+    }
+  );
+
+  app.get(
+    '/:ds/resources',
+    {
+      schema: {
+        tags: ['Recursos'],
+        summary: 'Recursos com filtros (nome do recurso ou do item que rende, tipo; só os com nome e em algum mapa, salvo all=1)',
+        params: DsParams,
+        querystring: z.object({ q: text, t: text, all: flag, ...PagingQuery }),
+        response: { 200: page(ResourceRowSchema), ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => resourcePage(r, req.query));
+    }
+  );
+
+  app.get(
+    '/:ds/resources/:id',
+    { schema: { tags: ['Recursos'], summary: 'Recurso: ficha, rende, invocações, quests, localizações e campos', params: IdParams, response: { 200: ResourceDetailSchema, ...errors } } },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => resourceDetail(r, req.params.id));
+    }
+  );
+
+  app.get(
+    '/:ds/filters/resource-types',
+    { schema: { tags: ['Recursos'], summary: 'Tipos de recurso para o filtro', params: DsParams, response: { 200: TypeCountSchema, ...errors } } },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => resourceTypes(r));
+    }
+  );
+
+  app.get(
+    '/:ds/recipes',
+    {
+      schema: {
+        tags: ['Receitas'],
+        summary: 'Receitas com filtros (nome da receita ou do item, tipo, subtipo; só as oferecidas por algum NPC, salvo all=1)',
+        params: DsParams,
+        querystring: z.object({ q: text, maj: text, sub: text, all: flag, ...PagingQuery }),
+        response: { 200: page(RecipeRowSchema), ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => recipePage(r, req.query));
+    }
+  );
+
+  app.get(
+    '/:ds/recipes/:id',
+    { schema: { tags: ['Receitas'], summary: 'Receita: ficha, faz, materiais, upgrade e NPCs que criam', params: IdParams, response: { 200: RecipeDetailSchema, ...errors } } },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => recipeDetail(r, req.params.id));
+    }
+  );
+
+  app.get(
+    '/:ds/filters/recipe-types',
+    {
+      schema: {
+        tags: ['Receitas'],
+        summary: 'Tipos de receita e, com maj, os subtipos dele',
+        params: DsParams,
+        querystring: z.object({ maj: text }),
+        response: { 200: z.object({ majors: TypeCountSchema, subs: TypeCountSchema }), ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => recipeTypes(r, req.query.maj));
     }
   );
 }

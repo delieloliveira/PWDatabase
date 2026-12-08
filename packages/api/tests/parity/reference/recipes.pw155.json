@@ -1,0 +1,2062 @@
+{
+  "lists": [
+    {
+      "query": "p=recipes",
+      "total": 6473,
+      "rows": [
+        {
+          "id": 5882,
+          "cells": [
+            "Pérola Oceânica",
+            "5星合10星",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "5882"
+          ]
+        },
+        {
+          "id": 5883,
+          "cells": [
+            "Pérola da Miragem",
+            "5星合11星",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "5883"
+          ]
+        },
+        {
+          "id": 5884,
+          "cells": [
+            "Pérola do Dragão Flamejante",
+            "5星合12星",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "5884"
+          ]
+        },
+        {
+          "id": 5881,
+          "cells": [
+            "Pérola do Dragão 9 Estrelas",
+            "5星合9星",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "5881"
+          ]
+        },
+        {
+          "id": 1774,
+          "cells": [
+            "Pérola Oceânica",
+            "Pedra da Sorte 10",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1774"
+          ]
+        },
+        {
+          "id": 1775,
+          "cells": [
+            "Pérola da Miragem",
+            "Pedra da Sorte 11",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1775"
+          ]
+        },
+        {
+          "id": 1776,
+          "cells": [
+            "Pérola do Dragão Flamejante",
+            "Pedra da Sorte 12",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1776"
+          ]
+        },
+        {
+          "id": 1766,
+          "cells": [
+            "Pérola do Dragão (2 Estrelas)",
+            "Pedra da Sorte 2",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1766"
+          ]
+        },
+        {
+          "id": 1767,
+          "cells": [
+            "Pérola do Dragão (3 Estrelas)",
+            "Pedra da Sorte 3",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1767"
+          ]
+        },
+        {
+          "id": 1768,
+          "cells": [
+            "Pérola do Dragão (4 Estrelas)",
+            "Pedra da Sorte 4",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1768"
+          ]
+        },
+        {
+          "id": 1769,
+          "cells": [
+            "Pérola do Dragão (5 Estrelas)",
+            "Pedra da Sorte 5",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1769"
+          ]
+        },
+        {
+          "id": 1770,
+          "cells": [
+            "Pérola do Dragão (6 Estrelas)",
+            "Pedra da Sorte 6",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1770"
+          ]
+        },
+        {
+          "id": 1771,
+          "cells": [
+            "Pérola do Dragão 7 Estrelas",
+            "Pedra da Sorte 7",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1771"
+          ]
+        },
+        {
+          "id": 1772,
+          "cells": [
+            "Pérola do Dragão 8 Estrelas",
+            "Pedra da Sorte 8",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1772"
+          ]
+        },
+        {
+          "id": 1773,
+          "cells": [
+            "Pérola do Dragão 9 Estrelas",
+            "Pedra da Sorte 9",
+            "+Chance de Refino › Pedra da Sorte",
+            "",
+            "",
+            "",
+            "1773"
+          ]
+        },
+        {
+          "id": 109,
+          "cells": [
+            "☆Colar de Chifre de Touro ☆☆☆Colar de Chifre de Touro +1",
+            "Colar de Chifre de Boi",
+            "Acessório › Amuleto",
+            "1",
+            "Artesão 1",
+            "",
+            "109"
+          ]
+        },
+        {
+          "id": 352,
+          "cells": [
+            "☆Colar do Espectro Vazio ☆☆☆Colar do Espectro Vazio +1",
+            "Colar Kongyou",
+            "Acessório › Amuleto",
+            "1",
+            "Artesão 1",
+            "",
+            "352"
+          ]
+        },
+        {
+          "id": 346,
+          "cells": [
+            "☆Colar de Jade Verde ☆☆☆Colar de Jade Verde +1",
+            "Colar Mingguang",
+            "Acessório › Amuleto",
+            "1",
+            "Artesão 1",
+            "",
+            "346"
+          ]
+        },
+        {
+          "id": 349,
+          "cells": [
+            "☆Colar de Seda Azul ☆☆☆Colar de Seda Azul +1",
+            "Colar Chanding",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "349"
+          ]
+        },
+        {
+          "id": 347,
+          "cells": [
+            "☆Colar Fascinante ☆☆☆Colar Fascinante +1",
+            "Colar de Dente do Demônio",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "347"
+          ]
+        },
+        {
+          "id": 1447,
+          "cells": [
+            "★Colar de Qing Yizi",
+            "Colar de Fantasma",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "1447"
+          ]
+        },
+        {
+          "id": 356,
+          "cells": [
+            "☆Colar Excêntrico ☆☆☆Colar Excêntrico +1",
+            "Colar de Gelo",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "356"
+          ]
+        },
+        {
+          "id": 1440,
+          "cells": [
+            "★Amuleto da Sovela Negra",
+            "Colar de Pedra",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "1440"
+          ]
+        },
+        {
+          "id": 1434,
+          "cells": [
+            "★Amuleto de Pahana",
+            "Colar de Pedra de Fogo",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "1434"
+          ]
+        },
+        {
+          "id": 100,
+          "cells": [
+            "☆Colar de Presa de Lobo ☆☆☆Colar de Presa de Lobo +1",
+            "Colar de Presa de Lobo",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "100"
+          ]
+        },
+        {
+          "id": 92,
+          "cells": [
+            "☆Colar de Osso de Tigre ☆☆☆Colar de Osso de Tigre +1",
+            "Colar de Tigre",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "92"
+          ]
+        },
+        {
+          "id": 353,
+          "cells": [
+            "☆Colar Magnífico ☆☆☆Colar Magnífico +1",
+            "Colar Exterminador de Demônio",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "353"
+          ]
+        },
+        {
+          "id": 1446,
+          "cells": [
+            "★Amuleto de Fenris",
+            "Colar Sombrio Ajustável",
+            "Acessório › Amuleto",
+            "2",
+            "Artesão 2",
+            "",
+            "1446"
+          ]
+        },
+        {
+          "id": 1435,
+          "cells": [
+            "★Colar de Legião",
+            "Colar de Coração de Leão",
+            "Acessório › Amuleto",
+            "3",
+            "Artesão 3",
+            "",
+            "1435"
+          ]
+        },
+        {
+          "id": 343,
+          "cells": [
+            "☆Colar das Nuvens Limpas ☆☆☆Colar das Nuvens Limpas +1",
+            "Colar de Couro",
+            "Acessório › Amuleto",
+            "3",
+            "Artesão 3",
+            "",
+            "343"
+          ]
+        },
+        {
+          "id": 104,
+          "cells": [
+            "☆Colar de Escama de Dragão ☆☆☆Colar de Escama de Dragão +1",
+            "Colar de Escama de Dragão",
+            "Acessório › Amuleto",
+            "3",
+            "Artesão 3",
+            "",
+            "104"
+          ]
+        },
+        {
+          "id": 344,
+          "cells": [
+            "☆Colar da Flor Encantadora ☆☆☆Colar da Flor Encantadora +1",
+            "Colar de Proteção",
+            "Acessório › Amuleto",
+            "3",
+            "Artesão 3",
+            "",
+            "344"
+          ]
+        },
+        {
+          "id": 94,
+          "cells": [
+            "☆Colar Chifre de Rinoceronte ☆☆☆Colar Chifre de Rinoceronte +1",
+            "Colar de Rinoceronte",
+            "Acessório › Amuleto",
+            "3",
+            "Artesão 3",
+            "",
+            "94"
+          ]
+        },
+        {
+          "id": 1441,
+          "cells": [
+            "★Pérola do Rei-mago",
+            "Colar Espiritual",
+            "Acessório › Amuleto",
+            "3",
+            "Artesão 3",
+            "",
+            "1441"
+          ]
+        },
+        {
+          "id": 351,
+          "cells": [
+            "☆Colar do Sonho de Nuvens ☆☆☆Colar do Sonho de Nuvens +1",
+            "Colar Huanming",
+            "Acessório › Amuleto",
+            "3",
+            "Artesão 3",
+            "",
+            "351"
+          ]
+        },
+        {
+          "id": 355,
+          "cells": [
+            "☆Colar da Integridade ☆☆☆Colar da Integridade +1",
+            "Colar Quzhi",
+            "Acessório › Amuleto",
+            "3",
+            "Artesão 3",
+            "",
+            "355"
+          ]
+        },
+        {
+          "id": 357,
+          "cells": [
+            "☆Colar Leve da Noite ☆☆☆Colar Leve da Noite +1",
+            "Colar Conhecedor do Outono",
+            "Acessório › Amuleto",
+            "4",
+            "Artesão 4",
+            "",
+            "357"
+          ]
+        },
+        {
+          "id": 134,
+          "cells": [
+            "☆Colar da Sombra de Sangue ☆☆☆Colar da Sombra de Sangue +1",
+            "Colar da Sombra Sangrenta",
+            "Acessório › Amuleto",
+            "4",
+            "Artesão 4",
+            "",
+            "134"
+          ]
+        },
+        {
+          "id": 1448,
+          "cells": [
+            "★Repouso da Divindade-Flor",
+            "Colar de Deus",
+            "Acessório › Amuleto",
+            "4",
+            "Artesão 4",
+            "",
+            "1448"
+          ]
+        },
+        {
+          "id": 345,
+          "cells": [
+            "☆Colar de Seda ☆☆☆Colar de Seda +1",
+            "Colar de Luz",
+            "Acessório › Amuleto",
+            "4",
+            "Artesão 4",
+            "",
+            "345"
+          ]
+        },
+        {
+          "id": 1436,
+          "cells": [
+            "★Amuleto em Forma de Cavalo",
+            "Colar de Pântano Morto",
+            "Acessório › Amuleto",
+            "4",
+            "Artesão 4",
+            "",
+            "1436"
+          ]
+        },
+        {
+          "id": 96,
+          "cells": [
+            "☆Colar do Olho de Fogo ☆☆☆Colar do Olho de Fogo +1",
+            "Colar do Olho de Fogo",
+            "Acessório › Amuleto",
+            "4",
+            "Artesão 4",
+            "",
+            "96"
+          ]
+        },
+        {
+          "id": 1981,
+          "cells": [
+            "★Colar do Shenluo",
+            "Colar Físico Nv. 70 Novo DG",
+            "Acessório › Amuleto",
+            "4",
+            "Artesão 4",
+            "",
+            "1981"
+          ]
+        },
+        {
+          "id": 350,
+          "cells": [
+            "☆Colar Oco ☆☆☆Colar Oco +1",
+            "Colar Verde-Esmeralda",
+            "Acessório › Amuleto",
+            "4",
+            "Artesão 4",
+            "",
+            "350"
+          ]
+        },
+        {
+          "id": 348,
+          "cells": [
+            "☆Colar da Explosão de Luz ☆☆☆Colar da Explosão de Luz +1",
+            "Colar Zhenguang",
+            "Acessório › Amuleto",
+            "4",
+            "Artesão 4",
+            "",
+            "348"
+          ]
+        },
+        {
+          "id": 1023,
+          "cells": [
+            "☆Colar Brilhante ☆☆☆Colar Brilhante +1",
+            "Colar da Estrela Brilhante",
+            "Acessório › Amuleto",
+            "5",
+            "Artesão 5",
+            "",
+            "1023"
+          ]
+        },
+        {
+          "id": 1442,
+          "cells": [
+            "★Amuleto do Ninho Negro",
+            "Colar de Velejador Fantasma",
+            "Acessório › Amuleto",
+            "5",
+            "Artesão 5",
+            "",
+            "1442"
+          ]
+        },
+        {
+          "id": 1022,
+          "cells": [
+            "☆Colar do Espírito Vazio ☆☆☆Colar do Espírito Vazio +1",
+            "Colar do Espírito Vazio",
+            "Acessório › Amuleto",
+            "5",
+            "Artesão 5",
+            "",
+            "1022"
+          ]
+        },
+        {
+          "id": 1024,
+          "cells": [
+            "☆Colar do Esquecimento ☆☆☆Colar do Esquecimento +1",
+            "Colar Espiritual",
+            "Acessório › Amuleto",
+            "5",
+            "Artesão 5",
+            "",
+            "1024"
+          ]
+        },
+        {
+          "id": 1986,
+          "cells": [
+            "★Colar das Marés",
+            "Colar Esquiva Nv. 80 Novo DG",
+            "Acessório › Amuleto",
+            "5",
+            "Artesão 5",
+            "",
+            "1986"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "p=recipes&maj=Novos%20Itens&sort=lv&dir=desc",
+      "total": 836,
+      "rows": [
+        {
+          "id": 3114,
+          "cells": [
+            "Cartão Líder Fogo Ardente 01",
+            "01 Cartão Líder Fogo Ardente 01",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3114"
+          ]
+        },
+        {
+          "id": 3115,
+          "cells": [
+            "Cartão Líder Fogo Ardente 02",
+            "01 Cartão Líder Fogo Ardente 02",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3115"
+          ]
+        },
+        {
+          "id": 3116,
+          "cells": [
+            "Cartão Líder Fogo Ardente 03",
+            "01 Cartão Líder Fogo Ardente 03",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3116"
+          ]
+        },
+        {
+          "id": 3117,
+          "cells": [
+            "Cartão Líder Fogo Ardente 04",
+            "01 Cartão Líder Fogo Ardente 04",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3117"
+          ]
+        },
+        {
+          "id": 3118,
+          "cells": [
+            "Cartão Líder Fogo Ardente 05",
+            "01 Cartão Líder Fogo Ardente 05",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3118"
+          ]
+        },
+        {
+          "id": 3119,
+          "cells": [
+            "Cartão Líder Fogo Ardente 06",
+            "01 Cartão Líder Fogo Ardente 06",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3119"
+          ]
+        },
+        {
+          "id": 3120,
+          "cells": [
+            "Cartão Líder Fogo Ardente 07",
+            "01 Cartão Líder Fogo Ardente 07",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3120"
+          ]
+        },
+        {
+          "id": 3121,
+          "cells": [
+            "Cartão Líder Fogo Ardente 08",
+            "01 Cartão Líder Fogo Ardente 08",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3121"
+          ]
+        },
+        {
+          "id": 3123,
+          "cells": [
+            "Cartão Rei da Pedra Demoníaca02",
+            "02 Cartão Rei da Pedra Demo 02",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3123"
+          ]
+        },
+        {
+          "id": 3124,
+          "cells": [
+            "Cartão Rei da Pedra Demoníaca03",
+            "02 Cartão Rei da Pedra Demo 03",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3124"
+          ]
+        },
+        {
+          "id": 3125,
+          "cells": [
+            "Cartão Rei da Pedra Demoníaca04",
+            "02 Cartão Rei da Pedra Demo 04",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3125"
+          ]
+        },
+        {
+          "id": 3126,
+          "cells": [
+            "Cartão Rei da Pedra Demoníaca05",
+            "02 Cartão Rei da Pedra Demo 05",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3126"
+          ]
+        },
+        {
+          "id": 3127,
+          "cells": [
+            "Cartão Rei da Pedra Demoníaca06",
+            "02 Cartão Rei da Pedra Demo 06",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3127"
+          ]
+        },
+        {
+          "id": 3128,
+          "cells": [
+            "Cartão Rei da Pedra Demoníaca07",
+            "02 Cartão Rei da Pedra Demo 07",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3128"
+          ]
+        },
+        {
+          "id": 3129,
+          "cells": [
+            "Cartão Rei da Pedra Demoníaca08",
+            "02 Cartão Rei da Pedra Demo 08",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3129"
+          ]
+        },
+        {
+          "id": 3122,
+          "cells": [
+            "Cartão Rei da Pedra Demoníaca01",
+            "02 Cartão Rei da Pedra Demon 01",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3122"
+          ]
+        },
+        {
+          "id": 3130,
+          "cells": [
+            "Cartão Duque Osso do Dragão 01",
+            "03 Cartão Duque Osso Dragão 01",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3130"
+          ]
+        },
+        {
+          "id": 3131,
+          "cells": [
+            "Cartão Duque Osso do Dragão 02",
+            "03 Cartão Duque Osso Dragão 02",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3131"
+          ]
+        },
+        {
+          "id": 3132,
+          "cells": [
+            "Cartão Duque Osso do Dragão 03",
+            "03 Cartão Duque Osso Dragão 03",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3132"
+          ]
+        },
+        {
+          "id": 3133,
+          "cells": [
+            "Cartão Duque Osso do Dragão 04",
+            "03 Cartão Duque Osso Dragão 04",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3133"
+          ]
+        },
+        {
+          "id": 3134,
+          "cells": [
+            "Cartão Duque Osso do Dragão 05",
+            "03 Cartão Duque Osso Dragão 05",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3134"
+          ]
+        },
+        {
+          "id": 3135,
+          "cells": [
+            "Cartão Duque Osso do Dragão 06",
+            "03 Cartão Duque Osso Dragão 06",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3135"
+          ]
+        },
+        {
+          "id": 3136,
+          "cells": [
+            "Cartão Duque Osso do Dragão 07",
+            "03 Cartão Duque Osso Dragão 07",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3136"
+          ]
+        },
+        {
+          "id": 3137,
+          "cells": [
+            "Cartão Duque Osso do Dragão 08",
+            "03 Cartão Duque Osso Dragão 08",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3137"
+          ]
+        },
+        {
+          "id": 3138,
+          "cells": [
+            "Cartão Gavião Solar 01",
+            "04 Cartão Gavião Solar 01",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3138"
+          ]
+        },
+        {
+          "id": 3139,
+          "cells": [
+            "Cartão Gavião Solar 02",
+            "04 Cartão Gavião Solar 02",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3139"
+          ]
+        },
+        {
+          "id": 3140,
+          "cells": [
+            "Cartão Gavião Solar 03",
+            "04 Cartão Gavião Solar 03",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3140"
+          ]
+        },
+        {
+          "id": 3141,
+          "cells": [
+            "Cartão Gavião Solar 04",
+            "04 Cartão Gavião Solar 04",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3141"
+          ]
+        },
+        {
+          "id": 3142,
+          "cells": [
+            "Cartão Gavião Solar 05",
+            "04 Cartão Gavião Solar 05",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3142"
+          ]
+        },
+        {
+          "id": 3143,
+          "cells": [
+            "Cartão Gavião Solar 06",
+            "04 Cartão Gavião Solar 06",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3143"
+          ]
+        },
+        {
+          "id": 3144,
+          "cells": [
+            "Cartão Gavião Solar 07",
+            "04 Cartão Gavião Solar 07",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3144"
+          ]
+        },
+        {
+          "id": 3145,
+          "cells": [
+            "Cartão Gavião Solar 08",
+            "04 Cartão Gavião Solar 08",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3145"
+          ]
+        },
+        {
+          "id": 3146,
+          "cells": [
+            "Cartão Dragão de Água Verde 01",
+            "05 Cartão Dragão Água Verde 01",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3146"
+          ]
+        },
+        {
+          "id": 3147,
+          "cells": [
+            "Cartão Dragão de Água Verde 02",
+            "05 Cartão Dragão Água Verde 02",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3147"
+          ]
+        },
+        {
+          "id": 3148,
+          "cells": [
+            "Cartão Dragão de Água Verde 03",
+            "05 Cartão Dragão Água Verde 03",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3148"
+          ]
+        },
+        {
+          "id": 3149,
+          "cells": [
+            "Cartão Dragão de Água Verde 04",
+            "05 Cartão Dragão Água Verde 04",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3149"
+          ]
+        },
+        {
+          "id": 3150,
+          "cells": [
+            "Cartão Dragão de Água Verde 05",
+            "05 Cartão Dragão Água Verde 05",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3150"
+          ]
+        },
+        {
+          "id": 3151,
+          "cells": [
+            "Cartão Dragão de Água Verde 06",
+            "05 Cartão Dragão Água Verde 06",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3151"
+          ]
+        },
+        {
+          "id": 3152,
+          "cells": [
+            "Cartão Dragão de Água Verde 07",
+            "05 Cartão Dragão Água Verde 07",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3152"
+          ]
+        },
+        {
+          "id": 3153,
+          "cells": [
+            "Cartão Dragão de Água Verde 08",
+            "05 Cartão Dragão Água Verde 08",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3153"
+          ]
+        },
+        {
+          "id": 3154,
+          "cells": [
+            "Cartão General do Abismo 01",
+            "06 Cartão General do Abismo 01",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3154"
+          ]
+        },
+        {
+          "id": 3155,
+          "cells": [
+            "Cartão General do Abismo 02",
+            "06 Cartão General do Abismo 02",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3155"
+          ]
+        },
+        {
+          "id": 3156,
+          "cells": [
+            "Cartão General do Abismo 03",
+            "06 Cartão General do Abismo 03",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3156"
+          ]
+        },
+        {
+          "id": 3157,
+          "cells": [
+            "Cartão General do Abismo 04",
+            "06 Cartão General do Abismo 04",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3157"
+          ]
+        },
+        {
+          "id": 3158,
+          "cells": [
+            "Cartão General do Abismo 05",
+            "06 Cartão General do Abismo 05",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3158"
+          ]
+        },
+        {
+          "id": 3159,
+          "cells": [
+            "Cartão General do Abismo 06",
+            "06 Cartão General do Abismo 06",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3159"
+          ]
+        },
+        {
+          "id": 3160,
+          "cells": [
+            "Cartão General do Abismo 07",
+            "06 Cartão General do Abismo 07",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3160"
+          ]
+        },
+        {
+          "id": 3161,
+          "cells": [
+            "Cartão General do Abismo 08",
+            "06 Cartão General do Abismo 08",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3161"
+          ]
+        },
+        {
+          "id": 3162,
+          "cells": [
+            "Cartão Besta Bichi 01",
+            "07 Cartão Besta Bichi 01",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3162"
+          ]
+        },
+        {
+          "id": 3163,
+          "cells": [
+            "Cartão Besta Bichi 02",
+            "07 Cartão Besta Bichi 02",
+            "Novos Itens › Troca de Cartão",
+            "",
+            "",
+            "",
+            "3163"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "p=recipes&q=Espada&all=1&sort=makes",
+      "total": 245,
+      "rows": [
+        {
+          "id": 507,
+          "cells": [
+            "(no name)",
+            "Espada de Espírito Imortal",
+            "Elemento Voador › Elemento Voador",
+            "3",
+            "Aviação 1",
+            "500",
+            "507"
+          ]
+        },
+        {
+          "id": 506,
+          "cells": [
+            "(no name)",
+            "Espada de Vento Imortal",
+            "Elemento Voador › Elemento Voador",
+            "1",
+            "Aviação 1",
+            "500",
+            "506"
+          ]
+        },
+        {
+          "id": 512,
+          "cells": [
+            "(no name)",
+            "Espada do Ritmo de Deus",
+            "Elemento Voador › Elemento Voador",
+            "5",
+            "Aviação 2",
+            "2,000",
+            "512"
+          ]
+        },
+        {
+          "id": 613,
+          "cells": [
+            "(no name)",
+            "Espada Imortal",
+            "Elemento Voador › Elemento Voador",
+            "3",
+            "Aviação 1",
+            "3,000",
+            "613"
+          ]
+        },
+        {
+          "id": 614,
+          "cells": [
+            "(no name)",
+            "Espada Trovejante Imortal",
+            "Elemento Voador › Elemento Voador",
+            "3",
+            "Aviação 1",
+            "3,000",
+            "614"
+          ]
+        },
+        {
+          "id": 562,
+          "cells": [
+            "(no name)",
+            "Espírito da Espada nv. 1",
+            "Elemento Voador › Médio",
+            "1",
+            "Aviação 1",
+            "1,000",
+            "562"
+          ]
+        },
+        {
+          "id": 565,
+          "cells": [
+            "(no name)",
+            "Espírito da Espada nv. 2",
+            "Elemento Voador › Médio",
+            "2",
+            "Aviação 2",
+            "1,500",
+            "565"
+          ]
+        },
+        {
+          "id": 568,
+          "cells": [
+            "(no name)",
+            "Espírito da Espada nv. 3",
+            "Elemento Voador › Médio",
+            "3",
+            "Aviação 3",
+            "2,000",
+            "568"
+          ]
+        },
+        {
+          "id": 571,
+          "cells": [
+            "(no name)",
+            "Espírito da Espada nv. 4",
+            "Elemento Voador › Médio",
+            "4",
+            "Aviação 4",
+            "2,500",
+            "571"
+          ]
+        },
+        {
+          "id": 574,
+          "cells": [
+            "(no name)",
+            "Espírito da Espada nv. 5",
+            "Elemento Voador › Médio",
+            "5",
+            "Aviação 5",
+            "3,000",
+            "574"
+          ]
+        },
+        {
+          "id": 577,
+          "cells": [
+            "(no name)",
+            "Espírito da Espada nv. 6",
+            "Elemento Voador › Médio",
+            "6",
+            "Aviação 6",
+            "3,500",
+            "577"
+          ]
+        },
+        {
+          "id": 3077,
+          "cells": [
+            "Corte do Infinito",
+            "Grito da Espada do Céu",
+            "Relação do Novo Episódio › Uso para Livros",
+            "",
+            "",
+            "",
+            "3077"
+          ]
+        },
+        {
+          "id": 6161,
+          "cells": [
+            "Corte do Infinito",
+            "Grito da Espada do Céu",
+            "Relação do Novo Episódio › Livro do Pedido Vinculado",
+            "",
+            "",
+            "",
+            "6161"
+          ]
+        },
+        {
+          "id": 3330,
+          "cells": [
+            "Deus da Guerra: Diversão Contag",
+            "Espada Mágica Molde Laranja",
+            "Novos Itens › Produção de Itens Laranja",
+            "",
+            "",
+            "",
+            "3330"
+          ]
+        },
+        {
+          "id": 3321,
+          "cells": [
+            "Deus da Guerra: Separ. de Nuvem",
+            "Espada Simples Molde Laranja",
+            "Novos Itens › Produção de Itens Laranja",
+            "",
+            "",
+            "",
+            "3321"
+          ]
+        },
+        {
+          "id": 4930,
+          "cells": [
+            "Espada do Dragão Voador",
+            "Espada do Dragão Voador",
+            "Relação do Novo Episódio › Uso para Livros",
+            "",
+            "",
+            "",
+            "4930"
+          ]
+        },
+        {
+          "id": 6195,
+          "cells": [
+            "Espada do Dragão Voador",
+            "Espada do Dragão Voador",
+            "Relação do Novo Episódio › Livro do Pedido Vinculado",
+            "",
+            "",
+            "",
+            "6195"
+          ]
+        },
+        {
+          "id": 4934,
+          "cells": [
+            "Magia de Espada Nove Santos",
+            "Magia de Espada Nove Santos",
+            "Relação do Novo Episódio › Uso para Livros",
+            "",
+            "",
+            "",
+            "4934"
+          ]
+        },
+        {
+          "id": 6196,
+          "cells": [
+            "Magia de Espada Nove Santos",
+            "Magia de Espada Nove Santos",
+            "Relação do Novo Episódio › Livro do Pedido Vinculado",
+            "",
+            "",
+            "",
+            "6196"
+          ]
+        },
+        {
+          "id": 2838,
+          "cells": [
+            "Molde: Espada da Lua Imaginária",
+            "Molde: Espada da Lua Imaginária",
+            "Novos Itens › Troc Prêmio no Neg. Misterioso",
+            "",
+            "",
+            "1,080,000",
+            "2838"
+          ]
+        },
+        {
+          "id": 2834,
+          "cells": [
+            "Molde: Espada do Entusiasmo",
+            "Molde: Espada do Entusiasmo",
+            "Novos Itens › Troc Prêmio no Neg. Misterioso",
+            "",
+            "",
+            "1,260,000",
+            "2834"
+          ]
+        },
+        {
+          "id": 6491,
+          "cells": [
+            "Pedra Perfeita ×5",
+            "Espada Longa do Mestre",
+            "Diverso › 特权卡装备分解",
+            "",
+            "",
+            "",
+            "6491"
+          ]
+        },
+        {
+          "id": 6495,
+          "cells": [
+            "Pedra Perfeita ×5",
+            "Espada Mágica do Mestre",
+            "Diverso › 特权卡装备分解",
+            "",
+            "",
+            "",
+            "6495"
+          ]
+        },
+        {
+          "id": 6488,
+          "cells": [
+            "Pedra Perfeita ×2",
+            "Espada Mágica do Refluxo",
+            "Diverso › 特权卡装备分解",
+            "",
+            "",
+            "",
+            "6488"
+          ]
+        },
+        {
+          "id": 1418,
+          "cells": [
+            "★Amuleto da Espada-Demônio",
+            "Braçadeira Leve de Ouro 12",
+            "Armadura › Braceletes",
+            "7",
+            "Alfaiate 7",
+            "",
+            "1418"
+          ]
+        },
+        {
+          "id": 1835,
+          "cells": [
+            "★Aniquilação Caótica",
+            "Novo FB EspadaMágica Nível 90 2",
+            "Arma › Magia",
+            "6",
+            "Ferreiro 6",
+            "",
+            "1835"
+          ]
+        },
+        {
+          "id": 8021,
+          "cells": [
+            "★Aniquilador das Almas",
+            "Espada",
+            "Receita de Produção 2015 › 2015 Fluxo de Equipamento",
+            "",
+            "",
+            "",
+            "8021"
+          ]
+        },
+        {
+          "id": 1871,
+          "cells": [
+            "★Aniquilador das Almas",
+            "Novo FB EspadaMágica Nível 99 5",
+            "Arma › Magia",
+            "7",
+            "Ferreiro 7",
+            "",
+            "1871"
+          ]
+        },
+        {
+          "id": 1896,
+          "cells": [
+            "★Asa de Fogo do Garuda",
+            "Novo FB EspadaMágica Nível 99 3",
+            "Arma › Magia",
+            "7",
+            "Ferreiro 7",
+            "",
+            "1896"
+          ]
+        },
+        {
+          "id": 5308,
+          "cells": [
+            "★Brilho da Lua do Outuno",
+            "Espada",
+            "Exclusivo › Nv. GM 20",
+            "",
+            "",
+            "5,000,000",
+            "5308"
+          ]
+        },
+        {
+          "id": 5431,
+          "cells": [
+            "★Brilho da Lua do Outuno",
+            "Espada",
+            "Exclusivo › Aleatória duas vezes Nv. GM 20",
+            "",
+            "",
+            "1,000,000",
+            "5431"
+          ]
+        },
+        {
+          "id": 5390,
+          "cells": [
+            "★Brilho da Lua do Outuno",
+            "Espada 2",
+            "Exclusivo › Nv. GM 20",
+            "",
+            "",
+            "5,000,000",
+            "5390"
+          ]
+        },
+        {
+          "id": 2172,
+          "cells": [
+            "★Certeza de Chuva e Névoa",
+            "Espada Dupla Dourado C. de Gelo",
+            "Item Divino da Cidade do Gelo › Arma",
+            "6",
+            "Ferreiro 6",
+            "",
+            "2172"
+          ]
+        },
+        {
+          "id": 2159,
+          "cells": [
+            "★Certeza de Névoa",
+            "Espada Dupla Verde C. de Gelo",
+            "Item Divino da Cidade do Gelo › Arma",
+            "6",
+            "Ferreiro 6",
+            "",
+            "2159"
+          ]
+        },
+        {
+          "id": 2058,
+          "cells": [
+            "★Dança Cósmica",
+            "Espada Longa Verde V. da Lua",
+            "Arma › Vale da Lua",
+            "6",
+            "Ferreiro 6",
+            "",
+            "2058"
+          ]
+        },
+        {
+          "id": 1348,
+          "cells": [
+            "★Esp. da Alma Calma de Yi Tian",
+            "Espada da Alma Calma de Yi Tian",
+            "Arma › Magia",
+            "6",
+            "Ferreiro 6",
+            "",
+            "1348"
+          ]
+        },
+        {
+          "id": 1831,
+          "cells": [
+            "★Espada do Olho Fantasma",
+            "Novo FB Espada Nível 90",
+            "Arma › Acha",
+            "6",
+            "Ferreiro 6",
+            "",
+            "1831"
+          ]
+        },
+        {
+          "id": 1858,
+          "cells": [
+            "★Espada Aniquiladora",
+            "Novo FB EspadaMágica Nível 90 1",
+            "Arma › Magia",
+            "6",
+            "Ferreiro 6",
+            "",
+            "1858"
+          ]
+        },
+        {
+          "id": 1862,
+          "cells": [
+            "★Espada Aprisionadora",
+            "Novo FB Espada Dupla Nível 99",
+            "Arma › Espada",
+            "7",
+            "Ferreiro 7",
+            "",
+            "1862"
+          ]
+        },
+        {
+          "id": 5311,
+          "cells": [
+            "★Espada Cântico do Taibai",
+            "Lâminas Duplas",
+            "Exclusivo › Nv. GM 20",
+            "",
+            "",
+            "5,000,000",
+            "5311"
+          ]
+        },
+        {
+          "id": 5434,
+          "cells": [
+            "★Espada Cântico do Taibai",
+            "Lâminas Duplas",
+            "Exclusivo › Aleatória duas vezes Nv. GM 20",
+            "",
+            "",
+            "1,000,000",
+            "5434"
+          ]
+        },
+        {
+          "id": 5393,
+          "cells": [
+            "★Espada Cântico do Taibai",
+            "Lâminas Duplas 2",
+            "Exclusivo › Nv. GM 20",
+            "",
+            "",
+            "5,000,000",
+            "5393"
+          ]
+        },
+        {
+          "id": 8020,
+          "cells": [
+            "★Espada da Destruição Negra",
+            "Machado",
+            "Receita de Produção 2015 › 2015 Fluxo de Equipamento",
+            "",
+            "",
+            "",
+            "8020"
+          ]
+        },
+        {
+          "id": 1863,
+          "cells": [
+            "★Espada da Destruição Negra",
+            "Novo FB Lâmina Dupla Nível 99",
+            "Arma › Espada",
+            "7",
+            "Ferreiro 7",
+            "",
+            "1863"
+          ]
+        },
+        {
+          "id": 1877,
+          "cells": [
+            "★Espada da Escuridão",
+            "Novo FB Lâmina Nível 99 5",
+            "Arma › Espada",
+            "7",
+            "Ferreiro 7",
+            "",
+            "1877"
+          ]
+        },
+        {
+          "id": 3788,
+          "cells": [
+            "★Espada da Estrela Oculta",
+            "Cart. Espada da Estrela Oculta",
+            "Arma › Cartão Novato Europa Arma",
+            "",
+            "",
+            "",
+            "3788"
+          ]
+        },
+        {
+          "id": 1340,
+          "cells": [
+            "★Espada da Estrela Oculta",
+            "Espada da Estrela Oculta",
+            "Arma › Magia",
+            "2",
+            "Ferreiro 2",
+            "",
+            "1340"
+          ]
+        },
+        {
+          "id": 4880,
+          "cells": [
+            "★Espada da Estrela Oculta",
+            "N/A库任务藏星剑",
+            "N/A库任务 › N/A库任务武器",
+            "",
+            "",
+            "",
+            "4880"
+          ]
+        },
+        {
+          "id": 1897,
+          "cells": [
+            "★Espada da Lamentação Demoníaca",
+            "Novo FB EspadaMágica Nível 99 4",
+            "Arma › Magia",
+            "7",
+            "Ferreiro 7",
+            "",
+            "1897"
+          ]
+        },
+        {
+          "id": 1308,
+          "cells": [
+            "★Espada da Lua Imaginária",
+            "Espada da Lua Imaginária",
+            "Arma › Espada",
+            "4",
+            "Ferreiro 4",
+            "",
+            "1308"
+          ]
+        }
+      ]
+    }
+  ],
+  "details": [
+    {
+      "id": 4,
+      "name": "Lâmina das Cem Batalhas",
+      "path": "Recipe · Arma › Espada · ID 4",
+      "stats": {
+        "Recipe level": "2",
+        "Craft skill": "Ferreiro level 2",
+        "Craft time": "12 s",
+        "Experience": "50",
+        "Spirit": "15"
+      },
+      "desc": null,
+      "makes": [
+        {
+          "id": 29,
+          "text": "☆Lâmina das Cem Batalhas 0%"
+        },
+        {
+          "id": 4519,
+          "text": "☆☆☆Lâmina das Cem Batalhas 100%"
+        },
+        {
+          "id": 4707,
+          "text": "☆☆Lâmina das Cem Batalhas 0%"
+        }
+      ],
+      "upgrades": [],
+      "materials": [
+        {
+          "id": 826,
+          "amount": 5
+        },
+        {
+          "id": 772,
+          "amount": 3
+        },
+        {
+          "id": 6754,
+          "amount": 0
+        }
+      ],
+      "craftedAt": "66 NPCs",
+      "services": [
+        2902,
+        2906,
+        45877
+      ],
+      "npcs": [
+        2161,
+        2176,
+        2177,
+        2192,
+        2839,
+        2840,
+        2841,
+        3132,
+        4112,
+        4151,
+        4173,
+        4182,
+        4185,
+        4191,
+        4486,
+        4496,
+        5339,
+        5361,
+        6625,
+        6626,
+        6629,
+        24966,
+        25117,
+        25470,
+        29092,
+        29109,
+        29116,
+        29131,
+        29132,
+        42609,
+        42615,
+        43869,
+        44402,
+        44410,
+        44427,
+        2208,
+        2838,
+        3731,
+        3945,
+        4104,
+        4107,
+        4154,
+        4155,
+        4161,
+        4164,
+        4174,
+        4186,
+        4433,
+        4434,
+        4463,
+        8790,
+        25835,
+        29152,
+        29178,
+        36848,
+        42243,
+        42246,
+        42252,
+        44726,
+        44731
+      ],
+      "fieldsSummary": "21 set of 92"
+    },
+    {
+      "id": 4983,
+      "name": "Espada Mágica",
+      "path": "Recipe · Fabricação de Postura do Clã › Receita para Aprimorar Arma · ID 4983",
+      "stats": {
+        "Fee": "20,000,000 coins",
+        "Craft time": "18 s",
+        "Upgrade rate": "50%"
+      },
+      "desc": null,
+      "makes": [
+        {
+          "id": 32261,
+          "text": "★★Conversa da Natureza"
+        }
+      ],
+      "upgrades": [
+        12647
+      ],
+      "materials": [
+        {
+          "id": 32911,
+          "amount": 999
+        },
+        {
+          "id": 32913,
+          "amount": 299
+        },
+        {
+          "id": 32915,
+          "amount": 15
+        }
+      ],
+      "craftedAt": "1 NPC",
+      "services": [
+        32333
+      ],
+      "npcs": [
+        32680
+      ],
+      "fieldsSummary": "18 set of 92"
+    },
+    {
+      "id": 25,
+      "name": "Lâmina de Ferro Revestido",
+      "path": "Recipe · Arma › Espada · ID 25",
+      "stats": {
+        "Recipe level": "1",
+        "Craft skill": "Ferreiro level 1",
+        "Craft time": "10 s",
+        "Experience": "20",
+        "Spirit": "5"
+      },
+      "desc": null,
+      "makes": [
+        {
+          "id": 12,
+          "text": "☆Lâmina de Ferro Revestido 0%"
+        },
+        {
+          "id": 4517,
+          "text": "☆☆☆Lâmina de Ferro Revestido 100%"
+        },
+        {
+          "id": 4705,
+          "text": "☆☆Lâmina de Ferro Revestido 0%"
+        }
+      ],
+      "upgrades": [],
+      "materials": [
+        {
+          "id": 800,
+          "amount": 2
+        },
+        {
+          "id": 825,
+          "amount": 4
+        },
+        {
+          "id": 774,
+          "amount": 3
+        }
+      ],
+      "craftedAt": "35 NPCs",
+      "services": [
+        2902,
+        45877
+      ],
+      "npcs": [
+        2161,
+        2176,
+        2177,
+        2192,
+        2839,
+        2840,
+        2841,
+        3132,
+        4112,
+        4151,
+        4173,
+        4182,
+        4185,
+        4191,
+        4486,
+        4496,
+        5339,
+        5361,
+        6625,
+        6626,
+        6629,
+        24966,
+        25117,
+        25470,
+        29092,
+        29109,
+        29116,
+        29131,
+        29132,
+        42609,
+        42615,
+        43869,
+        44402,
+        44410,
+        44427
+      ],
+      "fieldsSummary": "21 set of 92"
+    }
+  ]
+}

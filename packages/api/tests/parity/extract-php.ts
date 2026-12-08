@@ -388,7 +388,70 @@ async function npcs() {
   };
 }
 
-const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record, locations, monsters, npcs };
+/** Painéis de lista simples (mats/ul) por título h2: ids e textos de cada entrada. */
+function entries($: Cheerio, title: string) {
+  const h = $('section.panel h2').filter((_, x) => $(x).clone().children().remove().end().text().trim() === title).first();
+  if (!h.length) return null;
+  const box = h.nextAll('.mats, ul').first();
+  return box
+    .children()
+    .map((_, el) => ({ id: linkId($(el).find('a').first().attr('href')), text: $(el).text().replace(/\s+/g, ' ').trim() }))
+    .get();
+}
+
+async function mineDetail(id: number) {
+  const $ = await html(`p=mine&id=${id}`);
+  return {
+    id,
+    ...entityHead($),
+    yields: entries($, 'Yields'),
+    summons: entries($, 'May summon when gathered'),
+    leftBy: entries($, 'Left behind by'),
+    quests: questIds($, 'Quests'),
+    fieldsSummary: $('section.panel details summary h2 .n').last().text().trim(),
+  };
+}
+
+async function recipeDetail(id: number) {
+  const $ = await html(`p=recipe&id=${id}`);
+  const mats = $('section.panel').filter((_, s) => $(s).find('h2').first().text().trim() === 'Materials');
+  const crafted = $('section.panel').filter((_, s) => $(s).find('h2').first().text().trim().startsWith('Crafted at'));
+  return {
+    id,
+    ...entityHead($),
+    makes: entries($, 'Makes'),
+    upgrades: mats.find('h3').filter((_, h) => $(h).text().trim() === 'Upgrades').next('.mats').find('.mat').map((_, m) => linkId($(m).find('a').attr('href'))).get(),
+    materials: mats.children('.mats').last().find('.mat').map((_, m) => ({ id: linkId($(m).find('a').attr('href')), amount: number($(m).find('.amt').text()) || 0 })).get(),
+    craftedAt: crafted.find('h2 .n').text().trim() || null,
+    services: crafted.find('p.note a').map((_, a) => linkId($(a).attr('href'))).get(),
+    npcs: crafted.find('.npcw').map((_, n) => linkId($(n).find('a').first().attr('href'))).get(),
+    fieldsSummary: $('section.panel details summary h2 .n').last().text().trim(),
+  };
+}
+
+async function resources() {
+  return {
+    lists: [
+      await entityList('p=mines', 'mine'),
+      await entityList('p=mines&sort=yields&dir=desc&pg=3', 'mine'),
+      await entityList('p=mines&q=Ferro&all=1', 'mine'),
+    ],
+    details: await Promise.all([6849, 40090, 3089].map(mineDetail)),
+  };
+}
+
+async function recipes() {
+  return {
+    lists: [
+      await entityList('p=recipes', 'recipe'),
+      await entityList(`p=recipes&maj=${encodeURIComponent('Novos Itens')}&sort=lv&dir=desc`, 'recipe'),
+      await entityList('p=recipes&q=Espada&all=1&sort=makes', 'recipe'),
+    ],
+    details: await Promise.all([4, 4983, 25].map(recipeDetail)),
+  };
+}
+
+const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record, locations, monsters, npcs, resources, recipes };
 const name = process.argv[2] ?? '';
 if (!pages[name]) throw new Error(`Página desconhecida: "${name}". Use uma de: ${Object.keys(pages).join(', ')}`);
 const target = join(here, 'reference', `${name}.${DS}.json`);

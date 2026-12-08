@@ -104,6 +104,22 @@ withDb('rota do detalhe do item', () => {
     expect(res.json().services.find((s: { core: string }) => s.core === 'make').pages.length).toBe(8);
   });
   test('GET /pw155/filters/maps', async () => expect((await app.inject('/pw155/filters/maps')).json()[0].path).toBe('world'));
+  test('GET /pw155/resources e /resources/40090', async () => {
+    expect((await app.inject('/pw155/resources?q=Ferro&all=1')).json().total).toBe(19);
+    const d = await app.inject('/pw155/resources/40090');
+    expect(d.statusCode).toBe(200);
+    expect(d.json().yields.length).toBe(12);
+  });
+  test('GET /pw155/recipes e /recipes/4983', async () => {
+    expect((await app.inject('/pw155/recipes?maj=Novos%20Itens')).json().total).toBe(836);
+    const d = await app.inject('/pw155/recipes/4983');
+    expect(d.statusCode).toBe(200);
+    expect(d.json().upgrades.length).toBe(1);
+  });
+  test('filtros de recursos e receitas', async () => {
+    expect((await app.inject('/pw155/filters/resource-types')).statusCode).toBe(200);
+    expect((await app.inject('/pw155/filters/recipe-types?maj=Novos%20Itens')).json().subs.length).toBeGreaterThan(0);
+  });
   test('GET /pw155/classes: as 12 classes do Data set com o nome do banco', async () => {
     const res = await app.inject('/pw155/classes');
     expect(res.json()).toHaveLength(12);
