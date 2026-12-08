@@ -2,12 +2,12 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderAt } from './renderAt';
 
-test('cabeçalho: marca, busca, Versão e as abas das seções; sem barra lateral', async () => {
+test('cabeçalho: marca, busca e as abas das seções; sem seletor de Versão nem barra lateral', async () => {
   renderAt('/pw155/itens/16082');
   const header = await screen.findByRole('banner');
   expect(within(header).getByRole('link', { name: 'PW Database' })).toHaveAttribute('href', '/pw155');
   expect(within(header).getByRole('search', { name: 'Buscar no site' })).toBeInTheDocument();
-  expect(within(header).getByRole('combobox', { name: 'Versão' })).toBeInTheDocument();
+  expect(within(header).queryByRole('combobox')).toBeNull();
   const tabs = within(header).getByRole('navigation', { name: 'Principal' });
   expect(within(tabs).getAllByRole('link').map((a) => a.textContent)).toEqual(['Itens', 'Monstros', 'NPCs', 'Recursos', 'Receitas', 'Quests', 'Mapas']);
   await waitFor(() => expect(within(tabs).getByRole('link', { name: 'Itens' })).toHaveAttribute('aria-current', 'page'));

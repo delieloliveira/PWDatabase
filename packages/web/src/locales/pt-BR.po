@@ -2324,10 +2324,6 @@ msgstr "Vendido por"
 msgid "class.3"
 msgstr "Venomante"
 
-#: src/layout/Shell.tsx
-msgid "Versão"
-msgstr "Versão"
-
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.equipbind"

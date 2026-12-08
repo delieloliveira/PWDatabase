@@ -65,9 +65,3 @@ test('busca do topo leva para busca?q=', async () => {
   await userEvent.type(box, 'espada{Enter}');
   await waitFor(() => expect(app.router.state.location.href).toBe('/pw155/busca?q=espada'));
 });
-
-test('seletor de Versão mostra o título da Versão', async () => {
-  renderAt('/pw155');
-  const select = await screen.findByRole('combobox', { name: 'Versão' });
-  expect(within(select).getByRole('option', { name: 'PW 1.5.5' })).toHaveProperty('selected', true);
-});

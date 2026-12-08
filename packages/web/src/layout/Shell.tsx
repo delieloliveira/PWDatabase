@@ -1,10 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { Link, Outlet, useNavigate, useParams, useRouteContext } from '@tanstack/react-router';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { datasetsQuery } from '../api/client';
 import { BrandMark } from './BrandMark';
 import { Footer } from './Footer';
 
@@ -66,18 +64,15 @@ function useSlashToSearch(input: React.RefObject<HTMLInputElement | null>) {
   }, [input]);
 }
 
-/** Layout de uma Versão: cabeçalho em duas camadas (marca, busca e Versão; abas das seções), conteúdo e rodapé. */
+/** Layout de uma Versão: cabeçalho em duas camadas (marca e busca; abas das seções), conteúdo e rodapé. */
 export function Shell() {
   const { t, i18n } = useLingui();
   const { dataset, locale, contentFallback } = useRouteContext({ from: '/{-$lang}/$version' });
   const { lang, version } = useParams({ from: '/{-$lang}/$version' });
-  const datasets = useQuery(datasetsQuery);
   const navigate = useNavigate();
   const search = useRef<HTMLInputElement>(null);
   useSlashToSearch(search);
 
-  // Uma opção por Versão; o idioma do conteúdo acompanha o da interface.
-  const versions = [...new Map((datasets.data ?? []).map((d) => [d.version, d.title])).entries()];
   const searchLabel = t`Buscar itens, monstros, NPCs, quests ou ID`;
 
   return (
@@ -101,23 +96,6 @@ export function Shell() {
               <input ref={search} type="search" name="q" className="input" placeholder={searchLabel} aria-label={searchLabel} />
               <kbd aria-hidden="true">/</kbd>
             </form>
-            <div className="topbar-version">
-              <label htmlFor="version-select">
-                <Trans>Versão</Trans>
-              </label>
-              <select
-                id="version-select"
-                className="input"
-                value={version}
-                onChange={(e) => void navigate({ to: '/{-$lang}/$version', params: { lang, version: e.target.value } })}
-              >
-                {versions.map(([v, title]) => (
-                  <option key={v} value={v}>
-                    {title}
-                  </option>
-                ))}
-              </select>
-            </div>
           </div>
           <nav aria-label={t`Principal`} className="topbar-tabs">
             <ul>
