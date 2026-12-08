@@ -16,7 +16,7 @@ test('lista de quests: faixas de nível e filtros na URL', async () => {
 test('quest com grupos aleatórios: overview, recompensas e diálogos', async () => {
   renderAt('/pw155/quests/1467');
   expect(await screen.findByRole('heading', { level: 1, name: 'Despacho' })).toBeInTheDocument();
-  expect(screen.getByRole('region', { name: 'Visão geral' })).toHaveTextContent('Início');
+  expect(screen.getByRole('region', { name: 'Despacho' })).toHaveTextContent('Início');
   const rewards = screen.getByRole('region', { name: 'Recompensas' });
   expect(within(rewards).getAllByText('Um destes (sorteado)')).toHaveLength(4);
   expect(rewards).toHaveTextContent('Experiência');

@@ -27,7 +27,7 @@ test('quest inexistente numa referência: texto apagado, sem link', async () => 
     )
   );
   renderAt('/pw155/quests/1467');
-  const overview = await screen.findByRole('region', { name: 'Visão geral' });
+  const overview = await screen.findByRole('region', { name: 'Despacho' });
   expect(within(overview).getByText('quest #8526')).toBeInTheDocument();
   expect(within(overview).queryByRole('link', { name: /8526/ })).toBeNull();
 });

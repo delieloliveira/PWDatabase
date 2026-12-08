@@ -622,6 +622,7 @@ msgstr "Dado pela quest"
 
 #: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Dados brutos"
 msgstr "Dados brutos"
 
@@ -693,6 +694,10 @@ msgstr "Destreza"
 #: src/i18n/vocab.ts
 msgid "service.equipdestroy"
 msgstr "Destrói vínculo"
+
+#: src/screens/QuestsMaps.tsx
+msgid "Diálogos"
+msgstr "Diálogos"
 
 #: src/screens/QuestsMaps.tsx
 msgid "Diálogos de NPC"
@@ -807,8 +812,8 @@ msgid "list.DYNSKILLEQUIP_ESSENCE"
 msgstr "Equipamento de Habilidade"
 
 #: src/screens/QuestsMaps.tsx
-msgid "Escolha {n}"
-msgstr "Escolha {n}"
+msgid "Escolha {choice}"
+msgstr "Escolha {choice}"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -1052,6 +1057,10 @@ msgstr "ID {monsterId}"
 #: src/screens/EntityDetails.tsx
 msgid "ID {npcId}"
 msgstr "ID {npcId}"
+
+#: src/screens/QuestsMaps.tsx
+msgid "ID {qid}"
+msgstr "ID {qid}"
 
 #: src/screens/EntityDetails.tsx
 msgid "ID {recipeId}"
@@ -1316,6 +1325,7 @@ msgstr "Mostrando {s} de {t}."
 msgid "mostrar"
 msgstr "mostrar"
 
+#: src/ui/DetailLayout.tsx
 #: src/ui/FieldsTable.tsx
 msgid "Mostrar"
 msgstr "Mostrar"
@@ -1419,6 +1429,7 @@ msgid "Nível {lv}"
 msgstr "Nível {lv}"
 
 #: src/screens/EntityDetails.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Nível {lvl}"
 msgstr "Nível {lvl}"
 
@@ -1526,6 +1537,7 @@ msgstr "Obtido de jogadores"
 msgid "ocultar"
 msgstr "ocultar"
 
+#: src/ui/DetailLayout.tsx
 #: src/ui/FieldsTable.tsx
 msgid "Ocultar"
 msgstr "Ocultar"
@@ -1818,10 +1830,6 @@ msgstr "Quantidade de addons:"
 #: src/screens/SearchScreen.tsx
 msgid "Quest"
 msgstr "Quest"
-
-#: src/screens/QuestsMaps.tsx
-msgid "Quest · ID {qid}"
-msgstr "Quest · ID {qid}"
 
 #: src/ui/QuestLink.tsx
 msgid "quest #{id}"

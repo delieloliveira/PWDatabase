@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams, useSearch } from '@tanstack/react-router';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
@@ -12,11 +12,12 @@ import { GameText } from '../ui/GameText';
 import { ItemLink } from '../ui/ItemLink';
 import { MiniMap } from '../ui/MiniMap';
 import { Pager } from '../ui/Pager';
-import { Panel } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
 import { RecordLink } from '../ui/RecordLink';
 import { SortHeader } from '../ui/SortHeader';
 import { WhereText } from '../ui/WhereText';
+import { Breadcrumb, CardHead, Collapsible, DetailHero, SectionNav, Source, type Crumb } from '../ui/DetailLayout';
+import { MatList } from '../ui/ItemParts';
 import { parseDetailId } from '../ui/detailId';
 import { LoadError } from '../ui/LoadError';
 
@@ -159,214 +160,104 @@ function QuestList({ list }: { list: ({ id: number; quest: QuestDetail['chain'][
 
 function QuestView({ d }: { d: QuestDetail }) {
   const { t, i18n } = useLingui();
-  const { locale } = useVersion();
+  const { locale, params } = useVersion();
   const q = d.quest;
-  const n = (v: number) => formatInteger(v, locale);
   const lv = levelRange(q.lvlMin, q.lvlMax);
   const limit = q.timeLimit ? hms(q.timeLimit) : '';
   const qid = q.id;
   const o = d.overview;
-  const overview: [string, ReactNode][] = [];
+  const facts: [string, ReactNode][] = [];
   const npcs = (rows: QuestDetail['overview']['givers']) =>
     rows.map((r) => (
       <span key={r.npc.id} className="npc-where">
         <RecordLink record={r.npc} /> <WhereText where={r.where} />
       </span>
     ));
-  if (o.givers.length) overview.push([t`Início`, npcs(o.givers)]);
-  if (o.starterItems.length) overview.push([t`Iniciada ao usar`, o.starterItems.map((it) => <ItemLink key={it.id} item={it} />)]);
-  if (o.takers.length) overview.push([t`Entrega`, npcs(o.takers)]);
-  if (o.follows.length) overview.push([t`Segue`, <QuestList list={o.follows} />]);
-  if (o.requires.length) overview.push([t`Requer`, <QuestList list={o.requires} />]);
-  if (o.excludes.length) overview.push([t`Exclui`, <QuestList list={o.excludes} />]);
-  if (o.next.length) overview.push([t`Próxima`, <QuestList list={o.next} />]);
-  if (o.unlocks.total) overview.push([t`Desbloqueia`, <>{<QuestList list={o.unlocks.rows} />}{o.unlocks.total > o.unlocks.rows.length && ' …'}</>]);
+  if (o.givers.length) facts.push([t`Início`, npcs(o.givers)]);
+  if (o.starterItems.length) facts.push([t`Iniciada ao usar`, o.starterItems.map((it) => <ItemLink key={it.id} item={it} />)]);
+  if (o.takers.length) facts.push([t`Entrega`, npcs(o.takers)]);
+  if (o.follows.length) facts.push([t`Segue`, <QuestList list={o.follows} />]);
+  if (o.requires.length) facts.push([t`Requer`, <QuestList list={o.requires} />]);
+  if (o.excludes.length) facts.push([t`Exclui`, <QuestList list={o.excludes} />]);
+  if (o.next.length) facts.push([t`Próxima`, <QuestList list={o.next} />]);
+  if (o.unlocks.total) facts.push([t`Desbloqueia`, <>{<QuestList list={o.unlocks.rows} />}{o.unlocks.total > o.unlocks.rows.length && ' …'}</>]);
 
+  const plain = q.plainName || t`Quest #${qid}`;
+  const crumbs: Crumb[] = [
+    { label: t`Quests`, link: <Link to="/{-$lang}/$version/quests" params={params}>{t`Quests`}</Link> },
+    ...d.chain.map((c) => ({ label: c.name || `#${c.id}`, link: <QuestLink quest={c} id={c.id} /> })),
+    { label: plain, link: null },
+  ];
+  const hasObjectives =
+    d.objectives !== null &&
+    d.objectives.kill.length + d.objectives.wantItem.length + d.objectives.pkItem.length + d.objectives.premItem.length + d.objectives.given.length + d.objectives.contrib.length > 0;
   const r = d.rewards;
-  const sections = [
-    ['want_item', t`Entregar`, d.objectives?.wantItem],
-    ['pk_item', t`Obter de jogadores`, d.objectives?.pkItem],
-    ['prem_item', t`Necessário para aceitar`, d.objectives?.premItem],
-    ['given', t`Recebido ao aceitar`, d.objectives?.given],
-  ] as const;
+  const extraTexts = !!(d.texts.okText || d.texts.noText || d.texts.tribute);
+  const subs = d.subquests.length;
   return (
-    <>
-      {d.chain.length > 0 && (
-        <p className="muted">
-          {d.chain.map((c) => (
-            <span key={c.id}>
-              <QuestLink quest={c} id={c.id} /> ›{' '}
-            </span>
-          ))}
-        </p>
+    <div className="item-page">
+      <Breadcrumb steps={crumbs} />
+      <DetailHero
+        icon={<span className="entity-letter hero-letter" aria-hidden="true">{plain.charAt(0)}</span>}
+        name={q.plainName ? <ColoredName text={q.name} /> : plain}
+        meta={
+          <>
+            <span>{t`Quest`}</span>
+            <span aria-hidden="true">·</span>
+            {lv && <span className="tag tag-accent">{t`Nível ${lv}`}</span>}
+            {limit && <span className="tag tag-neutral">{t`Tempo limite ${limit}`}</span>}
+            <span className="tag tag-neutral">{t`ID ${qid}`}</span>
+          </>
+        }
+        facts={facts}
+        factsLabel={t`Visão geral`}
+      >
+        {d.texts.descr && <GameText text={d.texts.descr} label={t`Descrição`} />}
+      </DetailHero>
+      <SectionNav
+        to="/{-$lang}/$version/quests/$id"
+        id={qid}
+        links={[
+          ...(hasObjectives ? [{ hash: 'objetivos', label: t`Objetivos` }] : []),
+          ...(r ? [{ hash: 'recompensas', label: t`Recompensas` }] : []),
+          ...(subs > 0 ? [{ hash: 'subquests', label: t`Subquests`, count: subs }] : []),
+          ...(extraTexts ? [{ hash: 'textos', label: t`Textos` }] : []),
+          ...(d.talk.length > 0 ? [{ hash: 'dialogos', label: t`Diálogos`, count: d.talk.length }] : []),
+          { hash: 'dados', label: t`Dados brutos` },
+        ]}
+      />
+      {(hasObjectives || r) && (
+        <div className="item-columns">
+          {hasObjectives && d.objectives && <QuestObjectives o={d.objectives} />}
+          {r && <QuestRewards r={r} />}
+        </div>
       )}
-      <h1 className="quest-title item-name-tip">{q.plainName ? <ColoredName text={q.name} /> : t`Quest #${qid}`}</h1>
-      <p className="muted">
-        {t`Quest · ID ${qid}`}
-        {lv && ` · ${t`Nível ${lv}`}`}
-        {limit && ` · ${t`Tempo limite ${limit}`}`}
-      </p>
-
-      <div className="two-cols">
-        <Panel title={t`Visão geral`}>
-          <dl className="sheet-grid">
-            {overview.map(([k, v]) => (
-              <div key={k} className="sheet-field">
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </Panel>
-
-        {d.objectives && (
-          <Panel title={t`Objetivos`}>
-            {d.objectives.kill.length > 0 && (
-              <>
-                <h3>
-                  <Trans>Derrotar</Trans>
-                </h3>
-                <ul className="plain-list">
-                  {d.objectives.kill.map((k, i) => (
-                    <li key={i}>
-                      <RecordLink record={k.monster} />
-                      {k.amount > 0 && ` ×${k.amount}`} <WhereText where={k.where} />
-                      {k.collect && (
-                        <>
-                          {' — '}
-                          <Trans>coletar</Trans> <ItemLink item={k.collect.item} id={k.collect.id} amount={k.collect.amount} />
-                          {k.collect.prob !== null && k.collect.prob < 1 && <span className="tag tag-accent">{formatChance(k.collect.prob, locale)}</span>}
-                        </>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {sections.map(([key, label, rows]) =>
-              rows && rows.length ? (
-                <div key={key}>
-                  <h3>{label}</h3>
-                  <div className="item-chip-list">
-                    {rows.map((m, i) => (
-                      <ItemLink key={i} item={m.item} id={m.id} amount={m.amount} />
-                    ))}
-                  </div>
-                </div>
-              ) : null
-            )}
-            {d.objectives.contrib.length > 0 && (
-              <>
-                <h3>
-                  <Trans>Contribuição de</Trans>
-                </h3>
-                <ul className="plain-list">
-                  {d.objectives.contrib.map((m) => (
-                    <li key={m.id}>
-                      <RecordLink record={m} />
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </Panel>
-        )}
-
-        {r && (
-          <Panel title={t`Recompensas`}>
-            <dl className="sheet-grid">
-              {r.exp !== 0 && <Field label={t`Experiência`}>{n(r.exp)}</Field>}
-              {r.sp !== 0 && <Field label={t`Espírito`}>{n(r.sp)}</Field>}
-              {r.gold !== 0 && <Field label={t`Moedas`}>{n(r.gold)}</Field>}
-              {r.rep !== 0 && <Field label={t`Reputação`}>{n(r.rep)}</Field>}
-            </dl>
-            {r.groups.map((g, gi) => (
-              <div key={gi}>
-                {g.variant !== 'base' && (
-                  <h3>
-                    {questVocab(i18n, g.variant)}
-                    {g.tierCount > 1 && <Tier n={g.tier + 1} />}
-                  </h3>
-                )}
-                {g.pools.map((p) => (
-                  <div key={p.pool} className="reward-pool">
-                    <span className="muted">{p.random ? t`Um destes (sorteado)` : g.pools.length > 1 ? <Choice n={p.pool + 1} /> : t`Itens`}</span>
-                    <div className="item-chip-list">
-                      {p.rows.map((x, i) => (
-                        <span key={i}>
-                          <ItemLink item={x.item} id={x.id} amount={x.amount} />
-                          {p.random && x.prob !== null && <span className="tag tag-accent">{formatChance(x.prob, locale)}</span>}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))}
-            {r.pqAward.length > 0 && (
-              <>
-                <h3>
-                  <Trans>Recompensas de ranking</Trans>
-                </h3>
-                <div className="item-chip-list">
-                  {r.pqAward.map((m, i) => (
-                    <ItemLink key={i} item={m.item} id={m.id} amount={m.amount} />
-                  ))}
-                </div>
-              </>
-            )}
-            {r.titles.length > 0 && <Titles ids={r.titles} />}
-          </Panel>
-        )}
-      </div>
-
-      {d.subquests.length > 0 && (
-        <Panel title={t`Subquests`} count={n(d.subquests.length)}>
-          <ol className="plain-list">
-            {d.subquests.map((s) => (
-              <li key={s.quest.id}>
-                <QuestLink quest={s.quest} id={s.quest.id} /> {s.subCount > 0 && <Steps count={s.subCount} />}
-              </li>
-            ))}
-          </ol>
-        </Panel>
-      )}
-
-      {(d.texts.descr || d.texts.okText || d.texts.noText || d.texts.tribute) && (
-        <Panel title={t`Textos`}>
-          {d.texts.descr && <GameText text={d.texts.descr} label={t`Descrição`} />}
+      {subs > 0 && <QuestSubquests rows={d.subquests} />}
+      {extraTexts && (
+        <section id="textos" className="card item-card" aria-labelledby="quest-textos">
+          <h2 id="quest-textos">{t`Textos`}</h2>
           {d.texts.okText && (
-            <>
-              <h3>{t`Ao concluir`}</h3>
+            <Source title={t`Ao concluir`}>
               <GameText text={d.texts.okText} label={t`Ao concluir`} />
-            </>
+            </Source>
           )}
           {d.texts.noText && (
-            <>
-              <h3>{t`Ainda não pronta`}</h3>
+            <Source title={t`Ainda não pronta`}>
               <GameText text={d.texts.noText} label={t`Ainda não pronta`} />
-            </>
+            </Source>
           )}
           {d.texts.tribute && (
-            <>
-              <h3>{t`Tributo`}</h3>
+            <Source title={t`Tributo`}>
               <GameText text={d.texts.tribute} label={t`Tributo`} />
-            </>
+            </Source>
           )}
-        </Panel>
+        </section>
       )}
-
       {d.talk.length > 0 && (
-        <section className="card panel-card">
-          <details>
-            <summary>
-              <h2 className="panel-title" style={{ display: 'inline' }}>
-                <Trans>Diálogos de NPC</Trans> <span className="tag tag-neutral">{d.talk.length}</span>
-              </h2>
-            </summary>
+        <Collapsible id="dialogos" title={<Trans>Diálogos de NPC</Trans>} count={formatInteger(d.talk.length, locale)}>
+          <div className="quest-talk">
             {d.talk.map((k) => (
-              <div key={k.kind}>
-                <h3>{questVocab(i18n, k.kind)}</h3>
+              <Source key={k.kind} title={questVocab(i18n, k.kind)}>
                 {k.windows.map((w, i) => (
                   <div key={i} className="dialog">
                     {w.text && <GameText text={w.text} label={t`Fala`} />}
@@ -381,43 +272,196 @@ function QuestView({ d }: { d: QuestDetail }) {
                     )}
                   </div>
                 ))}
-              </div>
+              </Source>
             ))}
-          </details>
-        </section>
-      )}
-
-      <section className="card panel-card">
-        <details>
-          <summary>
-            <h2 className="panel-title" style={{ display: 'inline' }}>
-              <Trans>Todas as configurações</Trans> <span className="tag tag-neutral">{d.props.length}</span>
-            </h2>
-          </summary>
-          <p className="muted">
-            <Trans>Todo valor escalar do tasks.data diferente do padrão (nomes do Universal Data Editor).</Trans>
-          </p>
-          <div className="table-card">
-            <table className="table fields-table">
-              <tbody>
-                {[
-                  { key: 'parent', value: String(q.parent) },
-                  { key: 'type', value: String(q.type) },
-                  ...d.props,
-                ].map((p) => (
-                  <tr key={p.key}>
-                    <th scope="row" className="mono">
-                      {p.key}
-                    </th>
-                    <td className="mono">{p.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
-        </details>
-      </section>
-    </>
+        </Collapsible>
+      )}
+      <Collapsible
+        id="dados"
+        title={<Trans>Todas as configurações</Trans>}
+        count={formatInteger(d.props.length, locale)}
+        note={<Trans>Todo valor escalar do tasks.data diferente do padrão (nomes do Universal Data Editor).</Trans>}
+      >
+        <div className="table-card">
+          <table className="table fields-table">
+            <tbody>
+              {[{ key: 'parent', value: String(q.parent) }, { key: 'type', value: String(q.type) }, ...d.props].map((p) => (
+                <tr key={p.key}>
+                  <th scope="row" className="mono">
+                    {p.key}
+                  </th>
+                  <td className="mono">{p.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Collapsible>
+    </div>
+  );
+}
+
+function QuestObjectives({ o }: { o: NonNullable<QuestDetail['objectives']> }) {
+  const { t } = useLingui();
+  const { locale } = useVersion();
+  const titleId = useId();
+  const sections = [
+    ['want_item', t`Entregar`, o.wantItem],
+    ['pk_item', t`Obter de jogadores`, o.pkItem],
+    ['prem_item', t`Necessário para aceitar`, o.premItem],
+    ['given', t`Recebido ao aceitar`, o.given],
+  ] as const;
+  return (
+    <section id="objetivos" className="card item-card card-half" aria-labelledby={titleId}>
+      <CardHead id={titleId} title={t`Objetivos`} tags={[]} />
+      {o.kill.length > 0 && (
+        <Source title={t`Derrotar`}>
+          <ul className="quest-cards kill-cards" aria-label={t`Monstros`}>
+            {o.kill.map((k, i) => {
+              const amount = formatInteger(k.amount, locale);
+              return (
+                <li key={i}>
+                  <span className="quest-card-name">
+                    <RecordLink record={k.monster} />
+                    {k.amount > 0 && <span className="mat-qty">×{amount}</span>}
+                    <span className="muted">
+                      <WhereText where={k.where} />
+                    </span>
+                  </span>
+                  {k.collect && (
+                    <span className="kill-collect">
+                      <span className="muted">
+                        <Trans>coletar</Trans>
+                      </span>
+                      <ItemLink item={k.collect.item} id={k.collect.id} />
+                      {k.collect.amount > 0 && <span className="mat-qty">×{formatInteger(k.collect.amount, locale)}</span>}
+                      {k.collect.prob !== null && k.collect.prob < 1 && <span className="tag tag-accent">{formatChance(k.collect.prob, locale)}</span>}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </Source>
+      )}
+      {sections.map(([key, label, rows]) =>
+        rows.length ? (
+          <Source key={key} title={label}>
+            <MatList label={label} items={rows} />
+          </Source>
+        ) : null
+      )}
+      {o.contrib.length > 0 && (
+        <Source title={t`Contribuição de`}>
+          <ul className="quest-cards" aria-label={t`Contribuição de`}>
+            {o.contrib.map((m) => (
+              <li key={m.id}>
+                <span className="quest-card-name">
+                  <RecordLink record={m} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Source>
+      )}
+    </section>
+  );
+}
+
+function QuestRewards({ r }: { r: NonNullable<QuestDetail['rewards']> }) {
+  const { t, i18n } = useLingui();
+  const { locale } = useVersion();
+  const n = (v: number) => formatInteger(v, locale);
+  const titleId = useId();
+  const values: [string, string][] = [];
+  if (r.exp !== 0) values.push([t`Experiência`, n(r.exp)]);
+  if (r.sp !== 0) values.push([t`Espírito`, n(r.sp)]);
+  if (r.gold !== 0) values.push([t`Moedas`, n(r.gold)]);
+  if (r.rep !== 0) values.push([t`Reputação`, n(r.rep)]);
+  return (
+    <section id="recompensas" className="card item-card card-half" aria-labelledby={titleId}>
+      <CardHead id={titleId} title={t`Recompensas`} tags={[]} />
+      {values.length > 0 && (
+        <dl className="hero-facts">
+          {values.map(([k, v]) => (
+            <Field key={k} label={k}>
+              {v}
+            </Field>
+          ))}
+        </dl>
+      )}
+      {r.groups.map((g, gi) => {
+        const pools = g.pools.map((p) => {
+          const choice = p.pool + 1;
+          const label = p.random ? t`Um destes (sorteado)` : g.pools.length > 1 ? t`Escolha ${choice}` : t`Itens`;
+          return (
+            <div key={p.pool} className="reward-pool">
+              <span className="eyebrow">{label}</span>
+              <MatList
+                label={label}
+                items={p.rows.map((x) => ({
+                  ...x,
+                  extra: p.random && x.prob !== null ? <span className="tag tag-accent">{formatChance(x.prob, locale)}</span> : null,
+                }))}
+              />
+            </div>
+          );
+        });
+        return g.variant === 'base' ? (
+          <div key={gi} className="reward-group">
+            {pools}
+          </div>
+        ) : (
+          <Source
+            key={gi}
+            title={
+              <>
+                {questVocab(i18n, g.variant)}
+                {g.tierCount > 1 && <Tier n={g.tier + 1} />}
+              </>
+            }
+          >
+            {pools}
+          </Source>
+        );
+      })}
+      {r.pqAward.length > 0 && (
+        <Source title={t`Recompensas de ranking`}>
+          <MatList label={t`Recompensas de ranking`} items={r.pqAward} />
+        </Source>
+      )}
+      {r.titles.length > 0 && <Titles ids={r.titles} />}
+    </section>
+  );
+}
+
+function QuestSubquests({ rows }: { rows: QuestDetail['subquests'] }) {
+  const { t } = useLingui();
+  const titleId = useId();
+  return (
+    <section id="subquests" className="card item-card" aria-labelledby={titleId}>
+      <CardHead id={titleId} title={t`Subquests`} tags={[]} />
+      <ol className="quest-cards sub-cards" aria-label={t`Subquests`}>
+        {rows.map((s, i) => {
+          const lvl = levelRange(s.quest.lvlMin, s.quest.lvlMax);
+          return (
+            <li key={s.quest.id}>
+              <span className="quest-card-name">
+                <span className="sub-n" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <QuestLink quest={s.quest} id={s.quest.id} />
+              </span>
+              <span className="quest-card-meta">
+                {s.subCount > 0 && <Steps count={s.subCount} />}
+                {lvl && <span className="muted">{t`Nível ${lvl}`}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 
@@ -443,10 +487,6 @@ function Tier({ n }: { n: number }) {
       <Trans>nível {n}</Trans>
     </>
   );
-}
-
-function Choice({ n }: { n: number }) {
-  return <Trans>Escolha {n}</Trans>;
 }
 
 function Titles({ ids }: { ids: number[] }) {

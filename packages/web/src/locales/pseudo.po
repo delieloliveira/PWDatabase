@@ -622,6 +622,7 @@ msgstr ""
 
 #: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Dados brutos"
 msgstr ""
 
@@ -692,6 +693,10 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.equipdestroy"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Diálogos"
 msgstr ""
 
 #: src/screens/QuestsMaps.tsx
@@ -807,7 +812,7 @@ msgid "list.DYNSKILLEQUIP_ESSENCE"
 msgstr ""
 
 #: src/screens/QuestsMaps.tsx
-msgid "Escolha {n}"
+msgid "Escolha {choice}"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1051,6 +1056,10 @@ msgstr ""
 
 #: src/screens/EntityDetails.tsx
 msgid "ID {npcId}"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "ID {qid}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -1316,6 +1325,7 @@ msgstr ""
 msgid "mostrar"
 msgstr ""
 
+#: src/ui/DetailLayout.tsx
 #: src/ui/FieldsTable.tsx
 msgid "Mostrar"
 msgstr ""
@@ -1419,6 +1429,7 @@ msgid "Nível {lv}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Nível {lvl}"
 msgstr ""
 
@@ -1526,6 +1537,7 @@ msgstr ""
 msgid "ocultar"
 msgstr ""
 
+#: src/ui/DetailLayout.tsx
 #: src/ui/FieldsTable.tsx
 msgid "Ocultar"
 msgstr ""
@@ -1817,10 +1829,6 @@ msgstr ""
 #: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Quest"
-msgstr ""
-
-#: src/screens/QuestsMaps.tsx
-msgid "Quest · ID {qid}"
 msgstr ""
 
 #: src/ui/QuestLink.tsx

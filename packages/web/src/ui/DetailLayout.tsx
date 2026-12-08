@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
-import { useLingui } from '@lingui/react/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useVersion } from '../layout/useVersion';
 import { formatInteger } from './format';
 
@@ -33,7 +33,7 @@ export function Breadcrumb({ steps }: { steps: Crumb[] }) {
 }
 
 export type SectionLink = { hash: string; label: string; count?: number };
-type DetailPath = '/{-$lang}/$version/itens/$id' | '/{-$lang}/$version/receitas/$id' | '/{-$lang}/$version/monstros/$id' | '/{-$lang}/$version/npcs/$id';
+type DetailPath = '/{-$lang}/$version/itens/$id' | '/{-$lang}/$version/receitas/$id' | '/{-$lang}/$version/monstros/$id' | '/{-$lang}/$version/npcs/$id' | '/{-$lang}/$version/quests/$id';
 
 /** Atalhos para as seções da página; "Dados brutos" (#dados) fica recolhido, e o atalho também abre. */
 export function SectionNav({ to, id, links }: { to: DetailPath; id: number; links: SectionLink[] }) {
@@ -84,7 +84,7 @@ export function Source({ title, children }: { title: ReactNode; children: ReactN
 /** Herói de uma página de detalhe: ícone (ou letra), nome, meta com tags e os fatos (dl). */
 export function DetailHero({ icon, name, meta, facts, factsLabel, children }: {
   icon: ReactNode;
-  name: string;
+  name: ReactNode;
   meta: ReactNode;
   facts: [string, ReactNode][];
   factsLabel: string;
@@ -111,6 +111,34 @@ export function DetailHero({ icon, name, meta, facts, factsLabel, children }: {
           ))}
         </dl>
       )}
+    </section>
+  );
+}
+
+/** Cartão recolhido (como "Todos os campos"): título com contagem, nota e o botão Mostrar/Ocultar. */
+export function Collapsible({ id, title, count, note, children }: { id: string; title: ReactNode; count?: string; note?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="card panel-card raw-fields">
+      <details id={id}>
+        <summary className="raw-summary">
+          <span className="raw-title">
+            <h2 className="panel-title">
+              {title} {count !== undefined && <span className="tag tag-neutral">{count}</span>}
+            </h2>
+            {note && <span className="muted">{note}</span>}
+          </span>
+          {/* o summary já diz se está aberto; o rótulo do botão é só visual */}
+          <span className="raw-toggle" aria-hidden="true">
+            <span className="when-closed">
+              <Trans>Mostrar</Trans>
+            </span>
+            <span className="when-open">
+              <Trans>Ocultar</Trans>
+            </span>
+          </span>
+        </summary>
+        {children}
+      </details>
     </section>
   );
 }
