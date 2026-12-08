@@ -66,3 +66,8 @@
 :root .btn-primary:active {
   background: var(--color-accent-200);
 }
+
+/* texto apagado dos cartões: o color-mix de 50% do Organic dá 4,38:1 na superfície; o neutral-700 passa do AA */
+.card-meta {
+  color: var(--color-neutral-700);
+}

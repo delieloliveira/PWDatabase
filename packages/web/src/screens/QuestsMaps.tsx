@@ -18,6 +18,7 @@ import { RecordLink } from '../ui/RecordLink';
 import { SortHeader } from '../ui/SortHeader';
 import { WhereText } from '../ui/WhereText';
 import { parseDetailId } from '../ui/detailId';
+import { LoadError } from '../ui/LoadError';
 
 const QUEST_BANDS = ['1-9', '10-19', '20-29', '30-39', '40-49', '50-59', '60-69', '70-79', '80-89', '90-99', '100-105', '106-150'];
 
@@ -26,14 +27,6 @@ function useTitle(title: string | undefined) {
   useEffect(() => {
     if (title) document.title = t`${title} · PW Database`;
   }, [title, t]);
-}
-
-function LoadError() {
-  return (
-    <p className="notice-card" role="alert">
-      <Trans>Não foi possível carregar os dados. Tente de novo em alguns instantes.</Trans>
-    </p>
-  );
 }
 
 export function QuestsScreen() {
@@ -80,7 +73,7 @@ export function QuestsScreen() {
         </button>
       </form>
       {q.isError ? (
-        <LoadError />
+        <LoadError error={q.error} />
       ) : (
         <>
           {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} />}
@@ -143,7 +136,7 @@ export function QuestScreen() {
   const missing = id === null || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND');
   useTitle(d ? d.quest.plainName || t`Quest #${raw}` : missing ? t`Quest #${raw} não encontrada` : undefined);
   if (missing) return <h1>{t`Quest #${raw} não encontrada`}</h1>;
-  if (q.isError) return <LoadError />;
+  if (q.isError) return <LoadError error={q.error} />;
   if (!d) return <p className="muted" aria-busy="true" />;
   return <QuestView d={d} />;
 }
@@ -487,7 +480,7 @@ export function MapsScreen() {
         <h1>{t`Mapas`}</h1>
       </header>
       {q.isError ? (
-        <LoadError />
+        <LoadError error={q.error} />
       ) : q.data && q.data.length === 0 ? (
         <p className="muted">
           <Trans>Nenhum npcgen.data foi importado para esta versão.</Trans>
@@ -545,7 +538,7 @@ export function MapScreen() {
     if (missing) void navigate({ to: '/{-$lang}/$version/mapas', params, replace: true });
   }, [missing]);
   useTitle(q.data?.map.name);
-  if (q.isError && !missing) return <LoadError />;
+  if (q.isError && !missing) return <LoadError error={q.error} />;
   if (!q.data) return <p className="muted" aria-busy="true" />;
   return <MapView d={q.data} />;
 }

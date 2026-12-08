@@ -9,6 +9,7 @@ import { useVersion } from '../layout/useVersion';
 import { formatInteger } from '../ui/format';
 import { ItemLink } from '../ui/ItemLink';
 import { Pager } from '../ui/Pager';
+import { LoadError } from '../ui/LoadError';
 import { Panel } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
 import { RecordLink } from '../ui/RecordLink';
@@ -48,13 +49,7 @@ export function SearchScreen() {
       </>
     );
   }
-  if (res.isError) {
-    return (
-      <p className="notice-card" role="alert">
-        <Trans>Não foi possível carregar os dados. Tente de novo em alguns instantes.</Trans>
-      </p>
-    );
-  }
+  if (res.isError) return <LoadError error={res.error} />;
   const result = data && !('redirect' in data) ? data : null;
   const n = (v: number) => formatInteger(v, locale);
   const empty = result && result.items.total === 0 && result.quests.rows.length === 0 && result.records.rows.length === 0;

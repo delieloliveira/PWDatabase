@@ -45,6 +45,29 @@ describe('contraste AA (4,5:1) dos pares de cor do tema', () => {
   test.each(pairs)('%s', (_name, fg, bg) => expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5));
 });
 
+/** Cor de uma regra que mistura o texto com transparente (`color-mix(in srgb, var(--color-text) N%, transparent)`), já sobre o fundo. */
+function mixed(selector: string, bg: string): string {
+  const all = (css('organic.css') + css('app.css') + css('pwdb.css') + css('cubo.css')).replace(/\/\*[\s\S]*?\*\//g, '');
+  // regras simples "seletores { corpo }" (as de @media entram também; a última que define color vale)
+  const rules = all
+    .split('}')
+    .map((chunk) => chunk.split('{'))
+    .filter((r) => r.length === 2 && r[0].split(',').some((x) => x.trim() === selector));
+  const color = /(?:^|[^-])color:\s*([^;]+);/.exec(rules.filter((r) => /(^|[^-])color:/.test(r[1])).at(-1)![1])![1].trim();
+  const t = tokens();
+  const v = /^var\((--[\w-]+)\)$/.exec(color);
+  if (v) return t[v[1]];
+  const m = /color-mix\(in srgb, var\((--[\w-]+)\) (\d+)%, transparent\)/.exec(color)!;
+  const [fg, p] = [t[m[1]], Number(m[2]) / 100];
+  const ch = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);
+  return '#' + [1, 3, 5].map((i) => Math.round(ch(fg, i) * p + ch(bg, i) * (1 - p)).toString(16).padStart(2, '0')).join('');
+}
+
+test.each(['.card-meta'])('texto apagado derivado (%s) sobre a superfície ≥ 4,5:1', (selector) => {
+  const t = tokens();
+  expect(contrast(mixed(selector, t['--color-surface']), t['--color-surface'])).toBeGreaterThanOrEqual(4.5);
+});
+
 test('foco visível: regra global de :focus-visible', () => {
   expect(css('organic.css')).toMatch(/:focus-visible\s*\{\s*outline:/);
 });

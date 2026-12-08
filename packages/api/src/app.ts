@@ -18,6 +18,17 @@ export interface BuildAppOptions {
   repo?: (key: string) => DatasetRepo;
   /** Log do Fastify; padrão: ligado. */
   logger?: boolean;
+  /** Identifica o build da API no ETag (um deploy invalida o cache dos navegadores). Padrão: o instante em que o processo subiu. */
+  buildId?: string;
+}
+
+/** If-None-Match com comparação fraca (RFC 9110): aceita W/"…", listas separadas por vírgula e "*". */
+function matchesEtag(header: string | undefined, etag: string): boolean {
+  if (!header) return false;
+  return header.split(',').some((t) => {
+    const v = t.trim();
+    return v === '*' || v.replace(/^W\//, '') === etag;
+  });
 }
 
 export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> {
@@ -53,18 +64,21 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
     transform: jsonSchemaTransform,
   });
   // Cache HTTP: os dados só mudam a cada importação. ETag = Data set + data da importação; erros não vão para o cache.
+  // ETag = Data set + data da importação + build da API. Reimportar exige reiniciar a API (os caches do repo e
+  // este Map guardam o estado da importação), e reiniciar já troca o build.
+  const build = (opts.buildId ?? Date.now().toString(36)).replace(/[^\w.-]/g, '');
   const etags = new Map<string, Promise<string>>();
   const known = new Set(opts.datasets.map((d) => d.key));
   const etagFor = (ds: string) => {
     let p = etags.get(ds);
     if (!p) {
-      p = opts.reader(ds).meta().then((m) => `"${ds}:${m.imported_at ?? ''}"`);
+      p = opts.reader(ds).meta().then((m) => `"${ds}:${String(m.imported_at ?? '').replace(/[^\w]/g, '')}:${build}"`);
       p.catch(() => etags.delete(ds));
       etags.set(ds, p);
     }
     return p;
   };
-  const allEtag = `"datasets:${opts.datasets.map((d) => d.key).join(',')}"`;
+  const allEtag = `"datasets:${build}"`;
   app.addHook('preHandler', async (request, reply) => {
     if (request.method !== 'GET' || request.url.startsWith('/docs')) return;
     const ds = (request.params as { ds?: string } | undefined)?.ds;
@@ -73,7 +87,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
     else if (request.routeOptions.url === '/datasets') etag = allEtag;
     if (etag === null) return;
     reply.header('Cache-Control', 'public, max-age=300').header('ETag', etag);
-    if (request.headers['if-none-match'] === etag) return reply.code(304).send();
+    if (matchesEtag(request.headers['if-none-match'], etag)) return reply.code(304).send();
   });
   app.addHook('onSend', async (request, reply, payload) => {
     if (reply.statusCode >= 400) {

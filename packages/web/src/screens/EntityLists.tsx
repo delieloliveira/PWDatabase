@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
-  ApiError,
   mapsQuery,
   monsterTypesQuery,
   monstersQuery,
@@ -18,6 +17,7 @@ import { formatInteger } from '../ui/format';
 import { ItemIcon } from '../ui/ItemIcon';
 import { ItemLink } from '../ui/ItemLink';
 import { Pager } from '../ui/Pager';
+import { LoadError } from '../ui/LoadError';
 import { SortHeader } from '../ui/SortHeader';
 import { WhereText } from '../ui/WhereText';
 
@@ -46,14 +46,8 @@ function ListPage({ title, filters, page, error, loading, head, children }: {
         <h1>{title}</h1>
       </header>
       {filters}
-      {error instanceof ApiError && error.code === 'BAD_REQUEST' ? (
-        <p className="notice-card" role="alert">
-          <Trans>Filtro inválido: use textos de até 200 caracteres.</Trans>
-        </p>
-      ) : error ? (
-        <p className="notice-card" role="alert">
-          <Trans>Não foi possível carregar os dados. Tente de novo em alguns instantes.</Trans>
-        </p>
+      {error ? (
+        <LoadError error={error} />
       ) : (
         <>
           {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} />}

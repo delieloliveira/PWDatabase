@@ -60,3 +60,12 @@ test('trocar de item volta para a primeira aba', async () => {
   const tabs = await screen.findByRole('tablist', { name: 'Detalhes do item' });
   await waitFor(() => expect(within(tabs).getByRole('tab', { name: 'Stats' })).toHaveAttribute('aria-selected', 'true'));
 });
+
+test.each([
+  ['quests', '*/api/:ds/quests', '/pw155/quests?q=x'],
+  ['busca', '*/api/:ds/search', '/pw155/busca?q=x'],
+])('filtro recusado pela API (400) em %s: aviso de filtro inválido', async (_n, api, url) => {
+  server.use(http.get(api, () => HttpResponse.json({ code: 'BAD_REQUEST' }, { status: 400 })));
+  renderAt(url);
+  expect(await screen.findByRole('alert')).toHaveTextContent('Filtro inválido');
+});

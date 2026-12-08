@@ -125,7 +125,8 @@ describe('cache HTTP', () => {
   test('rotas de um Data set: Cache-Control público de 5 min e ETag pela data da importação', async () => {
     const res = await app.inject('/pw155/home');
     expect(res.headers['cache-control']).toBe('public, max-age=300');
-    expect(res.headers.etag).toBe('"pw155:2026-12-07 21:27:06Z"');
+    // sem espaço (RFC 9110), com a data da importação e o build da API
+    expect(res.headers.etag).toMatch(/^"pw155:20261207212706Z:[\w.-]+"$/);
   });
   test('If-None-Match igual → 304 sem corpo e sem consultar o banco', async () => {
     let calls = 0;
@@ -138,7 +139,9 @@ describe('cache HTTP', () => {
         },
       })
     );
-    const res = await app.inject({ url: '/pw155/home', headers: { 'if-none-match': '"pw155:2026-12-07 21:27:06Z"' } });
+    const etag = (await app.inject('/pw155/home')).headers.etag as string;
+    calls = 0;
+    const res = await app.inject({ url: '/pw155/home', headers: { 'if-none-match': etag } });
     expect(res.statusCode).toBe(304);
     expect(res.body).toBe('');
     expect(calls).toBe(0);
@@ -150,6 +153,23 @@ describe('cache HTTP', () => {
   test('erros não vão para o cache', async () => {
     const res = await app.inject('/pw999/home');
     expect(res.headers['cache-control']).toBe('no-store');
+  });
+  test('outro build da API (deploy) → outro ETag, mesmo sem reimportar', async () => {
+    await app.close();
+    app = await buildApp({ datasets: [PW155], reader: () => fakeReader(), logger: false, buildId: 'a' });
+    const a = (await app.inject('/pw155/home')).headers.etag;
+    const d1 = (await app.inject('/datasets')).headers.etag;
+    await app.close();
+    app = await buildApp({ datasets: [PW155], reader: () => fakeReader(), logger: false, buildId: 'b' });
+    expect((await app.inject('/pw155/home')).headers.etag).not.toBe(a);
+    expect((await app.inject('/datasets')).headers.etag).not.toBe(d1);
+  });
+  test('If-None-Match fraco (W/, como o nginx com gzip) e em lista também vale', async () => {
+    const etag = (await app.inject('/pw155/home')).headers.etag as string;
+    for (const h of [`W/${etag}`, `"x", ${etag}`, '*']) {
+      const res = await app.inject({ url: '/pw155/home', headers: { 'if-none-match': h } });
+      expect(res.statusCode).toBe(304);
+    }
   });
   test('/datasets também tem cache', async () => {
     const res = await app.inject('/datasets');

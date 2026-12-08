@@ -816,7 +816,7 @@ msgstr "Ficha do recurso"
 msgid "Filtrar"
 msgstr "Filtrar"
 
-#: src/screens/EntityLists.tsx
+#: src/ui/LoadError.tsx
 msgid "Filtro inválido: use textos de até 200 caracteres."
 msgstr "Filtro inválido: use textos de até 200 caracteres."
 
@@ -1173,14 +1173,12 @@ msgid "Não está em nenhum mapa do npcgen.data (pode ser invocado, de script ou
 msgstr "Não está em nenhum mapa do npcgen.data (pode ser invocado, de script ou não usado)."
 
 #: src/screens/EntityDetails.tsx
-#: src/screens/EntityLists.tsx
 #: src/screens/ErrorScreen.tsx
 #: src/screens/HomeScreen.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/ItemsScreen.tsx
-#: src/screens/QuestsMaps.tsx
 #: src/screens/RecordScreen.tsx
-#: src/screens/SearchScreen.tsx
+#: src/ui/LoadError.tsx
 msgid "Não foi possível carregar os dados. Tente de novo em alguns instantes."
 msgstr "Não foi possível carregar os dados. Tente de novo em alguns instantes."
 
