@@ -8,6 +8,7 @@ import { DatabaseError, NotFoundError, datasetRoutes } from './routes/datasets.r
 import { itemsRoutes } from './routes/items.routes.js';
 import { searchRoutes } from './routes/search.routes.js';
 import { entitiesRoutes } from './routes/entities.routes.js';
+import { questsMapsRoutes } from './routes/quests-maps.routes.js';
 import type { DatasetRepo } from './repo/repo.js';
 
 export interface BuildAppOptions {
@@ -61,6 +62,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
     await app.register(itemsRoutes, content);
     await app.register(searchRoutes, content);
     await app.register(entitiesRoutes, content);
+    await app.register(questsMapsRoutes, content);
   }
   return app;
 }

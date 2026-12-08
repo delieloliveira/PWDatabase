@@ -120,6 +120,20 @@ withDb('rota do detalhe do item', () => {
     expect((await app.inject('/pw155/filters/resource-types')).statusCode).toBe(200);
     expect((await app.inject('/pw155/filters/recipe-types?maj=Novos%20Itens')).json().subs.length).toBeGreaterThan(0);
   });
+  test('GET /pw155/quests e /quests/1467', async () => {
+    expect((await app.inject('/pw155/quests?lv=30-39&sort=exp&dir=desc')).json().total).toBe(643);
+    const d = await app.inject('/pw155/quests/1467');
+    expect(d.statusCode).toBe(200);
+    expect(d.json().rewards.groups[0].pools.length).toBe(4);
+    expect((await app.inject('/pw155/quests/99999999')).json().entity).toBe('quest');
+  });
+  test('GET /pw155/maps e /maps/world?tab=npc', async () => {
+    expect((await app.inject('/pw155/maps')).json()[0].path).toBe('world');
+    const d = await app.inject('/pw155/maps/world?tab=npc');
+    expect(d.statusCode).toBe(200);
+    expect(d.json().points.length).toBe(2500);
+    expect((await app.inject('/pw155/maps/nada')).json().entity).toBe('map');
+  });
   test('GET /pw155/classes: as 12 classes do Data set com o nome do banco', async () => {
     const res = await app.inject('/pw155/classes');
     expect(res.json()).toHaveLength(12);

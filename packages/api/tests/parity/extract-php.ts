@@ -451,7 +451,102 @@ async function recipes() {
   };
 }
 
-const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record, locations, monsters, npcs, resources, recipes };
+/** Página da quest: cadeia, título, overview, objetivos, recompensas, subquests, textos, diálogos e configurações. */
+async function questDetail(id: number) {
+  const $ = await html(`p=quest&id=${id}`);
+  const sec = (title: string) => $('section.panel').filter((_, s) => $(s).find('h2').first().clone().children().remove().end().text().trim() === title);
+  const kv = (s: ReturnType<typeof sec>) => {
+    const out: Record<string, unknown> = {};
+    s.find('dl.kv dt').each((_, dt) => {
+      const dd = $(dt).next('dd');
+      out[$(dt).text().trim()] = { ids: dd.find('a').map((__, a) => linkId($(a).attr('href'))).get(), text: dd.text().replace(/\s+/g, ' ').trim() };
+    });
+    return out;
+  };
+  const objectives = sec('Objectives');
+  const rewards = sec('Rewards');
+  const paths = $('p.path');
+  return {
+    id,
+    chain: paths.length > 1 ? paths.first().find('a').map((_, a) => linkId($(a).attr('href'))).get() : [],
+    title: $('h1').first().text().trim(),
+    path: paths.last().text().replace(/\s+/g, ' ').trim(),
+    overview: kv(sec('Overview')),
+    objectives: objectives.length
+      ? objectives
+          .find('h3')
+          .map((_, h) => ({
+            title: $(h).text().trim(),
+            entries: $(h)
+              .next()
+              .children()
+              .map((__, el) => ({ ids: $(el).find('a').map((___, a) => linkId($(a).attr('href'))).get(), text: $(el).text().replace(/\s+/g, ' ').trim() }))
+              .get(),
+          }))
+          .get()
+      : null,
+    rewards: rewards.length
+      ? {
+          kv: kv(rewards),
+          blocks: rewards
+            .find('h3, .pool')
+            .map((_, el) =>
+              $(el).is('h3')
+                ? { h3: $(el).text().trim() }
+                : {
+                    head: $(el).find('.poolhead').text().trim(),
+                    items: $(el).find('.mat').map((__, m) => ({ id: linkId($(m).find('a').attr('href')), amount: number($(m).find('.amt').text()) || 0, chance: $(m).find('.chance').text().trim() })).get(),
+                  }
+            )
+            .get(),
+          note: rewards.find('p.note').text().trim() || null,
+        }
+      : null,
+    subquests: $('section.panel ol.subs li').map((_, li) => linkId($(li).find('a').attr('href'))).get(),
+    texts: $('section.panel.text').find('h2, h3').map((_, h) => $(h).text().trim()).get(),
+    talk: $('section.panel details summary h2').filter((_, h) => $(h).text().includes('NPC dialogs')).find('.n').text().trim() || null,
+    settings: $('section.panel details summary h2').filter((_, h) => $(h).text().includes('All settings')).find('.n').text().trim(),
+  };
+}
+
+async function quests() {
+  return {
+    lists: [
+      await entityList('p=quests', 'quest'),
+      await entityList('p=quests&lv=30-39&sort=exp&dir=desc', 'quest'),
+      await entityList('p=quests&q=Espada&all=1&sort=start', 'quest'),
+    ],
+    details: await Promise.all([3671, 21999, 1467, 1518, 23, 436, 543].map(questDetail)),
+  };
+}
+
+async function mapPage(path: string, tab: string) {
+  const $ = await html(`p=map&m=${path}&t=${tab}`);
+  return {
+    path,
+    tab,
+    title: $('h1').first().text().trim(),
+    sub: $('p.path').first().text().replace(/\s+/g, ' ').trim(),
+    tabs: $('nav.tabs a').map((_, a) => $(a).text().replace(/\s+/g, ' ').trim()).get(),
+    ellipses: $('svg ellipse').length,
+    viewBox: $('svg.minimap').attr('viewBox'),
+    rows: $('table.grid tbody tr')
+      .map((_, tr) => [{ id: linkId($(tr).find('a').first().attr('href')), cells: $(tr).find('td').map((__, td) => $(td).text().replace(/\s+/g, ' ').trim()).get() }])
+      .get(),
+  };
+}
+
+async function maps() {
+  const $ = await html('p=maps');
+  return {
+    list: $('table.grid tbody tr')
+      .map((_, tr) => [{ path: new URLSearchParams(($(tr).find('a').attr('href') ?? '').split('?')[1]).get('m'), cells: $(tr).find('td').map((__, td) => $(td).text().trim()).get() }])
+      .get(),
+    pages: [await mapPage('world', 'mon'), await mapPage('world', 'npc'), await mapPage('a44', 'res'), await mapPage('a44', 'xyz')],
+  };
+}
+
+const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record, locations, monsters, npcs, resources, recipes, quests, maps };
 const name = process.argv[2] ?? '';
 if (!pages[name]) throw new Error(`Página desconhecida: "${name}". Use uma de: ${Object.keys(pages).join(', ')}`);
 const target = join(here, 'reference', `${name}.${DS}.json`);
