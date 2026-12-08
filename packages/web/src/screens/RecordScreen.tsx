@@ -35,7 +35,9 @@ export function RecordScreen() {
   const data = q.data;
   const redirect = data && 'redirect' in data ? data.redirect : null;
   const page = data && !('redirect' in data) ? data : null;
-  const title = page ? page.record.name || `#${page.record.id}` : null;
+  const missing = !valid || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND');
+  const notFoundTitle = t`Registro ${list}/${id} não encontrado`;
+  const title = page ? page.record.name || `#${page.record.id}` : missing ? notFoundTitle : null;
 
   useEffect(() => {
     if (redirect) void navigate({ to: ROUTE[redirect.kind], params: { ...params, id: String(redirect.id) }, replace: true });
@@ -44,7 +46,7 @@ export function RecordScreen() {
     if (title) document.title = t`${title} · PW Database`;
   }, [title, t]);
 
-  if (!valid || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND')) {
+  if (missing) {
     return (
       <h1>
         <Trans>Registro não encontrado</Trans>

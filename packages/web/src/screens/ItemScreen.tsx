@@ -28,19 +28,15 @@ export function ItemScreen() {
   const { ds } = useVersion();
   const itemId = parseDetailId(id);
   const q = useQuery({ ...itemQuery(ds, itemId ?? 0), enabled: itemId !== null });
-  const title = q.data?.item.name;
   const { t } = useLingui();
+  const missing = itemId === null || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND');
+  const notFound = t`Item #${id} não encontrado`;
+  const title = q.data?.item.name ?? (missing ? notFound : undefined);
   useEffect(() => {
     if (title) document.title = t`${title} · PW Database`;
   }, [title, t]);
 
-  if (itemId === null || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND')) {
-    return (
-      <h1>
-        <Trans>Item #{id} não encontrado</Trans>
-      </h1>
-    );
-  }
+  if (missing) return <h1>{notFound}</h1>;
   if (q.isError) {
     return (
       <p className="notice-card" role="alert">

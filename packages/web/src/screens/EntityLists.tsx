@@ -26,12 +26,14 @@ const LEVEL_BANDS = ['1-9', '10-19', '20-29', '30-39', '40-49', '50-59', '60-69'
 type Search = Record<string, string | number | boolean | undefined>;
 
 /** Título, estado de erro, pager e tabela de uma lista de entidade. */
-function ListPage({ title, filters, page, error, loading, head, children }: {
+function ListPage({ title, filters, page, error, loading, busy, head, children }: {
   title: string;
   filters: ReactNode;
   page: { page: number; total: number; perPage: number } | undefined;
   error: unknown;
   loading: boolean;
+  /** Carregando outra página ou outro filtro, com a anterior ainda na tela (keepPreviousData). */
+  busy: boolean;
   head: ReactNode;
   children: ReactNode;
 }) {
@@ -52,7 +54,7 @@ function ListPage({ title, filters, page, error, loading, head, children }: {
         <>
           {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} />}
           <div className="table-card">
-            <table className="table" aria-busy={loading}>
+            <table className={busy ? 'table is-stale' : 'table'} aria-busy={loading || busy}>
               <thead>
                 <tr>{head}</tr>
               </thead>
@@ -122,6 +124,7 @@ export function MonstersScreen() {
       title={t`Monstros`}
       error={q.error}
       loading={q.isPending}
+      busy={q.isPlaceholderData}
       page={q.data}
       filters={
         <form className="filter-bar" onSubmit={f.submit}>
@@ -198,6 +201,7 @@ export function NpcsScreen() {
       title={t`NPCs`}
       error={q.error}
       loading={q.isPending}
+      busy={q.isPlaceholderData}
       page={q.data}
       filters={
         <form className="filter-bar" onSubmit={f.submit}>
@@ -255,6 +259,7 @@ export function ResourcesScreen() {
       title={t`Recursos`}
       error={q.error}
       loading={q.isPending}
+      busy={q.isPlaceholderData}
       page={q.data}
       filters={
         <form className="filter-bar" onSubmit={f.submit}>
@@ -321,6 +326,7 @@ export function RecipesScreen() {
       title={t`Receitas`}
       error={q.error}
       loading={q.isPending}
+      busy={q.isPlaceholderData}
       page={q.data}
       filters={
         <form className="filter-bar" onSubmit={f.submit}>

@@ -114,10 +114,6 @@ msgstr ""
 msgid "{fee} moedas"
 msgstr ""
 
-#: src/ui/Locations.tsx
-msgid "{maps, plural, one {# mapa} other {# mapas}}"
-msgstr ""
-
 #: src/ui/FieldsTable.tsx
 msgid "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
 msgstr ""
@@ -130,6 +126,14 @@ msgstr ""
 msgid "{skill} nível {level}"
 msgstr ""
 
+#: src/layout/Footer.tsx
+msgid "{title} · elements.data v{elementsVersion}{cfg} · importado em {importedAt}"
+msgstr ""
+
+#: src/layout/Footer.tsx
+msgid "{title} · elements.data v{elementsVersion}{cfg} · tasks.data v{tasksVersion} · importado em {importedAt}"
+msgstr ""
+
 #: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
@@ -140,7 +144,7 @@ msgid "{title} · PW Database"
 msgstr ""
 
 #: src/ui/Locations.tsx
-msgid "{total, plural, one {# ponto} other {# pontos}}"
+msgid "{total, plural, one {# ponto} other {# pontos}} em {maps, plural, one {# mapa} other {# mapas}}"
 msgstr ""
 
 #: src/ui/WhereText.tsx
@@ -643,12 +647,7 @@ msgstr ""
 msgid "e mais {count}"
 msgstr ""
 
-#: src/layout/Footer.tsx
-msgid "elements.data v{elementsVersion}"
-msgstr ""
-
 #: src/screens/ItemScreen.tsx
-#: src/ui/Locations.tsx
 msgid "em"
 msgstr ""
 
@@ -937,10 +936,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.identify"
-msgstr ""
-
-#: src/layout/Footer.tsx
-msgid "importado em {importedAt}"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
@@ -1697,6 +1692,10 @@ msgid "mstat.hpRegen"
 msgstr ""
 
 #: src/screens/RecordScreen.tsx
+msgid "Registro {list}/{id} não encontrado"
+msgstr ""
+
+#: src/screens/RecordScreen.tsx
 msgid "Registro não encontrado"
 msgstr ""
 
@@ -1822,10 +1821,6 @@ msgstr ""
 
 #: src/screens/ItemsScreen.tsx
 msgid "Subtipos de {list}"
-msgstr ""
-
-#: src/layout/Footer.tsx
-msgid "tasks.data v{tasksVersion}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx

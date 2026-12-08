@@ -45,7 +45,7 @@ export function Locations({ data }: { data: Data }) {
   return (
     <Panel
       title={t`Localizações`}
-      count={plural(total, { one: '# ponto', other: '# pontos' }) + ' ' + t`em` + ' ' + plural(maps, { one: '# mapa', other: '# mapas' })}
+      count={t`${plural(total, { one: '# ponto', other: '# pontos' })} em ${plural(maps, { one: '# mapa', other: '# mapas' })}`}
     >
       {data.maps.map((m) => (
         <div key={m.path} className="loc">

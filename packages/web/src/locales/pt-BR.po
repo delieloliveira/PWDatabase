@@ -114,10 +114,6 @@ msgstr "{crumb} · PW Database"
 msgid "{fee} moedas"
 msgstr "{fee} moedas"
 
-#: src/ui/Locations.tsx
-msgid "{maps, plural, one {# mapa} other {# mapas}}"
-msgstr "{maps, plural, one {# mapa} other {# mapas}}"
-
 #: src/ui/FieldsTable.tsx
 msgid "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
 msgstr "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
@@ -130,6 +126,14 @@ msgstr "{size} km"
 msgid "{skill} nível {level}"
 msgstr "{skill} nível {level}"
 
+#: src/layout/Footer.tsx
+msgid "{title} · elements.data v{elementsVersion}{cfg} · importado em {importedAt}"
+msgstr "{title} · elements.data v{elementsVersion}{cfg} · importado em {importedAt}"
+
+#: src/layout/Footer.tsx
+msgid "{title} · elements.data v{elementsVersion}{cfg} · tasks.data v{tasksVersion} · importado em {importedAt}"
+msgstr "{title} · elements.data v{elementsVersion}{cfg} · tasks.data v{tasksVersion} · importado em {importedAt}"
+
 #: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
@@ -140,8 +144,8 @@ msgid "{title} · PW Database"
 msgstr "{title} · PW Database"
 
 #: src/ui/Locations.tsx
-msgid "{total, plural, one {# ponto} other {# pontos}}"
-msgstr "{total, plural, one {# ponto} other {# pontos}}"
+msgid "{total, plural, one {# ponto} other {# pontos}} em {maps, plural, one {# mapa} other {# mapas}}"
+msgstr "{total, plural, one {# ponto} other {# pontos}} em {maps, plural, one {# mapa} other {# mapas}}"
 
 #: src/ui/WhereText.tsx
 msgid "+{count} mapas"
@@ -643,12 +647,7 @@ msgstr "Durabilidade"
 msgid "e mais {count}"
 msgstr "e mais {count}"
 
-#: src/layout/Footer.tsx
-msgid "elements.data v{elementsVersion}"
-msgstr "elements.data v{elementsVersion}"
-
 #: src/screens/ItemScreen.tsx
-#: src/ui/Locations.tsx
 msgid "em"
 msgstr "em"
 
@@ -938,10 +937,6 @@ msgstr "ID {recordId}"
 #: src/i18n/vocab.ts
 msgid "service.identify"
 msgstr "Identifica"
-
-#: src/layout/Footer.tsx
-msgid "importado em {importedAt}"
-msgstr "importado em {importedAt}"
 
 #: src/screens/EntityLists.tsx
 msgid "incluir monstros fora dos mapas"
@@ -1697,6 +1692,10 @@ msgid "mstat.hpRegen"
 msgstr "Regeneração de HP"
 
 #: src/screens/RecordScreen.tsx
+msgid "Registro {list}/{id} não encontrado"
+msgstr "Registro {list}/{id} não encontrado"
+
+#: src/screens/RecordScreen.tsx
 msgid "Registro não encontrado"
 msgstr "Registro não encontrado"
 
@@ -1823,10 +1822,6 @@ msgstr "Subtipo"
 #: src/screens/ItemsScreen.tsx
 msgid "Subtipos de {list}"
 msgstr "Subtipos de {list}"
-
-#: src/layout/Footer.tsx
-msgid "tasks.data v{tasksVersion}"
-msgstr "tasks.data v{tasksVersion}"
 
 #: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
