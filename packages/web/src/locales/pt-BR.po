@@ -79,11 +79,6 @@ msgstr "{0, plural, one {# NPC} other {# NPCs}}"
 msgid "{0, plural, one {# ponto} other {# pontos}}"
 msgstr "{0, plural, one {# ponto} other {# pontos}}"
 
-#. placeholder {0}: d.craftedWith.length
-#: src/screens/ItemScreen.tsx
-msgid "{0, plural, one {# receita} other {# receitas}}"
-msgstr "{0, plural, one {# receita} other {# receitas}}"
-
 #. placeholder {0}: m.more
 #: src/ui/Locations.tsx
 msgid "{0, plural, one {+# ponto a mais neste mapa.} other {+# pontos a mais neste mapa.}}"
@@ -97,6 +92,10 @@ msgstr "{0, plural, one {e mais # NPC} other {e mais # NPCs}}"
 #: src/ui/ItemParts.tsx
 msgid "{chance} de chance"
 msgstr "{chance} de chance"
+
+#: src/screens/ItemScreen.tsx
+msgid "{count, plural, one {# material} other {# materiais}}"
+msgstr "{count, plural, one {# material} other {# materiais}}"
 
 #: src/screens/QuestsMaps.tsx
 msgid "{count, plural, one {# passo} other {# passos}}"
@@ -113,6 +112,10 @@ msgstr "{crumb} · PW Database"
 #: src/screens/EntityDetails.tsx
 msgid "{fee} moedas"
 msgstr "{fee} moedas"
+
+#: src/screens/ItemScreen.tsx
+msgid "{recipes, plural, one {Criar · # receita} other {Criar · # receitas}}"
+msgstr "{recipes, plural, one {Criar · # receita} other {Criar · # receitas}}"
 
 #: src/ui/FieldsTable.tsx
 msgid "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
@@ -389,6 +392,10 @@ msgstr "ataque normal"
 msgid "ataques/s"
 msgstr "ataques/s"
 
+#: src/ui/ItemParts.tsx
+msgid "Atributos"
+msgstr "Atributos"
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.randprop"
@@ -464,6 +471,10 @@ msgstr "Cada item coletado é escolhido pelas chances mostradas."
 msgid "Cada item dropado é escolhido pela chance abaixo."
 msgstr "Cada item dropado é escolhido pela chance abaixo."
 
+#: src/screens/ItemScreen.tsx
+msgid "Caminho"
+msgstr "Caminho"
+
 #: src/screens/EntityDetails.tsx
 msgid "Capturado como"
 msgstr "Capturado como"
@@ -500,6 +511,10 @@ msgid "Classes que podem usar"
 msgstr "Classes que podem usar"
 
 #: src/screens/ItemScreen.tsx
+msgid "Coleta · {harvest}"
+msgstr "Coleta · {harvest}"
+
+#: src/screens/ItemScreen.tsx
 msgid "Coletado de"
 msgstr "Coletado de"
 
@@ -519,6 +534,10 @@ msgstr "Comida de Mascote"
 #: src/screens/ItemScreen.tsx
 msgid "Como"
 msgstr "Como"
+
+#: src/screens/ItemScreen.tsx
+msgid "Como conseguir"
+msgstr "Como conseguir"
 
 #: src/screens/RecordScreen.tsx
 msgid "Como o jogo mostra: tipo de propriedade {addonType} do configs\\item_ext_prop.txt."
@@ -604,6 +623,10 @@ msgstr "Cura"
 msgid "quest.use.given"
 msgstr "Dado pela quest"
 
+#: src/screens/ItemScreen.tsx
+msgid "Dados brutos"
+msgstr "Dados brutos"
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.decompose"
@@ -619,8 +642,8 @@ msgid "relation.decompose"
 msgstr "Decompõe em"
 
 #: src/screens/ItemScreen.tsx
-msgid "Decomposição"
-msgstr "Decomposição"
+msgid "Decomposição · {decompose}"
+msgstr "Decomposição · {decompose}"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -649,6 +672,11 @@ msgstr "Deixado por"
 msgid "Derrotar"
 msgstr "Derrotar"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "req.abbr.dexterity"
+msgstr "Des"
+
 #: src/screens/QuestsMaps.tsx
 msgid "Desbloqueia"
 msgstr "Desbloqueia"
@@ -673,10 +701,6 @@ msgstr "Destreza"
 msgid "service.equipdestroy"
 msgstr "Destrói vínculo"
 
-#: src/screens/ItemScreen.tsx
-msgid "Detalhes do item"
-msgstr "Detalhes do item"
-
 #: src/screens/QuestsMaps.tsx
 msgid "Diálogos de NPC"
 msgstr "Diálogos de NPC"
@@ -689,6 +713,10 @@ msgstr "Digite o nome de um item, quest, monstro ou NPC, ou um ID, na caixa de b
 #: src/i18n/domain.ts
 msgid "list.FACETICKET_ESSENCE"
 msgstr "Disfarce"
+
+#: src/screens/ItemScreen.tsx
+msgid "Drop · {drops}"
+msgstr "Drop · {drops}"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -711,10 +739,6 @@ msgstr "Durabilidade"
 #: src/screens/ItemScreen.tsx
 msgid "e mais {count}"
 msgstr "e mais {count}"
-
-#: src/screens/ItemScreen.tsx
-msgid "em"
-msgstr "em"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -871,6 +895,10 @@ msgstr "Faz"
 msgid "Faz por criação"
 msgstr "Faz por criação"
 
+#: src/screens/ItemScreen.tsx
+msgid "Feito em"
+msgstr "Feito em"
+
 #: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 msgid "Ferramenta"
@@ -888,10 +916,6 @@ msgstr "Ficha da receita"
 #: src/i18n/domain.ts
 msgid "list.SHOP_TOKEN_ESSENCE"
 msgstr "Ficha de Loja"
-
-#: src/screens/ItemScreen.tsx
-msgid "Ficha do item"
-msgstr "Ficha do item"
 
 #: src/screens/EntityDetails.tsx
 msgid "Ficha do monstro"
@@ -936,6 +960,11 @@ msgstr "Fogos de Artifício Especiais"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
+msgid "req.abbr.strength"
+msgstr "For"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
 msgid "req.strength"
 msgstr "Força"
 
@@ -962,11 +991,14 @@ msgstr "Gênio"
 msgid "group.genies"
 msgstr "Gênios"
 
-#: src/screens/ItemScreen.tsx
 #: src/screens/ItemsScreen.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Grade"
 msgstr "Grade"
+
+#: src/screens/ItemScreen.tsx
+msgid "Grade {grade}"
+msgstr "Grade {grade}"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -1017,12 +1049,15 @@ msgstr "HP"
 
 #: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
-#: src/screens/ItemScreen.tsx
 #: src/screens/ItemsScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "ID"
 msgstr "ID"
+
+#: src/screens/ItemScreen.tsx
+msgid "ID {itemId}"
+msgstr "ID {itemId}"
 
 #: src/screens/RecordScreen.tsx
 msgid "ID {recordId}"
@@ -1103,6 +1138,7 @@ msgid "list.DESTROYING_ESSENCE"
 msgstr "Item em Destruição"
 
 #: src/layout/Shell.tsx
+#: src/screens/ItemScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Itens"
@@ -1140,6 +1176,10 @@ msgstr "Livros de Habilidade e Tomos"
 msgid "Localizações"
 msgstr "Localizações"
 
+#: src/screens/ItemScreen.tsx
+msgid "Loja · {shops}"
+msgstr "Loja · {shops}"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.NPC_SELL_SERVICE"
@@ -1149,6 +1189,11 @@ msgstr "Loja de NPC"
 #: src/i18n/vocab.ts
 msgid "element.wood"
 msgstr "Madeira"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "req.abbr.magic"
+msgstr "Mag"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -1181,6 +1226,7 @@ msgid "group.pets"
 msgstr "Mascotes"
 
 #: src/screens/EntityDetails.tsx
+#: src/screens/ItemScreen.tsx
 msgid "Materiais"
 msgstr "Materiais"
 
@@ -1264,6 +1310,14 @@ msgstr "Monstros, NPCs, receitas e outros registros"
 #: src/ui/Panel.tsx
 msgid "Mostrando {s} de {t}."
 msgstr "Mostrando {s} de {t}."
+
+#: src/screens/ItemScreen.tsx
+msgid "mostrar"
+msgstr "mostrar"
+
+#: src/ui/FieldsTable.tsx
+msgid "Mostrar"
+msgstr "Mostrar"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -1354,6 +1408,10 @@ msgstr "Nível"
 msgid "Nível {b}"
 msgstr "Nível {b}"
 
+#: src/screens/ItemScreen.tsx
+msgid "Nível {level}"
+msgstr "Nível {level}"
+
 #: src/screens/QuestsMaps.tsx
 msgid "Nível {lv}"
 msgstr "Nível {lv}"
@@ -1367,7 +1425,6 @@ msgid "Nível da receita"
 msgstr "Nível da receita"
 
 #: src/screens/EntityDetails.tsx
-#: src/screens/ItemScreen.tsx
 msgid "Nível exigido"
 msgstr "Nível exigido"
 
@@ -1464,6 +1521,14 @@ msgstr "Obtido de"
 #: src/i18n/vocab.ts
 msgid "quest.use.pk_item"
 msgstr "Obtido de jogadores"
+
+#: src/screens/ItemScreen.tsx
+msgid "ocultar"
+msgstr "ocultar"
+
+#: src/ui/FieldsTable.tsx
+msgid "Ocultar"
+msgstr "Ocultar"
 
 #: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
@@ -1620,8 +1685,8 @@ msgid "list.ASTROLABE_INC_EXP_ESSENCE"
 msgstr "Pérola de Astrolábio"
 
 #: src/screens/ItemScreen.tsx
-msgid "Pilha"
-msgstr "Pilha"
+msgid "Pilha {pile}"
+msgstr "Pilha {pile}"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -1679,8 +1744,8 @@ msgid "mstat.accuracy"
 msgstr "Precisão"
 
 #: src/screens/ItemScreen.tsx
-msgid "Preço"
-msgstr "Preço"
+msgid "Preço venda / compra"
+msgstr "Preço venda / compra"
 
 #: src/ui/Pager.tsx
 msgid "Primeira página"
@@ -1778,6 +1843,10 @@ msgstr "Quest #{raw} não encontrada"
 #: src/screens/SearchScreen.tsx
 msgid "Quests"
 msgstr "Quests"
+
+#: src/screens/ItemScreen.tsx
+msgid "Quests · {quests}"
+msgstr "Quests · {quests}"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -1904,6 +1973,11 @@ msgstr "Rende"
 msgid "relation.mine"
 msgstr "Rende"
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "req.abbr.reputation"
+msgstr "Rep"
+
 #: src/screens/QuestsMaps.tsx
 msgid "Reputação"
 msgstr "Reputação"
@@ -1917,6 +1991,7 @@ msgstr "Reputação"
 msgid "Requer"
 msgstr "Requer"
 
+#: src/screens/ItemScreen.tsx
 #: src/ui/ItemParts.tsx
 msgid "Requisitos"
 msgstr "Requisitos"
@@ -1960,6 +2035,10 @@ msgstr "Respawn"
 msgid "service.equipundestroy"
 msgstr "Restaura vínculo"
 
+#: src/screens/ItemScreen.tsx
+msgid "Resumo do item"
+msgstr "Resumo do item"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.10"
@@ -1982,6 +2061,10 @@ msgstr "Saudação"
 #: src/layout/Shell.tsx
 msgid "Seções"
 msgstr "Seções"
+
+#: src/screens/ItemScreen.tsx
+msgid "Seções da página"
+msgstr "Seções da página"
 
 #: src/screens/QuestsMaps.tsx
 msgid "Segue"
@@ -2184,12 +2267,24 @@ msgid "Usado em receitas"
 msgstr "Usado em receitas"
 
 #: src/screens/ItemScreen.tsx
-msgid "Usado por"
-msgstr "Usado por"
+msgid "Usado por · {on} de {total} classes"
+msgstr "Usado por · {on} de {total} classes"
+
+#: src/screens/ItemScreen.tsx
+msgid "Usado por · nenhuma classe"
+msgstr "Usado por · nenhuma classe"
+
+#: src/screens/ItemScreen.tsx
+msgid "Usado por · todas as classes"
+msgstr "Usado por · todas as classes"
 
 #: src/screens/EntityDetails.tsx
 msgid "Usado por NPC"
 msgstr "Usado por NPC"
+
+#: src/screens/ItemScreen.tsx
+msgid "Usos"
+msgstr "Usos"
 
 #: src/ui/FieldsTable.tsx
 msgid "Valores brutos do elements.data ({listName}); campos zerados e vazios ficam ocultos."
@@ -2241,6 +2336,11 @@ msgstr "Vincula equipamento"
 #: src/screens/QuestsMaps.tsx
 msgid "Visão geral"
 msgstr "Visão geral"
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "req.abbr.vitality"
+msgstr "Vit"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts

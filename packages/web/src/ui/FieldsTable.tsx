@@ -5,25 +5,36 @@ import { ItemLink } from './ItemLink';
 import { RecordLink } from './RecordLink';
 
 /** "Todos os campos" do registro (recolhido), com os valores brutos do elements.data. */
-export function FieldsTable({ fields, open = false }: { fields: Fields; open?: boolean }) {
+export function FieldsTable({ fields, open = false, id }: { fields: Fields; open?: boolean; id?: string }) {
   const addonList = fields.addonList;
   const shown = fields.rows.length;
   const total = fields.total;
   const listName = fields.listName;
   return (
-    <section className="card panel-card">
-      <details open={open}>
-        <summary>
-          <h2 className="panel-title" style={{ display: 'inline' }}>
-            <Trans>Todos os campos</Trans>{' '}
-            <span className="tag tag-neutral">
-              <Plural value={shown} one={`# preenchido de ${total}`} other={`# preenchidos de ${total}`} />
+    <section className="card panel-card raw-fields">
+      <details open={open} id={id}>
+        <summary className="raw-summary">
+          <span className="raw-title">
+            <h2 className="panel-title">
+              <Trans>Todos os campos</Trans>{' '}
+              <span className="tag tag-neutral">
+                <Plural value={shown} one={`# preenchido de ${total}`} other={`# preenchidos de ${total}`} />
+              </span>
+            </h2>
+            <span className="muted">
+              <Trans>Valores brutos do elements.data ({listName}); campos zerados e vazios ficam ocultos.</Trans>
             </span>
-          </h2>
+          </span>
+          {/* o summary já diz se está aberto; o rótulo do botão é só visual */}
+          <span className="raw-toggle" aria-hidden="true">
+            <span className="when-closed">
+              <Trans>Mostrar</Trans>
+            </span>
+            <span className="when-open">
+              <Trans>Ocultar</Trans>
+            </span>
+          </span>
         </summary>
-        <p className="muted">
-          <Trans>Valores brutos do elements.data ({listName}); campos zerados e vazios ficam ocultos.</Trans>
-        </p>
         <div className="table-card">
           <table className="table fields-table">
             <tbody>

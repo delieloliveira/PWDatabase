@@ -4,6 +4,9 @@ import { CLASSES, DATASETS, HOME, ITEMS_PAGE, META, TREE } from './fixtures';
 import item12 from './fixtures/item-12.json';
 import item15461 from './fixtures/item-15461.json';
 import item28506 from './fixtures/item-28506.json';
+import item16082 from './fixtures/item-16082.json';
+import item9833 from './fixtures/item-9833.json';
+import item4327 from './fixtures/item-4327.json';
 import searchEspada from './fixtures/search-espada.json';
 import record2241 from './fixtures/record-40-2241.json';
 import monsters from './fixtures/monsters.json';
@@ -37,7 +40,7 @@ const one = (fixtures: Record<string, object>, entity: string) => ({ params }: {
   return id in fixtures ? HttpResponse.json(fixtures[id]) : notFound(entity, id);
 };
 
-const ITEMS: Record<string, object> = { '12': item12, '15461': item15461, '28506': item28506 };
+const ITEMS: Record<string, object> = { '12': item12, '15461': item15461, '28506': item28506, '16082': item16082, '9833': item9833, '4327': item4327 };
 const notFound = (entity: string, id: string) => HttpResponse.json({ code: 'NOT_FOUND', entity, id }, { status: 404 });
 
 export const handlers = [

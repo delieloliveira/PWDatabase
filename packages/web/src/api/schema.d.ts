@@ -102,7 +102,7 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @enum {string} */
-                            code: "DATABASE_ERROR";
+                            code: "DATABASE_ERROR" | "INTERNAL_ERROR";
                         };
                     };
                 };
@@ -178,7 +178,7 @@ export interface paths {
                     content: {
                         "application/json": {
                             /** @enum {string} */
-                            code: "DATABASE_ERROR";
+                            code: "DATABASE_ERROR" | "INTERNAL_ERROR";
                         };
                     };
                 };
@@ -403,7 +403,10 @@ export interface paths {
                                     name: string;
                                     label: string;
                                 };
+                                group: string | null;
+                                major: number | null;
                                 majorName: string | null;
+                                sub: number | null;
                                 subName: string | null;
                                 reqLevel: number | null;
                                 grade: number | null;

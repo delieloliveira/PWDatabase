@@ -2,61 +2,153 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderAt } from './renderAt';
 
-test('cabeçalho do item: nome, nível, grade, preço, classes e ID', async () => {
-  renderAt('/pw155/itens/12');
-  expect(await screen.findByRole('heading', { level: 1, name: '☆Lâmina de Ferro Revestido' })).toBeInTheDocument();
-  const sheet = screen.getByRole('group', { name: 'Ficha do item' });
-  expect(within(sheet).getByText('Nível exigido').nextSibling).toHaveTextContent('9');
-  expect(within(sheet).getByText('Preço').nextSibling).toHaveTextContent('80 / 1.440');
-  const chip = (name: string) => within(sheet).getAllByText(name).find((el) => el.classList.contains('tag'))!;
-  await within(sheet).findAllByText('Guerreiro');
-  expect(chip('Guerreiro')).toHaveClass('is-on');
-  expect(chip('Retalhador')).not.toHaveClass('is-on');
-  await waitFor(() => expect(document.title).toBe('☆Lâmina de Ferro Revestido · PW Database'));
+describe('herói do item (16082, arma com receitas)', () => {
+  test('nome, caminho com links, tags e título da aba', async () => {
+    renderAt('/pw155/itens/16082');
+    expect(await screen.findByRole('heading', { level: 1, name: '★Embarcação Benevolente' })).toBeInTheDocument();
+    const path = screen.getByRole('navigation', { name: 'Caminho' });
+    expect(within(path).getByRole('link', { name: 'Itens' })).toHaveAttribute('href', '/pw155/itens?g=weapons');
+    expect(within(path).getByRole('link', { name: 'Arma' })).toHaveAttribute('href', '/pw155/itens?g=weapons&l=3');
+    expect(within(path).getByRole('link', { name: 'Acha' })).toHaveAttribute('href', '/pw155/itens?g=weapons&l=3&maj=5');
+    expect(within(path).getByText('Lança')).toHaveAttribute('aria-current', 'page');
+    const hero = screen.getByRole('region', { name: '★Embarcação Benevolente' });
+    for (const tag of ['Nível 85', 'Grade 12', 'ID 16082']) expect(within(hero).getByText(tag)).toBeInTheDocument();
+    await waitFor(() => expect(document.title).toBe('★Embarcação Benevolente · PW Database'));
+  });
+
+  test('faixa-resumo: stats principais, requisitos e preço', async () => {
+    renderAt('/pw155/itens/16082');
+    const summary = await screen.findByRole('group', { name: 'Resumo do item' });
+    const value = (label: string) => within(summary).getByText(label).nextSibling;
+    expect(value('Ataque físico')).toHaveTextContent('606–1.010');
+    expect(value('Taxa de ataque')).toHaveTextContent('1,00 ataques/s');
+    expect(value('Alcance')).toHaveTextContent('5');
+    expect(value('Requisitos')).toHaveTextContent('210 For · 93 Des');
+    expect(within(summary).getByTitle('Força')).toHaveTextContent('For');
+    expect(value('Preço venda / compra')).toHaveTextContent('70.800 / 141.600');
+  });
+
+  test('"Usado por · 8 de 12 classes": acesas e riscadas; o leitor de tela recebe só as que podem', async () => {
+    renderAt('/pw155/itens/16082');
+    expect(await screen.findByText('Usado por · 8 de 12 classes')).toBeInTheDocument();
+    const hero = screen.getByRole('region', { name: '★Embarcação Benevolente' });
+    const list = await within(hero).findByRole('list', { name: 'Classes que podem usar' });
+    const names = within(list).getAllByRole('listitem').map((li) => li.textContent);
+    expect(names).toHaveLength(8);
+    expect(names).not.toContain('Arcano');
+    const off = within(hero).getAllByText('Arcano').find((el) => el.classList.contains('tag'))!;
+    expect(off).toHaveClass('is-off');
+  });
+
+  test('navegação das seções: só as que existem, com a contagem de "Como conseguir"', async () => {
+    renderAt('/pw155/itens/16082');
+    const nav = await screen.findByRole('navigation', { name: 'Seções da página' });
+    const links = within(nav).getAllByRole('link');
+    expect(links.map((a) => a.textContent)).toEqual(['Stats', 'Como conseguir2', 'Usos1', 'Dados brutos']);
+    expect(links[0]).toHaveAttribute('href', expect.stringMatching(/#stats$/));
+    expect(links[1]).toHaveAttribute('href', expect.stringMatching(/#como-conseguir$/));
+  });
 });
 
-test('abas Stats/Addons/Refino com teclado', async () => {
-  renderAt('/pw155/itens/12');
-  const tabs = await screen.findByRole('tablist', { name: 'Detalhes do item' });
-  expect(within(tabs).getAllByRole('tab').map((t) => t.textContent)).toEqual(['Stats', 'Addons', 'Refino']);
-  expect(screen.getByRole('tabpanel')).toHaveTextContent('Taxa de ataque');
-  within(tabs).getByRole('tab', { name: 'Stats' }).focus();
-  await userEvent.keyboard('{ArrowRight}');
-  expect(within(tabs).getByRole('tab', { name: 'Addons' })).toHaveAttribute('aria-selected', 'true');
+describe('Stats', () => {
+  test('atributos, requisitos e soquetes como subtítulos; addons e refino recolhidos', async () => {
+    renderAt('/pw155/itens/12');
+    const stats = await screen.findByRole('region', { name: 'Stats' });
+    expect(within(stats).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Atributos', 'Requisitos', 'Soquetes']);
+    expect(within(stats).getByRole('row', { name: /Taxa de ataque/ })).toHaveTextContent('ataques/s');
+    const addons = within(stats).getByText('Addons').closest('details')!;
+    expect(addons).not.toHaveAttribute('open');
+    await userEvent.click(within(addons).getByText('Addons'));
+    expect(addons).toHaveAttribute('open');
+    expect(within(stats).getByText('Refino').closest('details')).not.toHaveAttribute('open');
+  });
+
+  test('conjunto recolhido, com as peças', async () => {
+    renderAt('/pw155/itens/28506');
+    const stats = await screen.findByRole('region', { name: 'Stats' });
+    const set = within(stats).getByText('Conjunto', { selector: 'summary *' }).closest('details')!;
+    await userEvent.click(within(set).getByText('Conjunto', { selector: 'summary *' }));
+    expect(within(set).getByRole('link', { name: 'Poeira Catastrófica' })).toBeInTheDocument();
+    expect(within(set).getAllByRole('link', { name: /Ferrão da Catástrofe/ }).length).toBeGreaterThan(0);
+  });
+
+  test('descrição do jogo no herói', async () => {
+    renderAt('/pw155/itens/28506');
+    const hero = await screen.findByRole('region', { name: '★★Ferrão da Catástrofe' });
+    expect(within(hero).getByRole('group', { name: 'Descrição' })).toBeInTheDocument();
+  });
 });
 
-test('painéis: criado com (receita, materiais, NPCs) e vendido por', async () => {
-  renderAt('/pw155/itens/12');
-  const crafted = await screen.findByRole('region', { name: /Criado com/ });
-  expect(within(crafted).getAllByRole('link').length).toBeGreaterThan(3);
-  expect(screen.getByRole('region', { name: /Vendido por/ })).toHaveTextContent('Produtos à Venda');
+describe('Como conseguir', () => {
+  test('receitas como cartões: materiais com quantidade e onde é feito', async () => {
+    renderAt('/pw155/itens/16082');
+    const get = await screen.findByRole('region', { name: 'Como conseguir' });
+    expect(within(get).getByText('Criar · 2 receitas')).toBeInTheDocument();
+    const recipe = within(get).getByRole('article', { name: 'Lança Dourado C. de Gelo' });
+    const mats = within(recipe).getByRole('list', { name: 'Materiais' });
+    expect(within(mats).getAllByRole('listitem')).toHaveLength(6);
+    expect(within(mats).getByText('Selo Ancestral Primordial').closest('li')).toHaveTextContent('×3');
+    expect(within(recipe).getByText('6 materiais', { exact: false })).toBeInTheDocument();
+    expect(within(recipe).getByText('Feito em')).toBeInTheDocument();
+    expect(within(recipe).getByRole('link', { name: 'Forja do Gelo - Armas' })).toBeInTheDocument();
+  });
+
+  test('várias fontes: cada uma com subtítulo e tag no cabeçalho (12)', async () => {
+    renderAt('/pw155/itens/12');
+    const get = await screen.findByRole('region', { name: 'Como conseguir' });
+    expect(within(get).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Criado com', 'Vendido por', 'Recompensa de quest']);
+    expect(within(get).getByText('Loja · 2')).toBeInTheDocument();
+    expect(within(get).getByRole('region', { name: 'Vendido por' })).toHaveTextContent('Produtos à Venda');
+  });
+
+  test('coleta e quests (4327)', async () => {
+    renderAt('/pw155/itens/4327');
+    const get = await screen.findByRole('region', { name: 'Como conseguir' });
+    expect(within(get).getByText('Coleta · 1')).toBeInTheDocument();
+    expect(within(get).getByText('Quests · 4')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Barra de Ouro' })).toHaveTextContent('Pilha 1.000');
+  });
 });
 
-test('limite de 300 linhas com o total', async () => {
-  renderAt('/pw155/itens/15461');
-  const used = await screen.findByRole('region', { name: /Usado em receitas/ });
-  expect(used).toHaveTextContent('Mostrando 300 de 306.');
+describe('Usos', () => {
+  test('limite de 300 linhas com o total (15461)', async () => {
+    renderAt('/pw155/itens/15461');
+    const uses = await screen.findByRole('region', { name: 'Usos' });
+    expect(within(uses).getByRole('region', { name: /Usado em receitas/ })).toHaveTextContent('Mostrando 300 de 306.');
+  });
+
+  test('material mínimo (9833): sem Stats nem Como conseguir, só Usos', async () => {
+    renderAt('/pw155/itens/9833');
+    expect(await screen.findByRole('region', { name: 'Usos' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Stats' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Como conseguir' })).toBeNull();
+    const nav = screen.getByRole('navigation', { name: 'Seções da página' });
+    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['Usos1', 'Dados brutos']);
+    const summary = screen.getByRole('group', { name: 'Resumo do item' });
+    expect(within(summary).queryByText('Ataque físico')).toBeNull();
+    expect(within(summary).getByText('Preço venda / compra')).toBeInTheDocument();
+    expect(screen.queryByText(/Usado por/)).toBeNull();
+  });
 });
 
-test('aba Conjunto com as peças', async () => {
-  renderAt('/pw155/itens/28506');
-  await userEvent.click(await screen.findByRole('tab', { name: 'Conjunto' }));
-  const panel = screen.getByRole('tabpanel');
-  expect(within(panel).getByRole('link', { name: 'Poeira Catastrófica' })).toBeInTheDocument();
-  expect(within(panel).getAllByRole('link', { name: /Ferrão da Catástrofe/ }).length).toBeGreaterThan(0);
+test('dados brutos recolhidos; o link da navegação abre', async () => {
+  renderAt('/pw155/itens/16082');
+  const raw = (await screen.findByText('Todos os campos')).closest('details')!;
+  expect(raw).not.toHaveAttribute('open');
+  await userEvent.click(within(screen.getByRole('navigation', { name: 'Seções da página' })).getByRole('link', { name: 'Dados brutos' }));
+  await waitFor(() => expect(raw).toHaveAttribute('open'));
+});
+
+test('trocar de item fecha o que estava aberto', async () => {
+  const app = renderAt('/pw155/itens/16082');
+  const stats = await screen.findByRole('region', { name: 'Stats' });
+  await userEvent.click(within(stats).getByText('Addons'));
+  await app.router.navigate({ to: '/{-$lang}/$version/itens/$id', params: { version: 'pw155', id: '12' } });
+  await screen.findByRole('heading', { level: 1, name: '☆Lâmina de Ferro Revestido' });
+  expect(within(screen.getByRole('region', { name: 'Stats' })).getByText('Addons').closest('details')).not.toHaveAttribute('open');
 });
 
 test('item inexistente', async () => {
   renderAt('/pw155/itens/999');
   expect(await screen.findByRole('heading', { name: 'Item #999 não encontrado' })).toBeInTheDocument();
-});
-
-test('"Usado por" diz ao leitor de tela só as classes que podem usar', async () => {
-  renderAt('/pw155/itens/12');
-  const sheet = await screen.findByRole('group', { name: 'Ficha do item' });
-  const chips = await within(sheet).findByRole('list', { name: 'Classes que podem usar' });
-  const names = within(chips).getAllByRole('listitem').map((li) => li.textContent);
-  expect(names).toContain('Guerreiro');
-  expect(names).not.toContain('Retalhador');
-  expect(names).toHaveLength(9);
 });

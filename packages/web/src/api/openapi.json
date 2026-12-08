@@ -153,7 +153,8 @@
                     "code": {
                       "type": "string",
                       "enum": [
-                        "DATABASE_ERROR"
+                        "DATABASE_ERROR",
+                        "INTERNAL_ERROR"
                       ]
                     }
                   },
@@ -288,7 +289,8 @@
                     "code": {
                       "type": "string",
                       "enum": [
-                        "DATABASE_ERROR"
+                        "DATABASE_ERROR",
+                        "INTERNAL_ERROR"
                       ]
                     }
                   },
@@ -779,8 +781,20 @@
                           ],
                           "additionalProperties": false
                         },
+                        "group": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "major": {
+                          "type": "integer",
+                          "nullable": true
+                        },
                         "majorName": {
                           "type": "string",
+                          "nullable": true
+                        },
+                        "sub": {
+                          "type": "integer",
                           "nullable": true
                         },
                         "subName": {
@@ -817,7 +831,10 @@
                         "icon",
                         "color",
                         "list",
+                        "group",
+                        "major",
                         "majorName",
+                        "sub",
                         "subName",
                         "reqLevel",
                         "grade",

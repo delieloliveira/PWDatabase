@@ -4,8 +4,11 @@ import { classesQuery } from '../api/client';
 import { className } from '../i18n/domain';
 import { useVersion } from '../layout/useVersion';
 
-/** "Usado por": as classes que podem usar acesas, as outras apagadas; um chip só quando todas podem. */
-export function ClassChips({ classes }: { classes: { all: boolean; ids: number[] } }) {
+/**
+ * "Usado por": as classes que podem usar acesas, as outras apagadas; um chip só quando todas podem.
+ * `strike`: as que não podem ficam com contorno e riscadas (herói da página do item).
+ */
+export function ClassChips({ classes, strike = false }: { classes: { all: boolean; ids: number[] }; strike?: boolean }) {
   const { i18n, t } = useLingui();
   const { ds } = useVersion();
   const all = useQuery(classesQuery(ds)).data ?? [];
@@ -29,7 +32,7 @@ export function ClassChips({ classes }: { classes: { all: boolean; ids: number[]
     <>
       <span className="class-chips" aria-hidden="true">
         {all.map((c) => (
-          <span key={c.id} className={`tag ${on.has(c.id) ? 'tag-accent is-on' : 'tag-neutral is-off'}`}>
+          <span key={c.id} className={`tag ${on.has(c.id) ? 'tag-accent is-on' : strike ? 'tag-struck is-off' : 'tag-neutral is-off'}`}>
             {className(i18n, c.id, c.dbName)}
           </span>
         ))}
