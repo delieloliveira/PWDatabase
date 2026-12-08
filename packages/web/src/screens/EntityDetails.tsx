@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from '@tanstack/react-router';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { plural } from '@lingui/core/macro';
 import {
   ApiError,
@@ -23,7 +23,7 @@ import { GameText } from '../ui/GameText';
 import { ItemIcon } from '../ui/ItemIcon';
 import { ItemLink } from '../ui/ItemLink';
 import { Locations } from '../ui/Locations';
-import { Panel } from '../ui/Panel';
+import { Panel, ShowingNote } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
 import { RecordLink } from '../ui/RecordLink';
 import { WhereText } from '../ui/WhereText';
@@ -128,6 +128,7 @@ function Quests({ title, list }: { title: string; list: QuestList }) {
           </tbody>
         </table>
       </div>
+      <ShowingNote shown={list.rows.length} total={list.total} locale={locale} />
     </Panel>
   );
 }
@@ -306,7 +307,7 @@ function NpcView({ d }: { d: NpcDetail }) {
       {d.services
         .filter((s) => s.pages.length > 0 || s.skills.length > 0)
         .map((s) => (
-          <Panel key={s.field} title={`${serviceLabel(i18n, s.core)}: ${s.service?.name || `#${s.id}`}`}>
+          <Panel key={s.field} title={<>{serviceLabel(i18n, s.core)}: {s.service ? <RecordLink record={s.service} /> : `#${s.id}`}</>}>
             {s.pages.map((p) => (
               <div key={p.n}>
                 <h3>
@@ -537,7 +538,11 @@ function RecipeView({ d }: { d: RecipeDetail }) {
               </span>
             ))}
           </p>
-          {d.npcs.total > d.npcs.rows.length && <p className="muted">+{d.npcs.total - d.npcs.rows.length}</p>}
+          {d.npcs.total > d.npcs.rows.length && (
+            <p className="muted">
+              <Plural value={d.npcs.total - d.npcs.rows.length} one="e mais # NPC" other="e mais # NPCs" />
+            </p>
+          )}
         </Panel>
       )}
       <FieldsTable fields={d.fields} />

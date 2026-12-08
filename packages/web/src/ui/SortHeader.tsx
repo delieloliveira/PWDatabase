@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { useLingui } from '@lingui/react/macro';
 
 /**
  * Cabeçalho de coluna ordenável no servidor: o 1º clique ordena ascendente, o seguinte descendente, e a lista
@@ -17,11 +18,14 @@ export function SortHeader({
   dir: 'asc' | 'desc' | undefined;
   numeric?: boolean;
 }) {
+  const { t } = useLingui();
   const on = sort === col;
   const next = on && dir !== 'desc' ? 'desc' : 'asc';
+  const what = label.toLocaleLowerCase();
+  const hint = next === 'desc' ? t`Ordenar por ${what}, maior primeiro` : t`Ordenar por ${what}`;
   return (
     <th className={numeric ? 'num' : undefined} aria-sort={on ? (dir === 'desc' ? 'descending' : 'ascending') : undefined}>
-      <Link to="." search={((prev: Record<string, unknown>) => ({ ...prev, sort: col, dir: next, page: undefined })) as never} className="sort-link">
+      <Link to="." search={((prev: Record<string, unknown>) => ({ ...prev, sort: col, dir: next, page: undefined })) as never} className="sort-link" title={hint}>
         {label}
       </Link>
     </th>

@@ -4,7 +4,7 @@ import type { Locale } from '../i18n/locales';
 import { formatInteger } from './format';
 
 /** Um painel com título e contagem; é uma região nomeada pelo título (navegável por leitor de tela). */
-export function Panel({ title, count, children }: { title: string; count?: string; children: ReactNode }) {
+export function Panel({ title, count, children }: { title: ReactNode; count?: string; children: ReactNode }) {
   const id = useId();
   return (
     <section className="card panel-card" aria-labelledby={id}>

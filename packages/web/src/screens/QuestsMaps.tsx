@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams, useSearch } from '@tanstack/react-router';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { ApiError, mapQuery, mapsListQuery, questQuery, questsQuery, type MapDetail, type QuestDetail } from '../api/client';
 import { formatChance, levelRange } from '../game/format';
 import { parseGameText } from '../game/gameText';
@@ -125,7 +125,7 @@ export function QuestsScreen() {
 function Steps({ count }: { count: number }) {
   return (
     <span className="muted">
-      <Trans>{count} passos</Trans>
+      <Plural value={count} one="# passo" other="# passos" />
     </span>
   );
 }
@@ -461,9 +461,7 @@ function Titles({ ids }: { ids: number[] }) {
   const count = ids.length;
   return (
     <p className="muted">
-      <Trans>
-        Também dá {count} título(s): {list}
-      </Trans>
+      <Plural value={count} one={`Também dá # título: ${list}`} other={`Também dá # títulos: ${list}`} />
     </p>
   );
 }

@@ -101,6 +101,12 @@ function useFilters<T extends Search>(initial: T) {
   return { values, set, submit };
 }
 
+/** Opções de um filtro; um valor da URL que não está na lista aparece também (senão o select mostraria "Qualquer"). */
+function withCurrent(list: { name: string }[] | undefined, current: string | undefined): { name: string }[] {
+  const all = list ?? [];
+  return current && !all.some((x) => x.name === current) ? [...all, { name: current }] : all;
+}
+
 function FilterButton() {
   return (
     <button type="submit" className="btn btn-primary">
@@ -136,7 +142,7 @@ export function MonstersScreen() {
           </select>
           <select className="input" aria-label={t`Tipo`} value={f.values.t} onChange={(e) => f.set('t', e.target.value)}>
             <option value="">{t`Qualquer tipo`}</option>
-            {types.data?.map((x) => (
+            {withCurrent(types.data, s.t).map((x) => (
               <option key={x.name} value={x.name}>
                 {x.name}
               </option>
@@ -261,7 +267,7 @@ export function ResourcesScreen() {
           <input type="search" className="input" aria-label={t`Nome do recurso ou do item`} placeholder={t`Nome do recurso ou do item`} value={f.values.q} onChange={(e) => f.set('q', e.target.value)} />
           <select className="input" aria-label={t`Tipo`} value={f.values.t} onChange={(e) => f.set('t', e.target.value)}>
             <option value="">{t`Qualquer tipo`}</option>
-            {types.data?.map((x) => (
+            {withCurrent(types.data, s.t).map((x) => (
               <option key={x.name} value={x.name}>
                 {x.name}
               </option>
@@ -337,7 +343,7 @@ export function RecipesScreen() {
             }}
           >
             <option value="">{t`Qualquer tipo`}</option>
-            {types.data?.majors.map((x) => (
+            {withCurrent(types.data?.majors, s.maj).map((x) => (
               <option key={x.name} value={x.name}>
                 {x.name}
               </option>
@@ -346,7 +352,7 @@ export function RecipesScreen() {
           {s.maj && (types.data?.subs.length ?? 0) > 0 && (
             <select className="input" aria-label={t`Subtipo`} value={f.values.sub} onChange={(e) => f.set('sub', e.target.value)}>
               <option value="">{t`Qualquer subtipo`}</option>
-              {types.data?.subs.map((x) => (
+              {withCurrent(types.data?.subs, s.sub).map((x) => (
                 <option key={x.name} value={x.name}>
                   {x.name}
                 </option>

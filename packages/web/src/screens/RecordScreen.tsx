@@ -72,6 +72,11 @@ export function RecordScreen() {
           </p>
         </div>
       </header>
+      {page.addonText && !page.addonText.text && (
+        <p className="muted">
+          <Trans>Tipo de propriedade {addonType} (configs\item_ext_prop.txt); este tipo ainda não tem texto.</Trans>
+        </p>
+      )}
       {page.addonText?.text && (
         <Panel title={page.addonText.text}>
           <p className="muted">

@@ -15,58 +15,58 @@ msgstr ""
 msgid "(sem nome)"
 msgstr ""
 
-#. placeholder {0}: o.sockets
-#: src/ui/ItemParts.tsx
-msgid "{0, plural, =0 {sem soquete} one {# soquete} other {# soquetes}}"
-msgstr ""
-
 #. placeholder {0}: g.count
 #. placeholder {1}: n(g.count)
 #. placeholder {2}: n(g.count)
 #: src/screens/HomeScreen.tsx
-msgid "{0, plural, one {{1} item} other {{2} itens}}"
+msgid "{0, plural, =0 {0 itens} one {{1} item} other {{2} itens}}"
 msgstr ""
 
 #. placeholder {0}: h.maps
 #. placeholder {1}: n(h.maps)
 #. placeholder {2}: n(h.maps)
 #: src/screens/HomeScreen.tsx
-msgid "{0, plural, one {{1} mapa} other {{2} mapas}}"
+msgid "{0, plural, =0 {0 mapas} one {{1} mapa} other {{2} mapas}}"
 msgstr ""
 
 #. placeholder {0}: h.monsters
 #. placeholder {1}: n(h.monsters)
 #. placeholder {2}: n(h.monsters)
 #: src/screens/HomeScreen.tsx
-msgid "{0, plural, one {{1} monstro} other {{2} monstros}}"
+msgid "{0, plural, =0 {0 monstros} one {{1} monstro} other {{2} monstros}}"
 msgstr ""
 
 #. placeholder {0}: h.npcs
 #. placeholder {1}: n(h.npcs)
 #. placeholder {2}: n(h.npcs)
 #: src/screens/HomeScreen.tsx
-msgid "{0, plural, one {{1} NPC} other {{2} NPCs}}"
+msgid "{0, plural, =0 {0 NPCs} one {{1} NPC} other {{2} NPCs}}"
 msgstr ""
 
 #. placeholder {0}: h.quests
 #. placeholder {1}: n(h.quests)
 #. placeholder {2}: n(h.quests)
 #: src/screens/HomeScreen.tsx
-msgid "{0, plural, one {{1} quest} other {{2} quests}}"
+msgid "{0, plural, =0 {0 quests} one {{1} quest} other {{2} quests}}"
 msgstr ""
 
 #. placeholder {0}: h.recipes
 #. placeholder {1}: n(h.recipes)
 #. placeholder {2}: n(h.recipes)
 #: src/screens/HomeScreen.tsx
-msgid "{0, plural, one {{1} receita} other {{2} receitas}}"
+msgid "{0, plural, =0 {0 receitas} one {{1} receita} other {{2} receitas}}"
 msgstr ""
 
 #. placeholder {0}: h.resources
 #. placeholder {1}: n(h.resources)
 #. placeholder {2}: n(h.resources)
 #: src/screens/HomeScreen.tsx
-msgid "{0, plural, one {{1} recurso} other {{2} recursos}}"
+msgid "{0, plural, =0 {0 recursos} one {{1} recurso} other {{2} recursos}}"
+msgstr ""
+
+#. placeholder {0}: o.sockets
+#: src/ui/ItemParts.tsx
+msgid "{0, plural, =0 {sem soquete} one {# soquete} other {# soquetes}}"
 msgstr ""
 
 #. placeholder {0}: d.npcs.total
@@ -89,12 +89,21 @@ msgstr ""
 msgid "{0, plural, one {+# ponto a mais neste mapa.} other {+# pontos a mais neste mapa.}}"
 msgstr ""
 
+#. placeholder {0}: d.npcs.total - d.npcs.rows.length
+#: src/screens/EntityDetails.tsx
+msgid "{0, plural, one {e mais # NPC} other {e mais # NPCs}}"
+msgstr ""
+
 #: src/ui/ItemParts.tsx
 msgid "{chance} de chance"
 msgstr ""
 
 #: src/screens/QuestsMaps.tsx
-msgid "{count} passos"
+msgid "{count, plural, one {# passo} other {# passos}}"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "{count, plural, one {Também dá # título: {list}} other {Também dá # títulos: {list}}}"
 msgstr ""
 
 #: src/screens/ItemsScreen.tsx
@@ -1334,6 +1343,14 @@ msgstr ""
 msgid "Opção"
 msgstr ""
 
+#: src/ui/SortHeader.tsx
+msgid "Ordenar por {what}"
+msgstr ""
+
+#: src/ui/SortHeader.tsx
+msgid "Ordenar por {what}, maior primeiro"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "group.other"
@@ -1536,6 +1553,10 @@ msgstr ""
 
 #: src/screens/QuestsMaps.tsx
 msgid "Quest · ID {qid}"
+msgstr ""
+
+#: src/ui/QuestLink.tsx
+msgid "quest #{id}"
 msgstr ""
 
 #: src/screens/QuestsMaps.tsx
@@ -1789,10 +1810,6 @@ msgstr ""
 msgid "Subtipo"
 msgstr ""
 
-#: src/screens/QuestsMaps.tsx
-msgid "Também dá {count} título(s): {list}"
-msgstr ""
-
 #: src/layout/Footer.tsx
 msgid "tasks.data v{tasksVersion}"
 msgstr ""
@@ -1854,6 +1871,10 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "stats.type"
+msgstr ""
+
+#: src/screens/RecordScreen.tsx
+msgid "Tipo de propriedade {addonType} (configs\\item_ext_prop.txt); este tipo ainda não tem texto."
 msgstr ""
 
 #: src/screens/ItemsScreen.tsx

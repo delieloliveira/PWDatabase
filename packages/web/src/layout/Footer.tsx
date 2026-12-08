@@ -13,9 +13,9 @@ export function Footer({ dataset, locale }: { dataset: string; locale: Locale })
   const tasksVersion = m.tasksVersion;
   const elements = t`elements.data v${elementsVersion}` + (m.elementsCfg ? ` (${m.elementsCfg})` : '');
   const tasks = tasksVersion ? ` · ${t`tasks.data v${tasksVersion}`}` : '';
-  const importedAt = m.importedAt
-    ? new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(m.importedAt))
-    : '?';
+  // data inválida no banco mostra "?" em vez de derrubar a página (Intl lança RangeError com Invalid Date)
+  const date = m.importedAt ? new Date(m.importedAt) : null;
+  const importedAt = date && !Number.isNaN(date.getTime()) ? new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' }).format(date) : '?';
   return (
     <footer className="site-footer muted">
       {m.title} · {elements}

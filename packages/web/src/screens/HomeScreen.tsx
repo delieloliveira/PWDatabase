@@ -36,12 +36,12 @@ export function HomeScreen() {
 
   const sections: { path: SectionPath; title: string; meta: string; show: boolean }[] = h
     ? [
-        { path: 'monstros', title: t`Monstros`, meta: plural(h.monsters, { one: `${n(h.monsters)} monstro`, other: `${n(h.monsters)} monstros` }), show: true },
-        { path: 'npcs', title: t`NPCs`, meta: plural(h.npcs, { one: `${n(h.npcs)} NPC`, other: `${n(h.npcs)} NPCs` }), show: true },
-        { path: 'recursos', title: t`Recursos`, meta: plural(h.resources, { one: `${n(h.resources)} recurso`, other: `${n(h.resources)} recursos` }), show: true },
-        { path: 'receitas', title: t`Receitas`, meta: plural(h.recipes, { one: `${n(h.recipes)} receita`, other: `${n(h.recipes)} receitas` }), show: true },
-        { path: 'mapas', title: t`Mapas`, meta: plural(h.maps, { one: `${n(h.maps)} mapa`, other: `${n(h.maps)} mapas` }), show: true },
-        { path: 'quests', title: t`Quests`, meta: plural(h.quests, { one: `${n(h.quests)} quest`, other: `${n(h.quests)} quests` }), show: h.quests > 0 },
+        { path: 'monstros', title: t`Monstros`, meta: plural(h.monsters, { 0: `0 monstros`, one: `${n(h.monsters)} monstro`, other: `${n(h.monsters)} monstros` }), show: true },
+        { path: 'npcs', title: t`NPCs`, meta: plural(h.npcs, { 0: `0 NPCs`, one: `${n(h.npcs)} NPC`, other: `${n(h.npcs)} NPCs` }), show: true },
+        { path: 'recursos', title: t`Recursos`, meta: plural(h.resources, { 0: `0 recursos`, one: `${n(h.resources)} recurso`, other: `${n(h.resources)} recursos` }), show: true },
+        { path: 'receitas', title: t`Receitas`, meta: plural(h.recipes, { 0: `0 receitas`, one: `${n(h.recipes)} receita`, other: `${n(h.recipes)} receitas` }), show: true },
+        { path: 'mapas', title: t`Mapas`, meta: plural(h.maps, { 0: `0 mapas`, one: `${n(h.maps)} mapa`, other: `${n(h.maps)} mapas` }), show: true },
+        { path: 'quests', title: t`Quests`, meta: plural(h.quests, { 0: `0 quests`, one: `${n(h.quests)} quest`, other: `${n(h.quests)} quests` }), show: h.quests > 0 },
       ]
     : [];
 
@@ -84,7 +84,7 @@ export function HomeScreen() {
             >
               <span className="card-title">{groupLabel(i18n, g.key, g.label)}</span>
               <span className="card-meta">
-                {plural(g.count, { one: `${n(g.count)} item`, other: `${n(g.count)} itens` })}
+                {plural(g.count, { 0: `0 itens`, one: `${n(g.count)} item`, other: `${n(g.count)} itens` })}
               </span>
             </Link>
           ))}
