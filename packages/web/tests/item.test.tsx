@@ -117,6 +117,26 @@ describe('Usos', () => {
     expect(within(uses).getByRole('region', { name: /Usado em receitas/ })).toHaveTextContent('Mostrando 300 de 306.');
   });
 
+  test('igual a Como conseguir: tags no cabeçalho e receitas como cartões (15461)', async () => {
+    renderAt('/pw155/itens/15461');
+    const uses = await screen.findByRole('region', { name: 'Usos' });
+    expect(within(uses).getByText('Receitas · 306')).toBeInTheDocument();
+    expect(within(uses).getByText('Quests · 1')).toBeInTheDocument();
+    const recipe = within(uses).getAllByRole('article', { name: 'Novo FB Lâmina Nível 60' })[0]!;
+    expect(within(recipe).getByText('Usa ×1')).toBeInTheDocument();
+    const makes = within(recipe).getByRole('list', { name: 'Produz' });
+    expect(within(makes).getByText('★Faca de Ossos')).toBeInTheDocument();
+    expect(within(within(uses).getByRole('region', { name: 'Usado em receitas' })).queryByRole('table')).toBeNull();
+  });
+
+  test('receita de melhoria sem quantidade não mostra "Usa" (28506)', async () => {
+    renderAt('/pw155/itens/28506');
+    const uses = await screen.findByRole('region', { name: 'Usos' });
+    const recipe = within(uses).getByRole('article', { name: 'Cinto do Mercenário' });
+    expect(within(recipe).queryByText(/Usa ×/)).toBeNull();
+    expect(within(recipe).getByRole('list', { name: 'Produz' })).toHaveTextContent('★★★Ferrão da Catástrofe');
+  });
+
   test('material mínimo (9833): sem Stats nem Como conseguir, só Usos', async () => {
     renderAt('/pw155/itens/9833');
     expect(await screen.findByRole('region', { name: 'Usos' })).toBeInTheDocument();

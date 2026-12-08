@@ -387,14 +387,7 @@ function HowToGet({ d }: { d: ItemDetail }) {
   ].filter((x): x is string => !!x);
   return (
     <section id="como-conseguir" className="card item-card item-get" aria-labelledby={titleId}>
-      <div className="card-head">
-        <h2 id={titleId}>{t`Como conseguir`}</h2>
-        {tags.map((tag) => (
-          <span key={tag} className="tag tag-neutral">
-            {tag}
-          </span>
-        ))}
-      </div>
+      <CardHead id={titleId} title={t`Como conseguir`} tags={tags} />
       {recipes > 0 && (
         <Source title={t`Criado com`}>
           {d.craftedWith.map((c) => (
@@ -543,30 +536,68 @@ function RecipeCard({ c }: { c: ItemDetail['craftedWith'][number] }) {
   );
 }
 
+/** Cabeçalho de seção com o título e uma tag por tipo de fonte (ou de uso). */
+function CardHead({ id, title, tags }: { id: string; title: string; tags: string[] }) {
+  return (
+    <div className="card-head">
+      <h2 id={id}>{title}</h2>
+      {tags.map((tag) => (
+        <span key={tag} className="tag tag-neutral">
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Uma receita que consome o item: nome, quanto usa e o que produz. */
+function UseRecipeCard({ r }: { r: ItemDetail['usedIn']['rows'][number] }) {
+  const { t } = useLingui();
+  const { locale } = useVersion();
+  const titleId = useId();
+  const needed = formatInteger(r.needed, locale);
+  return (
+    <article className="recipe-card" aria-labelledby={titleId}>
+      <header>
+        <h4 id={titleId}>
+          <RecordLink record={r.recipe} />
+        </h4>
+        {r.needed > 0 && <span className="muted">{t`Usa ×${needed}`}</span>}
+      </header>
+      <ul className="materials" aria-label={t`Produz`}>
+        {r.makes.map((m) => (
+          <li key={m.id}>
+            <ItemLink item={m.item} id={m.id} />
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
 function Uses({ d }: { d: ItemDetail }) {
   const { t, i18n } = useLingui();
   const { locale } = useVersion();
   const titleId = useId();
+  const n = (v: number) => formatInteger(v, locale);
+  const recipes = n(d.usedIn.total);
+  const quests = n(d.questUses.total);
+  const decompose = n(d.decomposesInto.length);
+  const harvest = n(d.toolFor.length);
+  const tags = [
+    d.usedIn.total > 0 && t`Receitas · ${recipes}`,
+    d.questUses.total > 0 && t`Quests · ${quests}`,
+    d.decomposesInto.length > 0 && t`Decomposição · ${decompose}`,
+    d.toolFor.length > 0 && t`Coleta · ${harvest}`,
+  ].filter((x): x is string => !!x);
   return (
     <section id="usos" className="card item-card item-uses" aria-labelledby={titleId}>
-      <h2 id={titleId}>{t`Usos`}</h2>
+      <CardHead id={titleId} title={t`Usos`} tags={tags} />
       {d.usedIn.total > 0 && (
         <Source title={t`Usado em receitas`}>
-          <Table head={[t`Receita`, t`Faz`, t`Necessário`]} numeric={[2]}>
-            {d.usedIn.rows.map((r) => (
-              <tr key={r.recipe.id}>
-                <td>
-                  <RecordLink record={r.recipe} />
-                </td>
-                <td>
-                  {r.makes.map((m) => (
-                    <ItemLink key={m.id} item={m.item} id={m.id} />
-                  ))}
-                </td>
-                <td className="num">{r.needed || ''}</td>
-              </tr>
-            ))}
-          </Table>
+          {d.usedIn.rows.map((r) => (
+            <UseRecipeCard key={r.recipe.id} r={r} />
+          ))}
           <ShowingNote shown={d.usedIn.rows.length} total={d.usedIn.total} locale={locale} />
         </Source>
       )}

@@ -866,7 +866,6 @@ msgstr ""
 
 #: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
-#: src/screens/ItemScreen.tsx
 msgid "Faz"
 msgstr ""
 
@@ -1348,10 +1347,6 @@ msgstr ""
 msgid "não nasce no início"
 msgstr ""
 
-#: src/screens/ItemScreen.tsx
-msgid "Necessário"
-msgstr ""
-
 #: src/screens/QuestsMaps.tsx
 msgid "Necessário para aceitar"
 msgstr ""
@@ -1744,6 +1739,10 @@ msgstr ""
 msgid "service.proxy"
 msgstr ""
 
+#: src/screens/ItemScreen.tsx
+msgid "Produz"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.PROJECTILE_ESSENCE"
@@ -1851,7 +1850,6 @@ msgid "Recebido ao aceitar"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
-#: src/screens/ItemScreen.tsx
 msgid "Receita"
 msgstr ""
 
@@ -1876,6 +1874,10 @@ msgstr ""
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Receitas"
+msgstr ""
+
+#: src/screens/ItemScreen.tsx
+msgid "Receitas · {recipes}"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2240,6 +2242,10 @@ msgstr ""
 
 #: src/screens/EntityDetails.tsx
 msgid "Um destes é feito, pelas chances mostradas."
+msgstr ""
+
+#: src/screens/ItemScreen.tsx
+msgid "Usa ×{needed}"
 msgstr ""
 
 #: src/screens/ItemScreen.tsx

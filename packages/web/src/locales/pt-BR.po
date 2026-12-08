@@ -866,7 +866,6 @@ msgstr "Fala"
 
 #: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
-#: src/screens/ItemScreen.tsx
 msgid "Faz"
 msgstr "Faz"
 
@@ -1348,10 +1347,6 @@ msgstr "Não foi possível carregar os tipos de item. A lista continua abaixo."
 msgid "não nasce no início"
 msgstr "não nasce no início"
 
-#: src/screens/ItemScreen.tsx
-msgid "Necessário"
-msgstr "Necessário"
-
 #: src/screens/QuestsMaps.tsx
 msgid "Necessário para aceitar"
 msgstr "Necessário para aceitar"
@@ -1744,6 +1739,10 @@ msgstr "Principal"
 msgid "service.proxy"
 msgstr "Procurador"
 
+#: src/screens/ItemScreen.tsx
+msgid "Produz"
+msgstr "Produz"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.PROJECTILE_ESSENCE"
@@ -1851,7 +1850,6 @@ msgid "Recebido ao aceitar"
 msgstr "Recebido ao aceitar"
 
 #: src/screens/EntityLists.tsx
-#: src/screens/ItemScreen.tsx
 msgid "Receita"
 msgstr "Receita"
 
@@ -1877,6 +1875,10 @@ msgstr "Receita #{raw} não encontrada"
 #: src/screens/HomeScreen.tsx
 msgid "Receitas"
 msgstr "Receitas"
+
+#: src/screens/ItemScreen.tsx
+msgid "Receitas · {recipes}"
+msgstr "Receitas · {recipes}"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -2241,6 +2243,10 @@ msgstr "Um destes (sorteado)"
 #: src/screens/EntityDetails.tsx
 msgid "Um destes é feito, pelas chances mostradas."
 msgstr "Um destes é feito, pelas chances mostradas."
+
+#: src/screens/ItemScreen.tsx
+msgid "Usa ×{needed}"
+msgstr "Usa ×{needed}"
 
 #: src/screens/ItemScreen.tsx
 msgid "Usado em quests"
