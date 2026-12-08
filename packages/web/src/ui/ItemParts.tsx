@@ -34,7 +34,7 @@ function Rows({ rows }: { rows: [string, ReactNode][] }) {
 }
 
 /** Valor de uma stat como o tooltip do jogo (stats_html do PHP). */
-export function StatValue({ stat: s, locale }: { stat: Stats['stats'][number]; locale: Locale }) {
+function StatValue({ stat: s, locale }: { stat: Stats['stats'][number]; locale: Locale }) {
   const { i18n } = useLingui();
   const range = (lo: number, hi: number) => (lo === hi ? num(lo, locale) : `${num(lo, locale)}–${num(hi, locale)}`);
   switch (s.key) {

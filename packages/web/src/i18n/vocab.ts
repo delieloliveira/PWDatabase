@@ -33,14 +33,6 @@ const REQUIREMENTS: Record<string, MessageDescriptor> = {
 };
 
 /** Abreviações dos requisitos na faixa-resumo do item (o nome completo vai no title). */
-const REQUIREMENT_ABBRS: Record<string, MessageDescriptor> = {
-  strength: msg({ id: 'req.abbr.strength', message: 'For' }),
-  dexterity: msg({ id: 'req.abbr.dexterity', message: 'Des' }),
-  magic: msg({ id: 'req.abbr.magic', message: 'Mag' }),
-  vitality: msg({ id: 'req.abbr.vitality', message: 'Vit' }),
-  reputation: msg({ id: 'req.abbr.reputation', message: 'Rep' }),
-};
-
 const ADDON_GROUPS: Record<string, MessageDescriptor> = {
   drop: msg({ id: 'addonGroup.drop', message: 'Ao dropar' }),
   craft: msg({ id: 'addonGroup.craft', message: 'Ao criar' }),
@@ -77,7 +69,6 @@ const pick = (table: Record<string, MessageDescriptor>) => (i18n: I18n, key: str
 
 export const statLabel = pick(STATS);
 export const requirementLabel = pick(REQUIREMENTS);
-export const requirementAbbr = pick(REQUIREMENT_ABBRS);
 export const addonGroupLabel = pick(ADDON_GROUPS);
 export const questKindLabel = pick(QUEST_KINDS);
 export const relationLabel = pick(RELATIONS);

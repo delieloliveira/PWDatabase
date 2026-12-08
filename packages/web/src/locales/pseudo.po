@@ -657,11 +657,6 @@ msgstr ""
 msgid "Derrotar"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
-msgid "req.abbr.dexterity"
-msgstr ""
-
 #: src/screens/QuestsMaps.tsx
 msgid "Desbloqueia"
 msgstr ""
@@ -944,11 +939,6 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
-msgid "req.abbr.strength"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
 msgid "req.strength"
 msgstr ""
 
@@ -1172,11 +1162,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "element.wood"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
-msgid "req.abbr.magic"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1963,11 +1948,6 @@ msgstr ""
 msgid "relation.mine"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
-msgid "req.abbr.reputation"
-msgstr ""
-
 #: src/screens/QuestsMaps.tsx
 msgid "Reputação"
 msgstr ""
@@ -1981,7 +1961,6 @@ msgstr ""
 msgid "Requer"
 msgstr ""
 
-#: src/screens/ItemScreen.tsx
 #: src/ui/ItemParts.tsx
 msgid "Requisitos"
 msgstr ""
@@ -2023,10 +2002,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.equipundestroy"
-msgstr ""
-
-#: src/screens/ItemScreen.tsx
-msgid "Resumo do item"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2325,11 +2300,6 @@ msgstr ""
 
 #: src/screens/QuestsMaps.tsx
 msgid "Visão geral"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
-msgid "req.abbr.vitality"
 msgstr ""
 
 #. js-lingui-explicit-id

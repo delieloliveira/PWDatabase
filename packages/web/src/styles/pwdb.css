@@ -69,12 +69,8 @@ th[aria-sort] .sort-link { color: var(--color-accent); }
 /* na superfície do cartão a tag neutra usa o degrau 200 (o 100 é a própria superfície) */
 .item-card .tag-neutral, .item-hero .tag-neutral, .section-nav .tag-neutral { background: var(--color-neutral-200); }
 /* separadores pela sombra de cada célula (direita e abaixo); as da borda somem no overflow: certos em qualquer quebra */
-.item-summary { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); background: var(--color-bg); border-radius: 14px; overflow: hidden; }
-.item-summary > div { padding: 14px 18px; box-shadow: 1px 0 0 var(--color-neutral-200), 0 1px 0 var(--color-neutral-200); }
-.item-summary dt, .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-neutral-700); }
-.item-summary dd { margin: 4px 0 0; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.item-summary .unit, .kv .unit { font-size: 13px; font-weight: 400; color: var(--color-neutral-700); text-decoration: none; }
-.item-summary abbr { cursor: help; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-neutral-700); }
+.kv .unit { font-size: 13px; font-weight: 400; color: var(--color-neutral-700); text-decoration: none; }
 .hero-facts { margin: 0; display: flex; flex-wrap: wrap; gap: 14px 32px; }
 .used-by { display: flex; flex-direction: column; gap: 10px; }
 .used-by .class-chips { gap: 6px; }

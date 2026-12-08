@@ -7,14 +7,14 @@ import { ApiError, classesQuery, itemQuery, type ItemDetail } from '../api/clien
 import { formatChance, levelRange } from '../game/format';
 import { itemNameColor } from '../game/itemColors';
 import { listLabel } from '../i18n/domain';
-import { questKindLabel, requirementAbbr, requirementLabel, statLabel } from '../i18n/vocab';
+import { questKindLabel } from '../i18n/vocab';
 import { useVersion } from '../layout/useVersion';
 import { ClassChips } from '../ui/ClassChips';
 import { FieldsTable } from '../ui/FieldsTable';
 import { formatInteger } from '../ui/format';
 import { GameText } from '../ui/GameText';
 import { ItemIcon } from '../ui/ItemIcon';
-import { AddonsView, MatList, RefineView, SetView, StatsSections, StatValue } from '../ui/ItemParts';
+import { AddonsView, MatList, RefineView, SetView, StatsSections } from '../ui/ItemParts';
 import { ItemLink } from '../ui/ItemLink';
 import { ShowingNote } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
@@ -54,9 +54,6 @@ export function ItemScreen() {
 
 type Item = ItemDetail['item'];
 type ItemsSearch = { g?: string; l?: number; maj?: number; sub?: number };
-
-/** Stats que aparecem na faixa-resumo, por prioridade (as três primeiras que o item tem). */
-const SUMMARY_STATS = ['physicalAttack', 'magicAttack', 'attackRate', 'attackRange', 'physicalDefense', 'hp', 'mp', 'evasion'];
 
 function ItemView({ d }: { d: ItemDetail }) {
   const { i18n } = useLingui();
@@ -121,7 +118,7 @@ function Breadcrumb({ it, list }: { it: Item; list: string }) {
   );
 }
 
-/** Identidade do item: ícone, nome nas cores do jogo, tags, descrição, faixa-resumo e classes. */
+/** Identidade do item: ícone, nome nas cores do jogo, tags, descrição, fatos e classes. */
 function Hero({ d, list }: { d: ItemDetail; list: string }) {
   const { t } = useLingui();
   const { ds, locale } = useVersion();
@@ -154,69 +151,28 @@ function Hero({ d, list }: { d: ItemDetail; list: string }) {
         </div>
       </div>
       {it.descr && <GameText text={it.descr} label={t`Descrição`} />}
-      <Summary d={d} />
       <HeroFacts d={d} />
       {d.classes && <UsedBy classes={d.classes} />}
     </section>
   );
 }
 
-/** Faixa-resumo: as stats principais, os requisitos e o preço, em números grandes. */
-function Summary({ d }: { d: ItemDetail }) {
-  const { t, i18n } = useLingui();
-  const { locale } = useVersion();
-  const n = (v: number) => formatInteger(v, locale);
-  const cells: { label: string; value: ReactNode }[] = [];
-  const stats = d.stats?.stats ?? [];
-  for (const key of SUMMARY_STATS) {
-    const s = stats.find((x) => x.key === key);
-    if (s && cells.length < 3) cells.push({ label: statLabel(i18n, s.key), value: <StatValue stat={s} locale={locale} /> });
-  }
-  const reqs = d.stats?.requirements ?? [];
-  if (reqs.length)
-    cells.push({
-      label: t`Requisitos`,
-      value: reqs.map((r, i) => (
-        <span key={r.key}>
-          {i > 0 && ' · '}
-          {n(r.value)}{' '}
-          <abbr className="unit" title={requirementLabel(i18n, r.key)}>
-            {requirementAbbr(i18n, r.key)}
-          </abbr>
-        </span>
-      )),
-    });
-  if (d.item.price !== null)
-    cells.push({
-      label: t`Preço venda / compra`,
-      value: (
-        <>
-          {n(d.item.price)} <span className="unit">/ {n(d.item.shopPrice ?? 0)}</span>
-        </>
-      ),
-    });
-  if (cells.length === 0) return null;
-  return (
-    <div role="group" aria-label={t`Resumo do item`}>
-      <dl className="item-summary">
-        {cells.map((c) => (
-          <div key={c.label}>
-            <dt>{c.label}</dt>
-            <dd>{c.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-/** Conjunto e quests que o item inicia: só quando existem. */
+/** Preço, Conjunto e quests que o item inicia: só quando existem. */
 function HeroFacts({ d }: { d: ItemDetail }) {
   const { t } = useLingui();
   const { locale } = useVersion();
-  if (d.sets.length === 0 && d.startsQuests.total === 0) return null;
+  const n = (v: number) => formatInteger(v, locale);
+  if (d.item.price === null && d.sets.length === 0 && d.startsQuests.total === 0) return null;
   return (
     <dl className="hero-facts">
+      {d.item.price !== null && (
+        <div className="sheet-field">
+          <dt>{t`Preço venda / compra`}</dt>
+          <dd>
+            {n(d.item.price)} <span className="muted">/ {n(d.item.shopPrice ?? 0)}</span>
+          </dd>
+        </div>
+      )}
       {d.sets.length > 0 && (
         <div className="sheet-field">
           <dt>{t`Conjunto`}</dt>

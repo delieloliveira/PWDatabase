@@ -16,16 +16,13 @@ describe('herói do item (16082, arma com receitas)', () => {
     await waitFor(() => expect(document.title).toBe('★Embarcação Benevolente · PW Database'));
   });
 
-  test('faixa-resumo: stats principais, requisitos e preço', async () => {
+  test('sem faixa-resumo (stats e requisitos ficam só em Stats); o preço vai para os fatos do herói', async () => {
     renderAt('/pw155/itens/16082');
-    const summary = await screen.findByRole('group', { name: 'Resumo do item' });
-    const value = (label: string) => within(summary).getByText(label).nextSibling;
-    expect(value('Ataque físico')).toHaveTextContent('606–1.010');
-    expect(value('Taxa de ataque')).toHaveTextContent('1,00 ataques/s');
-    expect(value('Alcance')).toHaveTextContent('5');
-    expect(value('Requisitos')).toHaveTextContent('210 For · 93 Des');
-    expect(within(summary).getByTitle('Força')).toHaveTextContent('For');
-    expect(value('Preço venda / compra')).toHaveTextContent('70.800 / 141.600');
+    const hero = await screen.findByRole('region', { name: '★Embarcação Benevolente' });
+    expect(screen.queryByRole('group', { name: 'Resumo do item' })).toBeNull();
+    expect(within(hero).queryByText('Ataque físico')).toBeNull();
+    expect(within(hero).queryByText('Requisitos')).toBeNull();
+    expect(within(hero).getByText('Preço venda / compra').nextSibling).toHaveTextContent('70.800 / 141.600');
   });
 
   test('"Usado por · 8 de 12 classes": acesas e riscadas; o leitor de tela recebe só as que podem', async () => {
@@ -195,9 +192,7 @@ describe('Usos', () => {
     expect(screen.queryByRole('region', { name: 'Como conseguir' })).toBeNull();
     const nav = screen.getByRole('navigation', { name: 'Seções da página' });
     expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['Usos1', 'Dados brutos']);
-    const summary = screen.getByRole('group', { name: 'Resumo do item' });
-    expect(within(summary).queryByText('Ataque físico')).toBeNull();
-    expect(within(summary).getByText('Preço venda / compra')).toBeInTheDocument();
+    expect(screen.getByText('Preço venda / compra')).toBeInTheDocument();
     expect(screen.queryByText(/Usado por/)).toBeNull();
   });
 });

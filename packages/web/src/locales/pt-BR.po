@@ -657,11 +657,6 @@ msgstr "Deixado por"
 msgid "Derrotar"
 msgstr "Derrotar"
 
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
-msgid "req.abbr.dexterity"
-msgstr "Des"
-
 #: src/screens/QuestsMaps.tsx
 msgid "Desbloqueia"
 msgstr "Desbloqueia"
@@ -944,11 +939,6 @@ msgstr "Fogos de Artifício Especiais"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
-msgid "req.abbr.strength"
-msgstr "For"
-
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
 msgid "req.strength"
 msgstr "Força"
 
@@ -1173,11 +1163,6 @@ msgstr "Loja de NPC"
 #: src/i18n/vocab.ts
 msgid "element.wood"
 msgstr "Madeira"
-
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
-msgid "req.abbr.magic"
-msgstr "Mag"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -1963,11 +1948,6 @@ msgstr "Rende"
 msgid "relation.mine"
 msgstr "Rende"
 
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
-msgid "req.abbr.reputation"
-msgstr "Rep"
-
 #: src/screens/QuestsMaps.tsx
 msgid "Reputação"
 msgstr "Reputação"
@@ -1981,7 +1961,6 @@ msgstr "Reputação"
 msgid "Requer"
 msgstr "Requer"
 
-#: src/screens/ItemScreen.tsx
 #: src/ui/ItemParts.tsx
 msgid "Requisitos"
 msgstr "Requisitos"
@@ -2024,10 +2003,6 @@ msgstr "Respawn"
 #: src/i18n/vocab.ts
 msgid "service.equipundestroy"
 msgstr "Restaura vínculo"
-
-#: src/screens/ItemScreen.tsx
-msgid "Resumo do item"
-msgstr "Resumo do item"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -2326,11 +2301,6 @@ msgstr "Vincula equipamento"
 #: src/screens/QuestsMaps.tsx
 msgid "Visão geral"
 msgstr "Visão geral"
-
-#. js-lingui-explicit-id
-#: src/i18n/vocab.ts
-msgid "req.abbr.vitality"
-msgstr "Vit"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
