@@ -66,6 +66,11 @@ withDb('rota do detalhe do item', () => {
     expect(res.statusCode).toBe(200);
     expect(res.json().sets[0].set.name).toBe('Poeira Catastrófica');
   });
+  test('detalhe expõe grupo, tipo e subtipo (o schema não descarta)', async () => {
+    const item = (await app.inject('/pw155/items/16082')).json().item;
+    expect(item).toMatchObject({ group: 'weapons', major: 5, majorName: 'Acha', subName: 'Lança' });
+    expect(typeof item.sub).toBe('number');
+  });
   test('item inexistente → 404 item', async () =>
     expect((await app.inject('/pw155/items/99999999')).json()).toEqual({ code: 'NOT_FOUND', entity: 'item', id: '99999999' }));
   test('id não numérico → 400', async () => expect((await app.inject('/pw155/items/abc')).statusCode).toBe(400));

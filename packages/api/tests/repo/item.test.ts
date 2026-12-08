@@ -99,6 +99,14 @@ withDb('detalhe do item igual ao do PHP', () => {
     const ref = refs.find((r) => r.id === 15461)!;
     expect(d.questUses.rows.map((r) => r.quest.id)).toEqual(ref.usedInQuests.map((r) => r.ids[0]));
   });
+  test('grupo, tipo e subtipo com ids (para o caminho com links)', async () => {
+    const d = await itemDetail(repo, 16082);
+    expect(d.item.group).toBe('weapons');
+    expect(d.item.majorName).toBe('Acha');
+    expect(d.item.subName).toBe('Lança');
+    expect(d.item.major).toBe(5);
+    expect(typeof d.item.sub).toBe('number');
+  });
   test('item inexistente → NotFoundError', async () => {
     await expect(itemDetail(repo, 99999999)).rejects.toBeInstanceOf(NotFoundError);
   });

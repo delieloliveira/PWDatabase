@@ -68,7 +68,11 @@ const NpcWhere = z.object({ npc: RecordRefSchema, where: WhereSchema });
 export const ItemDetailSchema = z.object({
   item: ItemRefSchema.extend({
     list: z.object({ idx: int, name: z.string(), label: z.string() }),
+    /** Grupo do item (chave de /items?g=) e ids de tipo e subtipo, para o caminho com links. */
+    group: z.string().nullable(),
+    major: int.nullable(),
     majorName: z.string().nullable(),
+    sub: int.nullable(),
     subName: z.string().nullable(),
     reqLevel: int.nullable(),
     grade: int.nullable(),
