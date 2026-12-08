@@ -519,6 +519,10 @@ msgstr "coletar"
 msgid "Coletores ao mesmo tempo"
 msgstr "Coletores ao mesmo tempo"
 
+#: src/screens/EntityDetails.tsx
+msgid "Combate"
+msgstr "Combate"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.PET_FOOD_ESSENCE"
@@ -989,7 +993,6 @@ msgstr "Gravação"
 msgid "class.0"
 msgstr "Guerreiro"
 
-#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 msgid "Habilidade"
 msgstr "Habilidade"
@@ -1037,6 +1040,10 @@ msgstr "ID"
 #: src/screens/ItemScreen.tsx
 msgid "ID {itemId}"
 msgstr "ID {itemId}"
+
+#: src/screens/EntityDetails.tsx
+msgid "ID {monsterId}"
+msgstr "ID {monsterId}"
 
 #: src/screens/EntityDetails.tsx
 msgid "ID {recipeId}"
@@ -1160,6 +1167,7 @@ msgstr "Livro de Habilidade"
 msgid "group.books"
 msgstr "Livros de Habilidade e Tomos"
 
+#: src/screens/EntityDetails.tsx
 #: src/ui/Locations.tsx
 msgid "Localizações"
 msgstr "Localizações"
@@ -1261,6 +1269,7 @@ msgstr "Moedas"
 msgid "mstat.coins"
 msgstr "Moedas"
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Monstro"
@@ -1272,18 +1281,15 @@ msgid "list.MONSTER_ESSENCE"
 msgstr "Monstro"
 
 #: src/screens/EntityDetails.tsx
-msgid "Monstro · {typeName} · ID {monsterId}"
-msgstr "Monstro · {typeName} · ID {monsterId}"
-
-#: src/screens/EntityDetails.tsx
-msgid "Monstro · ID {monsterId}"
-msgstr "Monstro · ID {monsterId}"
+msgid "Monstro · {typeName}"
+msgstr "Monstro · {typeName}"
 
 #: src/screens/EntityDetails.tsx
 msgid "Monstro #{raw} não encontrado"
 msgstr "Monstro #{raw} não encontrado"
 
 #: src/layout/Shell.tsx
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 #: src/screens/QuestsMaps.tsx
@@ -1305,6 +1311,10 @@ msgstr "mostrar"
 #: src/ui/FieldsTable.tsx
 msgid "Mostrar"
 msgstr "Mostrar"
+
+#: src/screens/EntityDetails.tsx
+msgid "Movimento"
+msgstr "Movimento"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -1399,6 +1409,10 @@ msgstr "Nível {level}"
 #: src/screens/QuestsMaps.tsx
 msgid "Nível {lv}"
 msgstr "Nível {lv}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Nível {lvl}"
+msgstr "Nível {lvl}"
 
 #: src/screens/QuestsMaps.tsx
 msgid "nível {n}"
@@ -1511,6 +1525,7 @@ msgstr "ocultar"
 msgid "Ocultar"
 msgstr "Ocultar"
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Onde"
@@ -1784,10 +1799,6 @@ msgstr "Qualquer subtipo"
 msgid "Qualquer tipo"
 msgstr "Qualquer tipo"
 
-#: src/screens/EntityDetails.tsx
-msgid "Quando"
-msgstr "Quando"
-
 #: src/screens/QuestsMaps.tsx
 #: src/ui/Locations.tsx
 msgid "Quantidade"
@@ -1878,6 +1889,10 @@ msgstr "Receitas"
 #: src/screens/ItemScreen.tsx
 msgid "Receitas · {recipes}"
 msgstr "Receitas · {recipes}"
+
+#: src/screens/EntityDetails.tsx
+msgid "Recompensa"
+msgstr "Recompensa"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -2070,6 +2085,7 @@ msgstr "Soquetes"
 msgid "Sorteado {times} vezes por morte."
 msgstr "Sorteado {times} vezes por morte."
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Stats"
 msgstr "Stats"

@@ -2,7 +2,8 @@ import { useEffect, useId as useReactId, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from '@tanstack/react-router';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { plural } from '@lingui/core/macro';
+import { msg, plural } from '@lingui/core/macro';
+import type { MessageDescriptor } from '@lingui/core';
 import {
   ApiError,
   monsterQuery,
@@ -27,7 +28,7 @@ import { Panel, ShowingNote } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
 import { RecordLink } from '../ui/RecordLink';
 import { WhereText } from '../ui/WhereText';
-import { Breadcrumb, CardHead, SectionNav, Source, type Crumb } from '../ui/DetailLayout';
+import { Breadcrumb, CardHead, DetailHero, SectionNav, Source, type Crumb } from '../ui/DetailLayout';
 import { MatList } from '../ui/ItemParts';
 import { parseDetailId } from '../ui/detailId';
 
@@ -166,93 +167,221 @@ export function MonsterScreen() {
   return detailState(q, missing) ?? <MonsterView d={q.data!} />;
 }
 
+const MONSTER_GROUPS: { title: MessageDescriptor; keys: string[] }[] = [
+  { title: msg`Combate`, keys: ['hp', 'physicalAttack', 'magicAttack', 'physicalDefense', 'magicDefense', 'accuracy', 'evasion', 'hpRegen'] },
+  { title: msg`Movimento`, keys: ['attackRange', 'attackSpeed', 'speed'] },
+  { title: msg`Recompensa`, keys: ['exp', 'spirit', 'coins'] },
+];
+/** Na página, nível e comportamento são tags do herói, não linhas de stats. */
+const MONSTER_HERO_KEYS = ['level', 'behaviour'];
+
 function MonsterView({ d }: { d: MonsterDetail }) {
+  const { t } = useLingui();
+  const { params } = useVersion();
+  const m = d.monster;
+  const typeName = m.typeName;
+  const monsterId = m.id;
+  const level = d.stats.find((s) => s.key === 'level')?.value;
+  const behaviour = d.stats.find((s) => s.key === 'behaviour');
+  const facts: [string, ReactNode][] = [];
+  if (d.where.maps.length > 0) facts.push([t`Onde`, <WhereText where={d.where} />]);
+  if (d.links.petEgg) facts.push([t`Capturado como`, <ItemLink item={d.links.petEgg.item} id={d.links.petEgg.id} />]);
+  if (d.links.leavesResource)
+    facts.push([t`Deixa o recurso`, <><RecordLink record={d.links.leavesResource.resource} />{d.links.leavesResource.count > 1 && ` ×${d.links.leavesResource.count}`}</>]);
+  if (d.links.summons) facts.push([t`Invoca`, <><RecordLink record={d.links.summons.monster} />{d.links.summons.count > 1 && ` ×${d.links.summons.count}`}</>]);
+  if (d.links.usedByNpcs.length) facts.push([t`Usado por NPC`, d.links.usedByNpcs.map((n, i) => <span key={n.id}>{i > 0 && ', '}<RecordLink record={n} /></span>)]);
+  const crumbs: Crumb[] = [{ label: t`Monstros`, link: <Link to="/{-$lang}/$version/monstros" params={params}>{t`Monstros`}</Link> }];
+  if (typeName) crumbs.push({ label: typeName, link: null });
+  const statRows = d.stats.filter((s) => !MONSTER_HERO_KEYS.includes(s.key));
+  const hasStats = statRows.length > 0;
+  const drops = d.drops.rows.length;
+  return (
+    <div className="item-page">
+      <Breadcrumb steps={crumbs} />
+      <DetailHero
+        icon={<span className="entity-letter hero-letter" aria-hidden="true">{(m.name || '?').charAt(0)}</span>}
+        name={m.name || `#${m.id}`}
+        meta={
+          <>
+            <span>{typeName ? t`Monstro · ${typeName}` : t`Monstro`}</span>
+            <span aria-hidden="true">·</span>
+            {level ? <span className="tag tag-accent">{t`Nível ${level}`}</span> : null}
+            {behaviour && <span className="tag tag-neutral">{behaviour.aggressive ? t`Agressivo` : t`Passivo`}</span>}
+            <span className="tag tag-neutral">{t`ID ${monsterId}`}</span>
+          </>
+        }
+        facts={facts}
+        factsLabel={t`Ficha do monstro`}
+      />
+      <SectionNav
+        to="/{-$lang}/$version/monstros/$id"
+        id={m.id}
+        links={[
+          ...(hasStats ? [{ hash: 'stats', label: t`Stats` }] : []),
+          ...(drops > 0 ? [{ hash: 'drops', label: t`Drops`, count: drops }] : []),
+          ...(d.skills.length > 0 ? [{ hash: 'habilidades', label: t`Habilidades`, count: d.skills.length }] : []),
+          ...(d.quests.total > 0 ? [{ hash: 'quests', label: t`Quests`, count: d.quests.total }] : []),
+          ...(d.locations.total > 0 ? [{ hash: 'localizacoes', label: t`Localizações`, count: d.locations.total }] : []),
+          { hash: 'dados', label: t`Dados brutos` },
+        ]}
+      />
+      {(hasStats || drops > 0) && (
+        <div className="item-columns">
+          {hasStats && <MonsterStats rows={statRows} />}
+          {drops > 0 && <MonsterDrops drops={d.drops} />}
+        </div>
+      )}
+      {(d.skills.length > 0 || d.quests.total > 0) && (
+        <div className="item-columns">
+          {d.skills.length > 0 && <MonsterSkills skills={d.skills} />}
+          {d.quests.total > 0 && <QuestCards title={t`Quests`} id="quests" list={d.quests} />}
+        </div>
+      )}
+      <Locations data={d.locations} id="localizacoes" />
+      <FieldsTable fields={d.fields} id="dados" />
+    </div>
+  );
+}
+
+type MonsterStat = MonsterDetail['stats'][number];
+
+function MonsterStatValue({ s }: { s: MonsterStat }) {
   const { t, i18n } = useLingui();
   const { locale } = useVersion();
   const num = (v: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: Number.isInteger(v) ? 0 : 1 }).format(v);
   const dec = (v: number, max: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: max }).format(v);
-  const value = (s: MonsterDetail['stats'][number]): ReactNode => {
-    switch (s.key) {
-      case 'level':
-        return s.value;
-      case 'coins':
-        return `${num(s.value ?? 0)}${s.variance ? ` ± ${num(s.variance)}` : ''}`;
-      case 'physicalAttack':
-      case 'magicAttack':
-        return `${num(s.min ?? 0)} – ${num(s.max ?? 0)}`;
-      case 'magicDefense':
-        return s.elements?.map((e) => `${monsterStatLabel(i18n, e.element)} ${num(e.value)}`).join(' · ');
-      case 'attackRange':
-        return `${dec(s.value ?? 0, 1)} m`;
-      case 'attackSpeed':
-        return `${dec(s.value ?? 0, 2)} s`;
-      case 'speed': {
-        const walk = dec(s.walk ?? 0, 1);
-        const run = dec(s.run ?? 0, 1);
-        return t`andando ${walk} · correndo ${run} m/s`;
-      }
-      case 'behaviour':
-        return s.aggressive ? t`Agressivo` : t`Passivo`;
-      default:
-        return num(s.value ?? 0);
+  switch (s.key) {
+    case 'coins':
+      return <>{`${num(s.value ?? 0)}${s.variance ? ` ± ${num(s.variance)}` : ''}`}</>;
+    case 'physicalAttack':
+    case 'magicAttack':
+      return <>{`${num(s.min ?? 0)} – ${num(s.max ?? 0)}`}</>;
+    case 'magicDefense':
+      return (
+        <span className="stat-lines">
+          {s.elements?.map((e) => (
+            <span key={e.element}>
+              {monsterStatLabel(i18n, e.element)} {num(e.value)}
+            </span>
+          ))}
+        </span>
+      );
+    case 'attackRange':
+      return <>{`${dec(s.value ?? 0, 1)} m`}</>;
+    case 'attackSpeed':
+      return <>{`${dec(s.value ?? 0, 2)} s`}</>;
+    case 'speed': {
+      const walk = dec(s.walk ?? 0, 1);
+      const run = dec(s.run ?? 0, 1);
+      return <>{t`andando ${walk} · correndo ${run} m/s`}</>;
     }
-  };
-  const sheet: [string, ReactNode][] = d.stats.map((s) => [monsterStatLabel(i18n, s.key), value(s)]);
-  if (d.links.petEgg) sheet.push([t`Capturado como`, <ItemLink item={d.links.petEgg.item} id={d.links.petEgg.id} />]);
-  if (d.links.leavesResource)
-    sheet.push([t`Deixa o recurso`, <><RecordLink record={d.links.leavesResource.resource} />{d.links.leavesResource.count > 1 && ` ×${d.links.leavesResource.count}`}</>]);
-  if (d.links.summons) sheet.push([t`Invoca`, <><RecordLink record={d.links.summons.monster} />{d.links.summons.count > 1 && ` ×${d.links.summons.count}`}</>]);
-  if (d.links.usedByNpcs.length) sheet.push([t`Usado por NPC`, d.links.usedByNpcs.map((n, i) => <span key={n.id}>{i > 0 && ', '}<RecordLink record={n} /></span>)]);
-  const typeName = d.monster.typeName;
-  const monsterId = d.monster.id;
+    default:
+      return <>{num(s.value ?? 0)}</>;
+  }
+}
+
+function MonsterStats({ rows }: { rows: MonsterStat[] }) {
+  const { t, i18n } = useLingui();
+  const titleId = useReactId();
+  const known = MONSTER_GROUPS.flatMap((g) => g.keys);
+  const groups = MONSTER_GROUPS.map((g, i) => ({
+    title: i18n._(g.title),
+    // stats sem grupo conhecido entram em Combate
+    rows: rows.filter((s) => g.keys.includes(s.key) || (i === 0 && !known.includes(s.key))),
+  })).filter((g) => g.rows.length > 0);
   return (
-    <>
-      <Head
-        letter={(d.monster.name || '?').charAt(0)}
-        name={d.monster.name || `#${d.monster.id}`}
-        path={typeName ? t`Monstro · ${typeName} · ID ${monsterId}` : t`Monstro · ID ${monsterId}`}
-        where={d.where}
-        sheet={sheet}
-        sheetLabel={t`Ficha do monstro`}
-      />
-      {d.drops.rows.length > 0 && (
-        <Panel title={t`Drops`} count={formatInteger(d.drops.rows.length, locale)}>
-          {(d.drops.dropTimes > 1 || d.drops.perRoll.length > 0) && <DropNote drops={d.drops} />}
-          <ChanceList rows={d.drops.rows.map((r) => ({ key: r.id, node: <ItemLink item={r.item} id={r.id} />, prob: r.prob }))} />
-        </Panel>
-      )}
-      {d.skills.length > 0 && (
-        <Panel title={t`Habilidades`} count={formatInteger(d.skills.length, locale)}>
-          <div className="table-card">
-            <table className="table compact">
-              <thead>
-                <tr>
-                  <th>{t`Habilidade`}</th>
-                  <th className="num">{t`Nível`}</th>
-                  <th>{t`Quando`}</th>
+    <section id="stats" className="card item-card item-stats" aria-labelledby={titleId}>
+      <h2 id={titleId}>{t`Stats`}</h2>
+      {groups.map((g) => (
+        <div key={g.title} className="stats-block">
+          <h3>{g.title}</h3>
+          <table className="kv">
+            <tbody>
+              {g.rows.map((s) => (
+                <tr key={s.key}>
+                  <th scope="row" className="muted">
+                    {monsterStatLabel(i18n, s.key)}
+                  </th>
+                  <td>
+                    <MonsterStatValue s={s} />
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {d.skills.map((s, i) => (
-                  <tr key={i}>
-                    <td>
-                      {s.name ?? `#${s.id}`} <span className="muted">#{s.id}</span>
-                    </td>
-                    <td className="num">{s.level ?? ''}</td>
-                    <td className="muted">
-                      <SkillWhen skill={s} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-      )}
-      <Quests title={t`Quests`} list={d.quests} />
-      <Locations data={d.locations} />
-      <FieldsTable fields={d.fields} />
-    </>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function MonsterDrops({ drops }: { drops: MonsterDetail['drops'] }) {
+  const { t } = useLingui();
+  const { locale } = useVersion();
+  const titleId = useReactId();
+  return (
+    <section id="drops" className="card item-card monster-drops" aria-labelledby={titleId}>
+      <CardHead id={titleId} title={t`Drops`} tags={[]} />
+      {(drops.dropTimes > 1 || drops.perRoll.length > 0) && <DropNote drops={drops} />}
+      <MatList
+        label={t`Itens`}
+        items={drops.rows.map((r) => ({ ...r, extra: <span className="tag tag-accent">{formatChance(r.prob, locale)}</span> }))}
+      />
+    </section>
+  );
+}
+
+function MonsterSkills({ skills }: { skills: MonsterDetail['skills'] }) {
+  const { t } = useLingui();
+  const titleId = useReactId();
+  return (
+    <section id="habilidades" className="card item-card card-half" aria-labelledby={titleId}>
+      <CardHead id={titleId} title={t`Habilidades`} tags={[]} />
+      <ul className="quest-cards" aria-label={t`Habilidades`}>
+        {skills.map((s, i) => {
+          const lvl = s.level;
+          return (
+            <li key={i}>
+              <span className="quest-card-name">
+                {s.name ?? `#${s.id}`} <span className="muted">#{s.id}</span>
+              </span>
+              <span className="quest-card-meta">
+                {lvl ? <span className="muted">{t`Nível ${lvl}`}</span> : null}
+                <span className="muted">
+                  <SkillWhen skill={s} />
+                </span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/** Quests em cartões (nome e faixa de nível). */
+function QuestCards({ title, id, list }: { title: string; id: string; list: QuestList }) {
+  const { t } = useLingui();
+  const { locale } = useVersion();
+  const titleId = useReactId();
+  return (
+    <section id={id} className="card item-card card-half" aria-labelledby={titleId}>
+      <CardHead id={titleId} title={title} tags={[]} />
+      <ul className="quest-cards" aria-label={t`Quests`}>
+        {list.rows.map((q) => {
+          const lvl = levelRange(q.lvlMin, q.lvlMax);
+          return (
+            <li key={q.id}>
+              <span className="quest-card-name">
+                <QuestLink quest={q} id={q.id} />
+              </span>
+              <span className="quest-card-meta">{lvl && <span className="muted">{t`Nível ${lvl}`}</span>}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <ShowingNote shown={list.rows.length} total={list.total} locale={locale} />
+    </section>
   );
 }
 
@@ -446,7 +575,7 @@ export function RecipeScreen() {
 
 function RecipeView({ d }: { d: RecipeDetail }) {
   const { t } = useLingui();
-  const { locale, params } = useVersion();
+  const { locale, params, ds } = useVersion();
   const s = d.stats;
   const n = (v: number) => formatInteger(v, locale);
   const r = d.recipe;
@@ -469,7 +598,6 @@ function RecipeView({ d }: { d: RecipeDetail }) {
   const level = s.recipeLevel;
   const recipeId = r.id;
   const name = r.name || `#${r.id}`;
-  const titleId = useReactId();
   const path = [r.majorName, r.subName].filter(Boolean).join(' › ');
   const crumbs: Crumb[] = [{ label: t`Receitas`, link: <Link to="/{-$lang}/$version/receitas" params={params}>{t`Receitas`}</Link> }];
   if (r.majorName)
@@ -486,30 +614,20 @@ function RecipeView({ d }: { d: RecipeDetail }) {
   return (
     <div className="item-page">
       <Breadcrumb steps={crumbs} />
-      <section className="card item-hero" aria-labelledby={titleId}>
-        <div className="hero-id">
-          <RecipeIcon icon={r.icon} />
-          <div className="hero-title">
-            <h1 id={titleId}>{name}</h1>
-            <div className="hero-meta">
-              <span>{path ? t`Receita · ${path}` : t`Receita`}</span>
-              <span aria-hidden="true">·</span>
-              {level ? <span className="tag tag-accent">{t`Nível ${level}`}</span> : null}
-              <span className="tag tag-neutral">{t`ID ${recipeId}`}</span>
-            </div>
-          </div>
-        </div>
-        {facts.length > 0 && (
-          <dl className="hero-facts" aria-label={t`Ficha da receita`}>
-            {facts.map(([k, v]) => (
-              <div key={k} className="sheet-field">
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </section>
+      <DetailHero
+        icon={<ItemIcon dataset={ds} icon={r.icon} alt="" size={64} />}
+        name={name}
+        meta={
+          <>
+            <span>{path ? t`Receita · ${path}` : t`Receita`}</span>
+            <span aria-hidden="true">·</span>
+            {level ? <span className="tag tag-accent">{t`Nível ${level}`}</span> : null}
+            <span className="tag tag-neutral">{t`ID ${recipeId}`}</span>
+          </>
+        }
+        facts={facts}
+        factsLabel={t`Ficha da receita`}
+      />
       <SectionNav
         to="/{-$lang}/$version/receitas/$id"
         id={r.id}
@@ -528,15 +646,6 @@ function RecipeView({ d }: { d: RecipeDetail }) {
       )}
       {(d.npcs.total > 0 || d.services.length > 0) && <RecipeMadeAt d={d} />}
       <FieldsTable fields={d.fields} id="dados" />
-    </div>
-  );
-}
-
-function RecipeIcon({ icon }: { icon: number }) {
-  const { ds } = useVersion();
-  return (
-    <div className="hero-icon">
-      <ItemIcon dataset={ds} icon={icon} alt="" size={64} />
     </div>
   );
 }

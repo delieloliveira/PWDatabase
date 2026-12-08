@@ -33,7 +33,7 @@ export function Breadcrumb({ steps }: { steps: Crumb[] }) {
 }
 
 export type SectionLink = { hash: string; label: string; count?: number };
-type DetailPath = '/{-$lang}/$version/itens/$id' | '/{-$lang}/$version/receitas/$id';
+type DetailPath = '/{-$lang}/$version/itens/$id' | '/{-$lang}/$version/receitas/$id' | '/{-$lang}/$version/monstros/$id';
 
 /** Atalhos para as seções da página; "Dados brutos" (#dados) fica recolhido, e o atalho também abre. */
 export function SectionNav({ to, id, links }: { to: DetailPath; id: number; links: SectionLink[] }) {
@@ -77,6 +77,40 @@ export function Source({ title, children }: { title: string; children: ReactNode
     <section className="item-source" aria-labelledby={id}>
       <h3 id={id}>{title}</h3>
       {children}
+    </section>
+  );
+}
+
+/** Herói de uma página de detalhe: ícone (ou letra), nome, meta com tags e os fatos (dl). */
+export function DetailHero({ icon, name, meta, facts, factsLabel, children }: {
+  icon: ReactNode;
+  name: string;
+  meta: ReactNode;
+  facts: [string, ReactNode][];
+  factsLabel: string;
+  children?: ReactNode;
+}) {
+  const titleId = useId();
+  return (
+    <section className="card item-hero" aria-labelledby={titleId}>
+      <div className="hero-id">
+        <div className="hero-icon">{icon}</div>
+        <div className="hero-title">
+          <h1 id={titleId}>{name}</h1>
+          <div className="hero-meta">{meta}</div>
+        </div>
+      </div>
+      {children}
+      {facts.length > 0 && (
+        <dl className="hero-facts" aria-label={factsLabel}>
+          {facts.map(([k, v]) => (
+            <div key={k} className="sheet-field">
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </section>
   );
 }

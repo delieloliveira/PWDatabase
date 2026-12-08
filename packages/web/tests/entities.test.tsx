@@ -41,8 +41,7 @@ describe('detalhes', () => {
   test('monstro: ficha, drops, skills por HP e localizações', async () => {
     renderAt('/pw155/monstros/986');
     expect(await screen.findByRole('heading', { level: 1, name: 'Espadachim Minotauro' })).toBeInTheDocument();
-    const sheet = screen.getByRole('group', { name: 'Ficha do monstro' });
-    expect(within(sheet).getByText('Nível').nextSibling).toHaveTextContent('47');
+    expect(screen.getByRole('region', { name: 'Espadachim Minotauro' })).toHaveTextContent('Nível 47');
     expect(screen.getByRole('region', { name: /Drops/ })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: /Habilidades/ })).toHaveTextContent('abaixo de 50% do HP');
     const loc = screen.getByRole('region', { name: /Localizações/ });

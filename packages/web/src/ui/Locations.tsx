@@ -10,13 +10,13 @@ import { Panel } from './Panel';
 type Row = Data['maps'][number]['rows'][number];
 
 /** "Localizações": por mapa, o minimapa e a tabela (posição, quantidade, respawn, nota). */
-export function Locations({ data }: { data: Data }) {
+export function Locations({ data, id }: { data: Data; id?: string }) {
   const { t } = useLingui();
   const { params, ds, locale } = useVersion();
   if (data.total === 0) {
     if (!data.anyMap) return null;
     return (
-      <Panel title={t`Localizações`}>
+      <Panel title={t`Localizações`} id={id}>
         <p className="muted">
           <Trans>Não está em nenhum mapa do npcgen.data (pode ser invocado, de script ou não usado).</Trans>
         </p>
@@ -44,6 +44,7 @@ export function Locations({ data }: { data: Data }) {
   };
   return (
     <Panel
+      id={id}
       title={t`Localizações`}
       count={t`${plural(total, { one: '# ponto', other: '# pontos' })} em ${plural(maps, { one: '# mapa', other: '# mapas' })}`}
     >
