@@ -1,11 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { Trans } from '@lingui/react/macro';
+import { useEffect } from 'react';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { datasetsQuery } from '../api/client';
 import { defaultVersion } from '../datasets/resolveDataset';
 
 export function NotFoundScreen() {
   const datasets = useQuery(datasetsQuery);
+  const { t } = useLingui();
+  useEffect(() => {
+    document.title = t`Página não encontrada · PW Database`;
+  }, [t]);
   return (
     <div className="card">
       <h1>

@@ -20,20 +20,21 @@ import { Panel, ShowingNote } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
 import { RecordLink } from '../ui/RecordLink';
 import { WhereText } from '../ui/WhereText';
+import { parseDetailId } from '../ui/detailId';
 
 /** Detalhe do Item (site/pages/item.php): cabeçalho tipo tooltip, abas e painéis. */
 export function ItemScreen() {
   const { id } = useParams({ from: '/{-$lang}/$version/itens/$id' });
   const { ds } = useVersion();
-  const itemId = Number(id);
-  const q = useQuery({ ...itemQuery(ds, itemId), enabled: Number.isInteger(itemId) });
+  const itemId = parseDetailId(id);
+  const q = useQuery({ ...itemQuery(ds, itemId ?? 0), enabled: itemId !== null });
   const title = q.data?.item.name;
   const { t } = useLingui();
   useEffect(() => {
     if (title) document.title = t`${title} · PW Database`;
   }, [title, t]);
 
-  if (!Number.isInteger(itemId) || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND')) {
+  if (itemId === null || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND')) {
     return (
       <h1>
         <Trans>Item #{id} não encontrado</Trans>

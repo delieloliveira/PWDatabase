@@ -1102,7 +1102,7 @@ msgid "Monstro · ID {monsterId}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
-msgid "Monstro #{id} não encontrado"
+msgid "Monstro #{raw} não encontrado"
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -1277,7 +1277,7 @@ msgid "NPC · ID {npcId}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
-msgid "NPC #{id} não encontrado"
+msgid "NPC #{raw} não encontrado"
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -1346,6 +1346,10 @@ msgstr ""
 
 #: src/screens/NotFoundScreen.tsx
 msgid "Página não encontrada"
+msgstr ""
+
+#: src/screens/NotFoundScreen.tsx
+msgid "Página não encontrada · PW Database"
 msgstr ""
 
 #: src/ui/Pager.tsx
@@ -1523,15 +1527,15 @@ msgid "Quest · ID {qid}"
 msgstr ""
 
 #: src/screens/QuestsMaps.tsx
-msgid "Quest #{id}"
-msgstr ""
-
-#: src/screens/QuestsMaps.tsx
-msgid "Quest #{id} não encontrada"
-msgstr ""
-
-#: src/screens/QuestsMaps.tsx
 msgid "Quest #{qid}"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Quest #{raw}"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Quest #{raw} não encontrada"
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -1575,7 +1579,7 @@ msgid "Receita · ID {recipeId}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
-msgid "Receita #{id} não encontrada"
+msgid "Receita #{raw} não encontrada"
 msgstr ""
 
 #: src/layout/Shell.tsx
@@ -1620,7 +1624,7 @@ msgid "Recurso · ID {resourceId}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
-msgid "Recurso #{id} não encontrado"
+msgid "Recurso #{raw} não encontrado"
 msgstr ""
 
 #: src/layout/Shell.tsx

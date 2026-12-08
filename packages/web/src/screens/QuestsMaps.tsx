@@ -17,6 +17,7 @@ import { QuestLink } from '../ui/QuestLink';
 import { RecordLink } from '../ui/RecordLink';
 import { SortHeader } from '../ui/SortHeader';
 import { WhereText } from '../ui/WhereText';
+import { parseDetailId } from '../ui/detailId';
 
 const QUEST_BANDS = ['1-9', '10-19', '20-29', '30-39', '40-49', '50-59', '60-69', '70-79', '80-89', '90-99', '100-105', '106-150'];
 
@@ -134,12 +135,14 @@ const hms = (s: number) => [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s
 
 export function QuestScreen() {
   const { t } = useLingui();
-  const id = Number(useParams({ from: '/{-$lang}/$version/quests/$id' }).id);
+  const raw = useParams({ from: '/{-$lang}/$version/quests/$id' }).id;
+  const id = parseDetailId(raw);
   const { ds } = useVersion();
-  const q = useQuery({ ...questQuery(ds, id), enabled: Number.isInteger(id) && id >= 0 });
+  const q = useQuery({ ...questQuery(ds, id ?? 0), enabled: id !== null });
   const d = q.data;
-  useTitle(d ? d.quest.plainName || t`Quest #${id}` : undefined);
-  if (!Number.isInteger(id) || id < 0 || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND')) return <h1>{t`Quest #${id} não encontrada`}</h1>;
+  const missing = id === null || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND');
+  useTitle(d ? d.quest.plainName || t`Quest #${raw}` : missing ? t`Quest #${raw} não encontrada` : undefined);
+  if (missing) return <h1>{t`Quest #${raw} não encontrada`}</h1>;
   if (q.isError) return <LoadError />;
   if (!d) return <p className="muted" aria-busy="true" />;
   return <QuestView d={d} />;

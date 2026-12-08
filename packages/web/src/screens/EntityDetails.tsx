@@ -27,12 +27,13 @@ import { Panel } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
 import { RecordLink } from '../ui/RecordLink';
 import { WhereText } from '../ui/WhereText';
+import { parseDetailId } from '../ui/detailId';
 
 type QuestList = MonsterDetail['quests'];
 
 /** Estados comuns de uma página de detalhe: não encontrado, erro, carregando; null quando há dados. */
 function detailState(q: { data: unknown; error: unknown; isError: boolean }, notFound: string): ReactNode {
-  if (q.error instanceof ApiError && q.error.code === 'NOT_FOUND') return <h1>{notFound}</h1>;
+  if (q.error instanceof ApiError && q.error.code === 'NOT_FOUND') return <NotFound title={notFound} />;
   if (q.isError) {
     return (
       <p className="notice-card" role="alert">
@@ -42,6 +43,11 @@ function detailState(q: { data: unknown; error: unknown; isError: boolean }, not
   }
   if (!q.data) return <p className="muted" aria-busy="true" />;
   return null;
+}
+
+function NotFound({ title }: { title: string }) {
+  useTitle(title);
+  return <h1>{title}</h1>;
 }
 
 function useTitle(title: string | undefined) {
@@ -139,16 +145,20 @@ function ChanceList({ rows }: { rows: { key: string | number; node: ReactNode; p
   );
 }
 
-const useId = (route: '/{-$lang}/$version/monstros/$id' | '/{-$lang}/$version/npcs/$id' | '/{-$lang}/$version/recursos/$id' | '/{-$lang}/$version/receitas/$id') =>
-  Number(useParams({ from: route }).id);
+const useId = (route: '/{-$lang}/$version/monstros/$id' | '/{-$lang}/$version/npcs/$id' | '/{-$lang}/$version/recursos/$id' | '/{-$lang}/$version/receitas/$id') => {
+  const raw = useParams({ from: route }).id;
+  return { raw, id: parseDetailId(raw) };
+};
 
 export function MonsterScreen() {
-  const id = useId('/{-$lang}/$version/monstros/$id');
+  const { raw, id } = useId('/{-$lang}/$version/monstros/$id');
   const { ds } = useVersion();
-  const q = useQuery({ ...monsterQuery(ds, id), enabled: Number.isInteger(id) });
+  const q = useQuery({ ...monsterQuery(ds, id ?? 0), enabled: id !== null });
   const { t } = useLingui();
   useTitle(q.data?.monster.name);
-  return detailState(q, t`Monstro #${id} não encontrado`) ?? <MonsterView d={q.data!} />;
+  const missing = t`Monstro #${raw} não encontrado`;
+  if (id === null) return <NotFound title={missing} />;
+  return detailState(q, missing) ?? <MonsterView d={q.data!} />;
 }
 
 function MonsterView({ d }: { d: MonsterDetail }) {
@@ -264,12 +274,14 @@ function SkillWhen({ skill }: { skill: MonsterDetail['skills'][number] }) {
 }
 
 export function NpcScreen() {
-  const id = useId('/{-$lang}/$version/npcs/$id');
+  const { raw, id } = useId('/{-$lang}/$version/npcs/$id');
   const { ds } = useVersion();
-  const q = useQuery({ ...npcQuery(ds, id), enabled: Number.isInteger(id) });
+  const q = useQuery({ ...npcQuery(ds, id ?? 0), enabled: id !== null });
   const { t } = useLingui();
   useTitle(q.data?.npc.name);
-  return detailState(q, t`NPC #${id} não encontrado`) ?? <NpcView d={q.data!} />;
+  const missing = t`NPC #${raw} não encontrado`;
+  if (id === null) return <NotFound title={missing} />;
+  return detailState(q, missing) ?? <NpcView d={q.data!} />;
 }
 
 function NpcView({ d }: { d: NpcDetail }) {
@@ -339,12 +351,14 @@ function PageN({ n }: { n: number }) {
 }
 
 export function ResourceScreen() {
-  const id = useId('/{-$lang}/$version/recursos/$id');
+  const { raw, id } = useId('/{-$lang}/$version/recursos/$id');
   const { ds } = useVersion();
-  const q = useQuery({ ...resourceQuery(ds, id), enabled: Number.isInteger(id) });
+  const q = useQuery({ ...resourceQuery(ds, id ?? 0), enabled: id !== null });
   const { t } = useLingui();
   useTitle(q.data?.resource.name);
-  return detailState(q, t`Recurso #${id} não encontrado`) ?? <ResourceView d={q.data!} />;
+  const missing = t`Recurso #${raw} não encontrado`;
+  if (id === null) return <NotFound title={missing} />;
+  return detailState(q, missing) ?? <ResourceView d={q.data!} />;
 }
 
 function ResourceView({ d }: { d: ResourceDetail }) {
@@ -415,12 +429,14 @@ function ResourceView({ d }: { d: ResourceDetail }) {
 }
 
 export function RecipeScreen() {
-  const id = useId('/{-$lang}/$version/receitas/$id');
+  const { raw, id } = useId('/{-$lang}/$version/receitas/$id');
   const { ds } = useVersion();
-  const q = useQuery({ ...recipeQuery(ds, id), enabled: Number.isInteger(id) });
+  const q = useQuery({ ...recipeQuery(ds, id ?? 0), enabled: id !== null });
   const { t } = useLingui();
   useTitle(q.data?.recipe.name);
-  return detailState(q, t`Receita #${id} não encontrada`) ?? <RecipeView d={q.data!} />;
+  const missing = t`Receita #${raw} não encontrada`;
+  if (id === null) return <NotFound title={missing} />;
+  return detailState(q, missing) ?? <RecipeView d={q.data!} />;
 }
 
 function RecipeView({ d }: { d: RecipeDetail }) {

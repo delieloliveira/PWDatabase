@@ -12,6 +12,7 @@ import { formatInteger } from '../ui/format';
 import { AddonsView, SetView } from '../ui/ItemParts';
 import { ItemLink } from '../ui/ItemLink';
 import { Panel } from '../ui/Panel';
+import { parseDetailId } from '../ui/detailId';
 
 const ROUTE = {
   item: '/{-$lang}/$version/itens/$id',
@@ -27,7 +28,10 @@ export function RecordScreen() {
   const { list, id } = useParams({ from: '/{-$lang}/$version/registros/$list/$id' });
   const { params, ds, locale } = useVersion();
   const navigate = useNavigate();
-  const q = useQuery(recordQuery(ds, Number(list), Number(id)));
+  const listId = parseDetailId(list);
+  const recId = parseDetailId(id);
+  const valid = listId !== null && recId !== null;
+  const q = useQuery({ ...recordQuery(ds, listId ?? 0, recId ?? 0), enabled: valid });
   const data = q.data;
   const redirect = data && 'redirect' in data ? data.redirect : null;
   const page = data && !('redirect' in data) ? data : null;
@@ -40,7 +44,7 @@ export function RecordScreen() {
     if (title) document.title = t`${title} · PW Database`;
   }, [title, t]);
 
-  if (q.error instanceof ApiError && q.error.code === 'NOT_FOUND') {
+  if (!valid || (q.error instanceof ApiError && q.error.code === 'NOT_FOUND')) {
     return (
       <h1>
         <Trans>Registro não encontrado</Trans>

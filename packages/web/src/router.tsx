@@ -15,6 +15,7 @@ import { MonsterScreen, NpcScreen, RecipeScreen, ResourceScreen } from './screen
 import { MapScreen, MapsScreen, QuestScreen, QuestsScreen } from './screens/QuestsMaps';
 import { ErrorScreen, NoDatasetsScreen } from './screens/ErrorScreen';
 import { NotFoundScreen } from './screens/NotFoundScreen';
+import { legacyTarget } from './legacy';
 
 export interface RouterContext {
   queryClient: QueryClient;
@@ -26,10 +27,28 @@ const rootRoute = createRootRouteWithContext<RouterContext>()({
   errorComponent: ErrorScreen,
 });
 
+/** Link do site PHP (`index.php?ds=…&p=…`): vai para a rota nova equivalente, em pt-BR. */
+async function legacyRedirect(context: RouterContext, search: Record<string, unknown>): Promise<never> {
+  const datasets = await context.queryClient.ensureQueryData(datasetsQuery);
+  const target = legacyTarget(search, datasets);
+  const qs = new URLSearchParams(target.search).toString();
+  throw redirect({ href: target.path + (qs ? `?${qs}` : ''), replace: true });
+}
+
+const legacyRoutes = ['index.php', 'pwdb', 'pwdb/index.php'].map((path) =>
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path,
+    beforeLoad: ({ context, location }) => legacyRedirect(context, location.search as Record<string, unknown>),
+  })
+);
+
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  beforeLoad: async ({ context }) => {
+  beforeLoad: async ({ context, location }) => {
+    const search = location.search as Record<string, unknown>;
+    if (search.p !== undefined || search.ds !== undefined) await legacyRedirect(context, search);
     const datasets = await context.queryClient.ensureQueryData(datasetsQuery);
     // Sem nenhum Data set não há para onde ir: a tela avisa (redirecionar para '' voltaria para cá).
     if (datasets.length === 0) return;
@@ -44,13 +63,15 @@ export const versionRoute = createRoute({
   path: '{-$lang}/$version',
   beforeLoad: async ({ context, params, location }) => {
     const locale = localeFromParam(params.lang);
+    const datasets = await context.queryClient.ensureQueryData(datasetsQuery);
     if (locale === null) {
-      // Idioma indisponível: o mesmo caminho sem o prefixo (pt-BR).
+      // "/pw155/foo": o "prefixo" é uma Versão e "foo" uma seção que não existe → não encontrado
+      if (datasets.some((d) => d.version === params.lang)) throw notFound({ routeId: rootRoute.id });
+      // Idioma indisponível: o mesmo caminho sem o prefixo (pt-BR), com a busca e o #hash.
       const rest = location.pathname.replace(/^\/[^/]+/, '') || '/';
-      throw redirect({ href: rest + location.searchStr, replace: true });
+      throw redirect({ href: rest + location.searchStr + (location.hash ? `#${location.hash}` : ''), replace: true });
     }
     await activateLocale(locale);
-    const datasets = await context.queryClient.ensureQueryData(datasetsQuery);
     const resolved = resolveDataset(datasets, params.version, locale);
     if (!resolved) throw notFound({ routeId: rootRoute.id });
     return { locale, dataset: resolved.dataset, contentFallback: resolved.contentFallback };
@@ -61,7 +82,7 @@ export const versionRoute = createRoute({
 const homeRoute = createRoute({ getParentRoute: () => versionRoute, path: '/', component: HomeScreen });
 
 
-// Páginas de detalhe que chegam nas fases 4 e 5: por enquanto "Em construção".
+// Páginas de detalhe.
 const detailRoutes = [
   createRoute({ getParentRoute: () => versionRoute, path: 'monstros/$id', component: MonsterScreen }),
   createRoute({ getParentRoute: () => versionRoute, path: 'npcs/$id', component: NpcScreen }),
@@ -140,5 +161,6 @@ const searchRoute = createRoute({
 
 export const routeTree = rootRoute.addChildren([
   indexRoute,
+  ...legacyRoutes,
   versionRoute.addChildren([homeRoute, itemsRoute, itemRoute, recordRoute, ...entityRoutes, ...detailRoutes, searchRoute]),
 ]);

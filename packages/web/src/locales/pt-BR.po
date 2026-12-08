@@ -1102,8 +1102,8 @@ msgid "Monstro · ID {monsterId}"
 msgstr "Monstro · ID {monsterId}"
 
 #: src/screens/EntityDetails.tsx
-msgid "Monstro #{id} não encontrado"
-msgstr "Monstro #{id} não encontrado"
+msgid "Monstro #{raw} não encontrado"
+msgstr "Monstro #{raw} não encontrado"
 
 #: src/layout/Shell.tsx
 #: src/screens/EntityLists.tsx
@@ -1277,8 +1277,8 @@ msgid "NPC · ID {npcId}"
 msgstr "NPC · ID {npcId}"
 
 #: src/screens/EntityDetails.tsx
-msgid "NPC #{id} não encontrado"
-msgstr "NPC #{id} não encontrado"
+msgid "NPC #{raw} não encontrado"
+msgstr "NPC #{raw} não encontrado"
 
 #: src/layout/Shell.tsx
 #: src/screens/EntityLists.tsx
@@ -1347,6 +1347,10 @@ msgstr "Página anterior"
 #: src/screens/NotFoundScreen.tsx
 msgid "Página não encontrada"
 msgstr "Página não encontrada"
+
+#: src/screens/NotFoundScreen.tsx
+msgid "Página não encontrada · PW Database"
+msgstr "Página não encontrada · PW Database"
 
 #: src/ui/Pager.tsx
 msgid "Paginação"
@@ -1523,16 +1527,16 @@ msgid "Quest · ID {qid}"
 msgstr "Quest · ID {qid}"
 
 #: src/screens/QuestsMaps.tsx
-msgid "Quest #{id}"
-msgstr "Quest #{id}"
-
-#: src/screens/QuestsMaps.tsx
-msgid "Quest #{id} não encontrada"
-msgstr "Quest #{id} não encontrada"
-
-#: src/screens/QuestsMaps.tsx
 msgid "Quest #{qid}"
 msgstr "Quest #{qid}"
+
+#: src/screens/QuestsMaps.tsx
+msgid "Quest #{raw}"
+msgstr "Quest #{raw}"
+
+#: src/screens/QuestsMaps.tsx
+msgid "Quest #{raw} não encontrada"
+msgstr "Quest #{raw} não encontrada"
 
 #: src/layout/Shell.tsx
 #: src/screens/EntityDetails.tsx
@@ -1575,8 +1579,8 @@ msgid "Receita · ID {recipeId}"
 msgstr "Receita · ID {recipeId}"
 
 #: src/screens/EntityDetails.tsx
-msgid "Receita #{id} não encontrada"
-msgstr "Receita #{id} não encontrada"
+msgid "Receita #{raw} não encontrada"
+msgstr "Receita #{raw} não encontrada"
 
 #: src/layout/Shell.tsx
 #: src/screens/EntityLists.tsx
@@ -1620,8 +1624,8 @@ msgid "Recurso · ID {resourceId}"
 msgstr "Recurso · ID {resourceId}"
 
 #: src/screens/EntityDetails.tsx
-msgid "Recurso #{id} não encontrado"
-msgstr "Recurso #{id} não encontrado"
+msgid "Recurso #{raw} não encontrado"
+msgstr "Recurso #{raw} não encontrado"
 
 #: src/layout/Shell.tsx
 #: src/screens/EntityLists.tsx

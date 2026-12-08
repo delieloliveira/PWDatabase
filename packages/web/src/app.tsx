@@ -17,7 +17,8 @@ export function createApp({ history }: AppOptions = {}) {
     defaultOptions: {
       queries: {
         // NOT_FOUND é resposta definitiva; falhas de rede e de banco merecem mais uma tentativa.
-        retry: (failures, error) => !(error instanceof ApiError && error.code === 'NOT_FOUND') && failures < 1,
+        // respostas definitivas (não existe, pedido inválido) não se repetem; falha de rede e de banco, uma vez
+        retry: (failures, error) => !(error instanceof ApiError && (error.code === 'NOT_FOUND' || error.code === 'BAD_REQUEST')) && failures < 1,
         refetchOnWindowFocus: false,
       },
     },
