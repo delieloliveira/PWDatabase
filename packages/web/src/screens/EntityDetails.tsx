@@ -418,65 +418,119 @@ export function NpcScreen() {
   return detailState(q, missing) ?? <NpcView d={q.data!} />;
 }
 
+type NpcService = NpcDetail['services'][number];
+const serviceAnchor = (s: NpcService) => `servico-${s.core}`;
+const serviceCount = (s: NpcService) => s.pages.reduce((n, p) => n + p.entries.length, 0) + s.skills.length;
+
 function NpcView({ d }: { d: NpcDetail }) {
   const { t, i18n } = useLingui();
-  const sheet: [string, ReactNode][] = [];
-  if (d.basedOn) sheet.push([t`Baseado no monstro`, <RecordLink record={d.basedOn} />]);
-  if (d.services.length) sheet.push([t`Serviços`, d.services.map((s) => serviceLabel(i18n, s.core)).join(', ')]);
-  const typeName = d.npc.typeName;
-  const npcId = d.npc.id;
+  const { params } = useVersion();
+  const npc = d.npc;
+  const typeName = npc.typeName;
+  const npcId = npc.id;
+  const facts: [string, ReactNode][] = [];
+  if (d.where.maps.length > 0) facts.push([t`Onde`, <WhereText where={d.where} />]);
+  if (d.basedOn) facts.push([t`Baseado no monstro`, <RecordLink record={d.basedOn} />]);
+  if (d.services.length) facts.push([t`Serviços`, d.services.map((s) => serviceLabel(i18n, s.core)).join(', ')]);
+  const crumbs: Crumb[] = [{ label: t`NPCs`, link: <Link to="/{-$lang}/$version/npcs" params={params}>{t`NPCs`}</Link> }];
+  if (typeName) crumbs.push({ label: typeName, link: null });
+  const services = d.services.filter((s) => s.pages.length > 0 || s.skills.length > 0);
+  const { starts, completes } = d.quests;
   return (
-    <>
-      <Head
-        letter={(d.npc.name || '?').charAt(0)}
-        name={d.npc.name || `#${d.npc.id}`}
-        path={typeName ? t`NPC · ${typeName} · ID ${npcId}` : t`NPC · ID ${npcId}`}
-        where={d.where}
-        sheet={sheet}
-        sheetLabel={t`Ficha do NPC`}
+    <div className="item-page">
+      <Breadcrumb steps={crumbs} />
+      <DetailHero
+        icon={<span className="entity-letter hero-letter" aria-hidden="true">{(npc.name || '?').charAt(0)}</span>}
+        name={npc.name || `#${npc.id}`}
+        meta={
+          <>
+            <span>{typeName ? t`NPC · ${typeName}` : t`NPC`}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tag tag-neutral">{t`ID ${npcId}`}</span>
+          </>
+        }
+        facts={facts}
+        factsLabel={t`Ficha do NPC`}
       >
         {d.hello && <GameText text={`“${d.hello}”`} label={t`Saudação`} />}
-      </Head>
-      {d.services
-        .filter((s) => s.pages.length > 0 || s.skills.length > 0)
-        .map((s) => (
-          <Panel key={s.field} title={<>{serviceLabel(i18n, s.core)}: {s.service ? <RecordLink record={s.service} /> : `#${s.id}`}</>}>
-            {s.pages.map((p) => (
-              <div key={p.n}>
-                <h3>
-                  {p.title ?? <PageN n={p.n} />} <span className="tag tag-neutral">{p.entries.length}</span>
-                </h3>
-                <div className="item-chip-list">
-                  {p.entries.map((e, i) =>
-                    e.makes ? (
-                      e.makes.length ? (
-                        e.makes.map((m) => <ItemLink key={`${i}:${m.id}`} item={m.item} id={m.id} />)
-                      ) : e.recipe ? (
-                        <RecordLink key={i} record={e.recipe} />
-                      ) : null
-                    ) : (
-                      <ItemLink key={i} item={e.item ?? null} id={e.id} />
-                    )
-                  )}
-                </div>
+      </DetailHero>
+      <SectionNav
+        to="/{-$lang}/$version/npcs/$id"
+        id={npc.id}
+        links={[
+          ...services.map((s) => ({ hash: serviceAnchor(s), label: serviceLabel(i18n, s.core), count: serviceCount(s) })),
+          ...(starts.total > 0 ? [{ hash: 'inicia-quests', label: t`Inicia quests`, count: starts.total }] : []),
+          ...(completes.total > 0 ? [{ hash: 'conclui-quests', label: t`Conclui quests`, count: completes.total }] : []),
+          ...(d.locations.total > 0 ? [{ hash: 'localizacoes', label: t`Localizações`, count: d.locations.total }] : []),
+          { hash: 'dados', label: t`Dados brutos` },
+        ]}
+      />
+      {services.map((s) => (
+        <NpcServiceCard key={s.field} s={s} />
+      ))}
+      {(starts.total > 0 || completes.total > 0) && (
+        <div className="item-columns">
+          {starts.total > 0 && <QuestCards title={t`Inicia quests`} id="inicia-quests" list={starts} />}
+          {completes.total > 0 && <QuestCards title={t`Conclui quests`} id="conclui-quests" list={completes} />}
+        </div>
+      )}
+      <Locations data={d.locations} id="localizacoes" />
+      <FieldsTable fields={d.fields} id="dados" />
+    </div>
+  );
+}
+
+/** Um serviço do NPC: uma subseção por página (itens à venda ou o que as receitas fazem) e as habilidades ensinadas. */
+function NpcServiceCard({ s }: { s: NpcService }) {
+  const { t, i18n } = useLingui();
+  const { locale } = useVersion();
+  const titleId = useReactId();
+  const pages = s.pages.length;
+  const tags = pages > 1 ? [plural(pages, { one: '# página', other: '# páginas' })] : [];
+  return (
+    <section id={serviceAnchor(s)} className="card item-card" aria-labelledby={titleId}>
+      <CardHead
+        id={titleId}
+        title={
+          <>
+            {serviceLabel(i18n, s.core)}: {s.service ? <RecordLink record={s.service} /> : `#${s.id}`}
+          </>
+        }
+        tags={tags}
+      />
+      {s.pages.map((p) => {
+        const items = p.entries.flatMap((e) => (e.makes ? e.makes : [{ id: e.id, item: e.item ?? null }]));
+        const recipesOnly = p.entries.filter((e) => e.makes && e.makes.length === 0 && e.recipe);
+        return (
+          <Source
+            key={p.n}
+            title={
+              <>
+                {p.title ?? <PageN n={p.n} />} <span className="tag tag-neutral">{formatInteger(p.entries.length, locale)}</span>
+              </>
+            }
+          >
+            {items.length > 0 && <MatList label={t`Itens`} items={items} />}
+            {recipesOnly.length > 0 && (
+              <div className="item-chip-list">
+                {recipesOnly.map((e, i) => (e.recipe ? <RecordLink key={i} record={e.recipe} /> : null))}
               </div>
-            ))}
-            {s.skills.length > 0 && (
-              <ul className="plain-list cols3">
-                {s.skills.map((k) => (
-                  <li key={k.id}>
-                    {k.name ?? `#${k.id}`} <span className="muted">#{k.id}</span>
-                  </li>
-                ))}
-              </ul>
             )}
-          </Panel>
-        ))}
-      <Quests title={t`Inicia quests`} list={d.quests.starts} />
-      <Quests title={t`Conclui quests`} list={d.quests.completes} />
-      <Locations data={d.locations} />
-      <FieldsTable fields={d.fields} />
-    </>
+          </Source>
+        );
+      })}
+      {s.skills.length > 0 && (
+        <ul className="quest-cards" aria-label={t`Habilidades`}>
+          {s.skills.map((k) => (
+            <li key={k.id}>
+              <span className="quest-card-name">
+                {k.name ?? `#${k.id}`} <span className="muted">#{k.id}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 

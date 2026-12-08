@@ -118,6 +118,10 @@ msgstr ""
 msgid "{fee} moedas"
 msgstr ""
 
+#: src/screens/EntityDetails.tsx
+msgid "{pages, plural, one {# página} other {# páginas}}"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
 msgid "{recipes, plural, one {Criar · # receita} other {Criar · # receitas}}"
 msgstr ""
@@ -1046,6 +1050,10 @@ msgid "ID {monsterId}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
+msgid "ID {npcId}"
+msgstr ""
+
+#: src/screens/EntityDetails.tsx
 msgid "ID {recipeId}"
 msgstr ""
 
@@ -1457,6 +1465,7 @@ msgstr ""
 msgid "Nota"
 msgstr ""
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 msgid "NPC"
 msgstr ""
@@ -1467,11 +1476,7 @@ msgid "list.NPC_ESSENCE"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
-msgid "NPC · {typeName} · ID {npcId}"
-msgstr ""
-
-#: src/screens/EntityDetails.tsx
-msgid "NPC · ID {npcId}"
+msgid "NPC · {typeName}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx

@@ -33,7 +33,7 @@ export function Breadcrumb({ steps }: { steps: Crumb[] }) {
 }
 
 export type SectionLink = { hash: string; label: string; count?: number };
-type DetailPath = '/{-$lang}/$version/itens/$id' | '/{-$lang}/$version/receitas/$id' | '/{-$lang}/$version/monstros/$id';
+type DetailPath = '/{-$lang}/$version/itens/$id' | '/{-$lang}/$version/receitas/$id' | '/{-$lang}/$version/monstros/$id' | '/{-$lang}/$version/npcs/$id';
 
 /** Atalhos para as seções da página; "Dados brutos" (#dados) fica recolhido, e o atalho também abre. */
 export function SectionNav({ to, id, links }: { to: DetailPath; id: number; links: SectionLink[] }) {
@@ -57,7 +57,7 @@ export function SectionNav({ to, id, links }: { to: DetailPath; id: number; link
 }
 
 /** Cabeçalho de seção com o título e uma tag por tipo de conteúdo. */
-export function CardHead({ id, title, tags }: { id: string; title: string; tags: string[] }) {
+export function CardHead({ id, title, tags }: { id: string; title: ReactNode; tags: string[] }) {
   return (
     <div className="card-head">
       <h2 id={id}>{title}</h2>
@@ -71,7 +71,7 @@ export function CardHead({ id, title, tags }: { id: string; title: string; tags:
 }
 
 /** Um bloco com subtítulo: região nomeada dentro da seção. */
-export function Source({ title, children }: { title: string; children: ReactNode }) {
+export function Source({ title, children }: { title: ReactNode; children: ReactNode }) {
   const id = useId();
   return (
     <section className="item-source" aria-labelledby={id}>

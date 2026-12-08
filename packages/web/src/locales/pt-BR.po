@@ -118,6 +118,10 @@ msgstr "{crumb} · PW Database"
 msgid "{fee} moedas"
 msgstr "{fee} moedas"
 
+#: src/screens/EntityDetails.tsx
+msgid "{pages, plural, one {# página} other {# páginas}}"
+msgstr "{pages, plural, one {# página} other {# páginas}}"
+
 #: src/screens/ItemScreen.tsx
 msgid "{recipes, plural, one {Criar · # receita} other {Criar · # receitas}}"
 msgstr "{recipes, plural, one {Criar · # receita} other {Criar · # receitas}}"
@@ -1046,6 +1050,10 @@ msgid "ID {monsterId}"
 msgstr "ID {monsterId}"
 
 #: src/screens/EntityDetails.tsx
+msgid "ID {npcId}"
+msgstr "ID {npcId}"
+
+#: src/screens/EntityDetails.tsx
 msgid "ID {recipeId}"
 msgstr "ID {recipeId}"
 
@@ -1457,6 +1465,7 @@ msgstr "Nome do recurso ou do item"
 msgid "Nota"
 msgstr "Nota"
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 msgid "NPC"
 msgstr "NPC"
@@ -1467,12 +1476,8 @@ msgid "list.NPC_ESSENCE"
 msgstr "NPC"
 
 #: src/screens/EntityDetails.tsx
-msgid "NPC · {typeName} · ID {npcId}"
-msgstr "NPC · {typeName} · ID {npcId}"
-
-#: src/screens/EntityDetails.tsx
-msgid "NPC · ID {npcId}"
-msgstr "NPC · ID {npcId}"
+msgid "NPC · {typeName}"
+msgstr "NPC · {typeName}"
 
 #: src/screens/EntityDetails.tsx
 msgid "NPC #{raw} não encontrado"
