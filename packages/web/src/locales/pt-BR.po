@@ -310,6 +310,10 @@ msgstr "ao morrer"
 msgid "Aprimora"
 msgstr "Aprimora"
 
+#: src/screens/EntityDetails.tsx
+msgid "Aprimora · {up}"
+msgstr "Aprimora · {up}"
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.8"
@@ -460,7 +464,7 @@ msgstr "Cada item coletado é escolhido pelas chances mostradas."
 msgid "Cada item dropado é escolhido pela chance abaixo."
 msgstr "Cada item dropado é escolhido pela chance abaixo."
 
-#: src/screens/ItemScreen.tsx
+#: src/ui/DetailLayout.tsx
 msgid "Caminho"
 msgstr "Caminho"
 
@@ -608,6 +612,7 @@ msgstr "Cura"
 msgid "quest.use.given"
 msgstr "Dado pela quest"
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Dados brutos"
 msgstr "Dados brutos"
@@ -1033,6 +1038,10 @@ msgstr "ID"
 msgid "ID {itemId}"
 msgstr "ID {itemId}"
 
+#: src/screens/EntityDetails.tsx
+msgid "ID {recipeId}"
+msgstr "ID {recipeId}"
+
 #: src/screens/RecordScreen.tsx
 msgid "ID {recordId}"
 msgstr "ID {recordId}"
@@ -1112,11 +1121,16 @@ msgid "list.DESTROYING_ESSENCE"
 msgstr "Item em Destruição"
 
 #: src/layout/Shell.tsx
+#: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Itens"
 msgstr "Itens"
+
+#: src/screens/EntityDetails.tsx
+msgid "Itens aprimorados"
+msgstr "Itens aprimorados"
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
@@ -1208,6 +1222,10 @@ msgstr "Materiais"
 #: src/i18n/vocab.ts
 msgid "relation.recipe_in"
 msgstr "Materiais"
+
+#: src/screens/EntityDetails.tsx
+msgid "Materiais · {mats}"
+msgstr "Materiais · {mats}"
 
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
@@ -1373,6 +1391,7 @@ msgstr "Nível"
 msgid "Nível {b}"
 msgstr "Nível {b}"
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Nível {level}"
 msgstr "Nível {level}"
@@ -1384,10 +1403,6 @@ msgstr "Nível {lv}"
 #: src/screens/QuestsMaps.tsx
 msgid "nível {n}"
 msgstr "nível {n}"
-
-#: src/screens/EntityDetails.tsx
-msgid "Nível da receita"
-msgstr "Nível da receita"
 
 #: src/screens/EntityDetails.tsx
 msgid "Nível exigido"
@@ -1450,6 +1465,7 @@ msgid "NPC #{raw} não encontrado"
 msgstr "NPC #{raw} não encontrado"
 
 #: src/layout/Shell.tsx
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 #: src/screens/QuestsMaps.tsx
@@ -1834,6 +1850,7 @@ msgstr "Recebe quests"
 msgid "Recebido ao aceitar"
 msgstr "Recebido ao aceitar"
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 msgid "Receita"
 msgstr "Receita"
@@ -1844,18 +1861,15 @@ msgid "list.RECIPE_ESSENCE"
 msgstr "Receita"
 
 #: src/screens/EntityDetails.tsx
-msgid "Receita · {path} · ID {recipeId}"
-msgstr "Receita · {path} · ID {recipeId}"
-
-#: src/screens/EntityDetails.tsx
-msgid "Receita · ID {recipeId}"
-msgstr "Receita · ID {recipeId}"
+msgid "Receita · {path}"
+msgstr "Receita · {path}"
 
 #: src/screens/EntityDetails.tsx
 msgid "Receita #{raw} não encontrada"
 msgstr "Receita #{raw} não encontrada"
 
 #: src/layout/Shell.tsx
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Receitas"
@@ -2023,7 +2037,7 @@ msgstr "Sacerdote"
 msgid "Saudação"
 msgstr "Saudação"
 
-#: src/screens/ItemScreen.tsx
+#: src/ui/DetailLayout.tsx
 msgid "Seções da página"
 msgstr "Seções da página"
 

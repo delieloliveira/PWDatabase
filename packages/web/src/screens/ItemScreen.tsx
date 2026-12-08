@@ -20,6 +20,7 @@ import { ShowingNote } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
 import { RecordLink } from '../ui/RecordLink';
 import { WhereText } from '../ui/WhereText';
+import { Breadcrumb, CardHead, SectionNav, Source } from '../ui/DetailLayout';
 import { parseDetailId } from '../ui/detailId';
 
 /**
@@ -56,7 +57,7 @@ type Item = ItemDetail['item'];
 type ItemsSearch = { g?: string; l?: number; maj?: number; sub?: number };
 
 function ItemView({ d }: { d: ItemDetail }) {
-  const { i18n } = useLingui();
+  const { t, i18n } = useLingui();
   const it = d.item;
   const list = listLabel(i18n, it.list.name, it.list.label);
   const hasStats =
@@ -66,9 +67,18 @@ function ItemView({ d }: { d: ItemDetail }) {
   const useCount = d.usedIn.total + d.questUses.total + d.decomposesInto.length + d.toolFor.length;
   return (
     <div className="item-page">
-      <Breadcrumb it={it} list={list} />
+      <ItemBreadcrumb it={it} list={list} />
       <Hero d={d} list={list} />
-      <SectionNav item={it.id} stats={hasStats} getCount={getCount} useCount={useCount} />
+      <SectionNav
+        to="/{-$lang}/$version/itens/$id"
+        id={it.id}
+        links={[
+          ...(hasStats ? [{ hash: 'stats', label: t`Stats` }] : []),
+          ...(getCount > 0 ? [{ hash: 'como-conseguir', label: t`Como conseguir`, count: getCount }] : []),
+          ...(useCount > 0 ? [{ hash: 'usos', label: t`Usos`, count: useCount }] : []),
+          { hash: 'dados', label: t`Dados brutos` },
+        ]}
+      />
       {(hasStats || getCount > 0) && (
         <div className="item-columns">
           {hasStats && <StatsCard d={d} />}
@@ -82,7 +92,7 @@ function ItemView({ d }: { d: ItemDetail }) {
 }
 
 /** "Itens › Arma › Acha › Lança": cada degrau leva à lista filtrada; o último é a página atual. */
-function Breadcrumb({ it, list }: { it: Item; list: string }) {
+function ItemBreadcrumb({ it, list }: { it: Item; list: string }) {
   const { t } = useLingui();
   const { params } = useVersion();
   const g = it.group ?? undefined;
@@ -94,27 +104,16 @@ function Breadcrumb({ it, list }: { it: Item; list: string }) {
   if (it.majorName) steps.push({ label: it.majorName, search: g ? { g, l: it.list.idx, maj } : null });
   if (it.subName && it.sub !== null) steps.push({ label: it.subName, search: g ? { g, l: it.list.idx, maj, sub: it.sub } : null });
   return (
-    <nav aria-label={t`Caminho`} className="crumbs">
-      {steps.map((s, i) => {
-        const last = i === steps.length - 1;
-        return (
-          <span key={i} className="crumb">
-            {i > 0 && <span aria-hidden="true">›</span>}
-            {last ? (
-              <span aria-current="page" className="crumb-current">
-                {s.label}
-              </span>
-            ) : s.search ? (
-              <Link to="/{-$lang}/$version/itens" params={params} search={s.search}>
-                {s.label}
-              </Link>
-            ) : (
-              <span>{s.label}</span>
-            )}
-          </span>
-        );
-      })}
-    </nav>
+    <Breadcrumb
+      steps={steps.map((s) => ({
+        label: s.label,
+        link: s.search ? (
+          <Link to="/{-$lang}/$version/itens" params={params} search={s.search}>
+            {s.label}
+          </Link>
+        ) : null,
+      }))}
+    />
   );
 }
 
@@ -221,43 +220,6 @@ function UsedBy({ classes }: { classes: { all: boolean; ids: number[] } }) {
 }
 
 /** Atalhos para as seções que existem nesta página. */
-function SectionNav({ item, stats, getCount, useCount }: { item: number; stats: boolean; getCount: number; useCount: number }) {
-  const { t } = useLingui();
-  const { params, locale } = useVersion();
-  const n = (v: number) => formatInteger(v, locale);
-  const to = '/{-$lang}/$version/itens/$id' as const;
-  const p = { ...params, id: String(item) };
-  // "Dados brutos" fica recolhido: o atalho também abre
-  const openRaw = () => {
-    const raw = document.getElementById('dados');
-    if (raw instanceof HTMLDetailsElement) raw.open = true;
-  };
-  return (
-    <nav aria-label={t`Seções da página`} className="section-nav">
-      {stats && (
-        <Link to={to} params={p} hash="stats" className="section-link">
-          {t`Stats`}
-        </Link>
-      )}
-      {getCount > 0 && (
-        <Link to={to} params={p} hash="como-conseguir" className="section-link">
-          {t`Como conseguir`}
-          <span className="tag tag-accent">{n(getCount)}</span>
-        </Link>
-      )}
-      {useCount > 0 && (
-        <Link to={to} params={p} hash="usos" className="section-link">
-          {t`Usos`}
-          <span className="tag tag-accent">{n(useCount)}</span>
-        </Link>
-      )}
-      <Link to={to} params={p} hash="dados" className="section-link" onClick={openRaw}>
-        {t`Dados brutos`}
-      </Link>
-    </nav>
-  );
-}
-
 /** Um bloco recolhível dentro de Stats (Addons, Refino, Conjunto). */
 function Fold({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -307,17 +269,6 @@ function StatsCard({ d }: { d: ItemDetail }) {
           )}
         </div>
       )}
-    </section>
-  );
-}
-
-/** Uma fonte (ou um uso) com subtítulo: região nomeada dentro da seção. */
-function Source({ title, children }: { title: string; children: ReactNode }) {
-  const id = useId();
-  return (
-    <section className="item-source" aria-labelledby={id}>
-      <h3 id={id}>{title}</h3>
-      {children}
     </section>
   );
 }
@@ -495,20 +446,6 @@ function RecipeCard({ c }: { c: ItemDetail['craftedWith'][number] }) {
         </div>
       )}
     </article>
-  );
-}
-
-/** Cabeçalho de seção com o título e uma tag por tipo de fonte (ou de uso). */
-function CardHead({ id, title, tags }: { id: string; title: string; tags: string[] }) {
-  return (
-    <div className="card-head">
-      <h2 id={id}>{title}</h2>
-      {tags.map((tag) => (
-        <span key={tag} className="tag tag-neutral">
-          {tag}
-        </span>
-      ))}
-    </div>
   );
 }
 

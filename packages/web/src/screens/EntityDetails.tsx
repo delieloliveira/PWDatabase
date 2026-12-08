@@ -1,6 +1,6 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useId as useReactId, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useParams } from '@tanstack/react-router';
+import { Link, useParams } from '@tanstack/react-router';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { plural } from '@lingui/core/macro';
 import {
@@ -27,6 +27,8 @@ import { Panel, ShowingNote } from '../ui/Panel';
 import { QuestLink } from '../ui/QuestLink';
 import { RecordLink } from '../ui/RecordLink';
 import { WhereText } from '../ui/WhereText';
+import { Breadcrumb, CardHead, SectionNav, Source, type Crumb } from '../ui/DetailLayout';
+import { MatList } from '../ui/ItemParts';
 import { parseDetailId } from '../ui/detailId';
 
 type QuestList = MonsterDetail['quests'];
@@ -444,111 +446,190 @@ export function RecipeScreen() {
 
 function RecipeView({ d }: { d: RecipeDetail }) {
   const { t } = useLingui();
-  const { locale } = useVersion();
+  const { locale, params } = useVersion();
   const s = d.stats;
   const n = (v: number) => formatInteger(v, locale);
-  const sheet: [string, ReactNode][] = [];
-  if (s.recipeLevel) sheet.push([t`Nível da receita`, s.recipeLevel]);
+  const r = d.recipe;
+  const facts: [string, ReactNode][] = [];
   if (s.skill) {
     const skill = s.skill.name ?? `#${s.skill.id}`;
     const level = s.skill.level;
-    sheet.push([t`Habilidade de criação`, level ? t`${skill} nível ${level}` : skill]);
+    facts.push([t`Habilidade de criação`, level ? t`${skill} nível ${level}` : skill]);
   }
-  if (s.makesPerCraft) sheet.push([t`Faz por criação`, s.makesPerCraft]);
+  if (s.makesPerCraft) facts.push([t`Faz por criação`, s.makesPerCraft]);
   if (s.fee) {
     const fee = n(s.fee);
-    sheet.push([t`Taxa`, t`${fee} moedas`]);
+    facts.push([t`Taxa`, t`${fee} moedas`]);
   }
-  if (s.failChance) sheet.push([t`Chance de falha`, formatChance(s.failChance, locale)]);
-  if (s.craftTime) sheet.push([t`Tempo de criação`, `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(s.craftTime)} s`]);
-  if (s.exp) sheet.push([t`Experiência`, n(s.exp)]);
-  if (s.spirit) sheet.push([t`Espírito`, n(s.spirit)]);
-  if (s.upgradeRate) sheet.push([t`Taxa de aprimoramento`, formatChance(s.upgradeRate, locale)]);
-  const many = d.makes.length > 1;
-  const path = [d.recipe.majorName, d.recipe.subName].filter(Boolean).join(' › ');
-  const recipeId = d.recipe.id;
+  if (s.failChance) facts.push([t`Chance de falha`, formatChance(s.failChance, locale)]);
+  if (s.craftTime) facts.push([t`Tempo de criação`, `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(s.craftTime)} s`]);
+  if (s.exp) facts.push([t`Experiência`, n(s.exp)]);
+  if (s.spirit) facts.push([t`Espírito`, n(s.spirit)]);
+  if (s.upgradeRate) facts.push([t`Taxa de aprimoramento`, formatChance(s.upgradeRate, locale)]);
+  const level = s.recipeLevel;
+  const recipeId = r.id;
+  const name = r.name || `#${r.id}`;
+  const titleId = useReactId();
+  const path = [r.majorName, r.subName].filter(Boolean).join(' › ');
+  const crumbs: Crumb[] = [{ label: t`Receitas`, link: <Link to="/{-$lang}/$version/receitas" params={params}>{t`Receitas`}</Link> }];
+  if (r.majorName)
+    crumbs.push({
+      label: r.majorName,
+      link: (
+        <Link to="/{-$lang}/$version/receitas" params={params} search={{ maj: r.majorName }}>
+          {r.majorName}
+        </Link>
+      ),
+    });
+  if (r.subName) crumbs.push({ label: r.subName, link: null });
+  const matCount = d.materials.length + d.upgrades.length;
   return (
-    <>
-      <Head
-        icon={d.recipe.icon}
-        name={d.recipe.name || `#${d.recipe.id}`}
-        path={path ? t`Receita · ${path} · ID ${recipeId}` : t`Receita · ID ${recipeId}`}
-        sheet={sheet}
-        sheetLabel={t`Ficha da receita`}
-      />
-      <div className="two-cols">
-        {d.makes.length > 0 && (
-          <Panel title={t`Faz`}>
-            <ChanceList
-              rows={d.makes.map((m, i) => ({
-                key: i,
-                node: <ItemLink item={m.item} id={m.id} amount={m.amount} />,
-                prob: many || (m.prob !== null && m.prob < 1) ? (m.prob ?? 0) : null,
-              }))}
-            />
-            {many && (
-              <p className="muted">
-                <Trans>Um destes é feito, pelas chances mostradas.</Trans>
-              </p>
-            )}
-          </Panel>
-        )}
-        {(d.materials.length > 0 || d.upgrades.length > 0) && (
-          <Panel title={t`Materiais`}>
-            {d.upgrades.length > 0 && (
-              <>
-                <h3>
-                  <Trans>Aprimora</Trans>
-                </h3>
-                <div className="item-chip-list">
-                  {d.upgrades.map((u) => (
-                    <ItemLink key={u.id} item={u.item} id={u.id} />
-                  ))}
-                </div>
-                {d.materials.length > 0 && (
-                  <h3>
-                    <Trans>Mais</Trans>
-                  </h3>
-                )}
-              </>
-            )}
-            <div className="item-chip-list">
-              {d.materials.map((m, i) => (
-                <ItemLink key={i} item={m.item} id={m.id} amount={m.amount} />
-              ))}
+    <div className="item-page">
+      <Breadcrumb steps={crumbs} />
+      <section className="card item-hero" aria-labelledby={titleId}>
+        <div className="hero-id">
+          <RecipeIcon icon={r.icon} />
+          <div className="hero-title">
+            <h1 id={titleId}>{name}</h1>
+            <div className="hero-meta">
+              <span>{path ? t`Receita · ${path}` : t`Receita`}</span>
+              <span aria-hidden="true">·</span>
+              {level ? <span className="tag tag-accent">{t`Nível ${level}`}</span> : null}
+              <span className="tag tag-neutral">{t`ID ${recipeId}`}</span>
             </div>
-          </Panel>
-        )}
-      </div>
-      {(d.npcs.total > 0 || d.services.length > 0) && (
-        <Panel title={t`Criado em`} count={plural(d.npcs.total, { one: '# NPC', other: '# NPCs' })}>
-          {d.services.length > 0 && (
-            <p className="muted">
-              <Trans>Serviço:</Trans>{' '}
-              {d.services.map((x, i) => (
-                <span key={x.id}>
-                  {i > 0 && ', '}
-                  <RecordLink record={x} />
-                </span>
-              ))}
-            </p>
-          )}
-          <p className="npc-list">
-            {d.npcs.rows.map((r) => (
-              <span key={r.npc.id} className="npc-where">
-                <RecordLink record={r.npc} /> <WhereText where={r.where} />
-              </span>
+          </div>
+        </div>
+        {facts.length > 0 && (
+          <dl className="hero-facts" aria-label={t`Ficha da receita`}>
+            {facts.map(([k, v]) => (
+              <div key={k} className="sheet-field">
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
             ))}
-          </p>
-          {d.npcs.total > d.npcs.rows.length && (
-            <p className="muted">
-              <Plural value={d.npcs.total - d.npcs.rows.length} one="e mais # NPC" other="e mais # NPCs" />
-            </p>
-          )}
-        </Panel>
+          </dl>
+        )}
+      </section>
+      <SectionNav
+        to="/{-$lang}/$version/receitas/$id"
+        id={r.id}
+        links={[
+          ...(d.makes.length > 0 ? [{ hash: 'faz', label: t`Faz` }] : []),
+          ...(matCount > 0 ? [{ hash: 'materiais', label: t`Materiais`, count: matCount }] : []),
+          ...(d.npcs.total > 0 || d.services.length > 0 ? [{ hash: 'criado-em', label: t`Criado em`, count: d.npcs.total }] : []),
+          { hash: 'dados', label: t`Dados brutos` },
+        ]}
+      />
+      {(d.makes.length > 0 || matCount > 0) && (
+        <div className="item-columns">
+          {d.makes.length > 0 && <RecipeMakes d={d} />}
+          {matCount > 0 && <RecipeMaterials d={d} />}
+        </div>
       )}
-      <FieldsTable fields={d.fields} />
-    </>
+      {(d.npcs.total > 0 || d.services.length > 0) && <RecipeMadeAt d={d} />}
+      <FieldsTable fields={d.fields} id="dados" />
+    </div>
   );
 }
 
+function RecipeIcon({ icon }: { icon: number }) {
+  const { ds } = useVersion();
+  return (
+    <div className="hero-icon">
+      <ItemIcon dataset={ds} icon={icon} alt="" size={64} />
+    </div>
+  );
+}
+
+function RecipeMakes({ d }: { d: RecipeDetail }) {
+  const { t } = useLingui();
+  const { locale } = useVersion();
+  const titleId = useReactId();
+  const many = d.makes.length > 1;
+  return (
+    <section id="faz" className="card item-card recipe-makes" aria-labelledby={titleId}>
+      <CardHead id={titleId} title={t`Faz`} tags={[]} />
+      <MatList
+        label={t`Itens`}
+        items={d.makes.map((m) => ({
+          ...m,
+          extra: many || (m.prob !== null && m.prob < 1) ? <span className="tag tag-accent">{formatChance(m.prob ?? 0, locale)}</span> : null,
+        }))}
+      />
+      {many && (
+        <p className="muted">
+          <Trans>Um destes é feito, pelas chances mostradas.</Trans>
+        </p>
+      )}
+    </section>
+  );
+}
+
+function RecipeMaterials({ d }: { d: RecipeDetail }) {
+  const { t } = useLingui();
+  const { locale } = useVersion();
+  const titleId = useReactId();
+  const up = formatInteger(d.upgrades.length, locale);
+  const mats = formatInteger(d.materials.length, locale);
+  // com só materiais, a tag repetiria o título
+  const tags = d.upgrades.length > 0 ? [t`Aprimora · ${up}`, ...(d.materials.length > 0 ? [t`Materiais · ${mats}`] : [])] : [];
+  return (
+    <section id="materiais" className="card item-card recipe-materials" aria-labelledby={titleId}>
+      <CardHead id={titleId} title={t`Materiais`} tags={tags} />
+      {d.upgrades.length > 0 && (
+        <Source title={t`Aprimora`}>
+          <MatList label={t`Itens aprimorados`} items={d.upgrades} />
+        </Source>
+      )}
+      {d.materials.length > 0 &&
+        (d.upgrades.length > 0 ? (
+          <Source title={t`Mais`}>
+            <MatList label={t`Materiais`} items={d.materials} />
+          </Source>
+        ) : (
+          <MatList label={t`Materiais`} items={d.materials} />
+        ))}
+    </section>
+  );
+}
+
+function RecipeMadeAt({ d }: { d: RecipeDetail }) {
+  const { t } = useLingui();
+  const titleId = useReactId();
+  const tags = d.npcs.total > 0 ? [plural(d.npcs.total, { one: '# NPC', other: '# NPCs' })] : [];
+  return (
+    <section id="criado-em" className="card item-card" aria-labelledby={titleId}>
+      <CardHead id={titleId} title={t`Criado em`} tags={tags} />
+      {d.services.length > 0 && (
+        <p className="muted recipe-services">
+          <Trans>Serviço:</Trans>{' '}
+          {d.services.map((x, i) => (
+            <span key={x.id}>
+              {i > 0 && ', '}
+              <RecordLink record={x} />
+            </span>
+          ))}
+        </p>
+      )}
+      {d.npcs.rows.length > 0 && (
+        <ul className="quest-cards npc-cards" aria-label={t`NPCs`}>
+          {d.npcs.rows.map((row) => (
+            <li key={row.npc.id}>
+              <span className="quest-card-name">
+                <RecordLink record={row.npc} />
+              </span>
+              <span className="quest-card-meta">
+                <WhereText where={row.where} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {d.npcs.total > d.npcs.rows.length && (
+        <p className="muted">
+          <Plural value={d.npcs.total - d.npcs.rows.length} one="e mais # NPC" other="e mais # NPCs" />
+        </p>
+      )}
+    </section>
+  );
+}

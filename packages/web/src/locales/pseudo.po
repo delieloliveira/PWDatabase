@@ -310,6 +310,10 @@ msgstr ""
 msgid "Aprimora"
 msgstr ""
 
+#: src/screens/EntityDetails.tsx
+msgid "Aprimora · {up}"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "class.8"
@@ -460,7 +464,7 @@ msgstr ""
 msgid "Cada item dropado é escolhido pela chance abaixo."
 msgstr ""
 
-#: src/screens/ItemScreen.tsx
+#: src/ui/DetailLayout.tsx
 msgid "Caminho"
 msgstr ""
 
@@ -608,6 +612,7 @@ msgstr ""
 msgid "quest.use.given"
 msgstr ""
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Dados brutos"
 msgstr ""
@@ -1033,6 +1038,10 @@ msgstr ""
 msgid "ID {itemId}"
 msgstr ""
 
+#: src/screens/EntityDetails.tsx
+msgid "ID {recipeId}"
+msgstr ""
+
 #: src/screens/RecordScreen.tsx
 msgid "ID {recordId}"
 msgstr ""
@@ -1112,10 +1121,15 @@ msgid "list.DESTROYING_ESSENCE"
 msgstr ""
 
 #: src/layout/Shell.tsx
+#: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Itens"
+msgstr ""
+
+#: src/screens/EntityDetails.tsx
+msgid "Itens aprimorados"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1207,6 +1221,10 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "relation.recipe_in"
+msgstr ""
+
+#: src/screens/EntityDetails.tsx
+msgid "Materiais · {mats}"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1373,6 +1391,7 @@ msgstr ""
 msgid "Nível {b}"
 msgstr ""
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Nível {level}"
 msgstr ""
@@ -1383,10 +1402,6 @@ msgstr ""
 
 #: src/screens/QuestsMaps.tsx
 msgid "nível {n}"
-msgstr ""
-
-#: src/screens/EntityDetails.tsx
-msgid "Nível da receita"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -1450,6 +1465,7 @@ msgid "NPC #{raw} não encontrado"
 msgstr ""
 
 #: src/layout/Shell.tsx
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 #: src/screens/QuestsMaps.tsx
@@ -1834,6 +1850,7 @@ msgstr ""
 msgid "Recebido ao aceitar"
 msgstr ""
 
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 msgid "Receita"
 msgstr ""
@@ -1844,11 +1861,7 @@ msgid "list.RECIPE_ESSENCE"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
-msgid "Receita · {path} · ID {recipeId}"
-msgstr ""
-
-#: src/screens/EntityDetails.tsx
-msgid "Receita · ID {recipeId}"
+msgid "Receita · {path}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -1856,6 +1869,7 @@ msgid "Receita #{raw} não encontrada"
 msgstr ""
 
 #: src/layout/Shell.tsx
+#: src/screens/EntityDetails.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 msgid "Receitas"
@@ -2023,7 +2037,7 @@ msgstr ""
 msgid "Saudação"
 msgstr ""
 
-#: src/screens/ItemScreen.tsx
+#: src/ui/DetailLayout.tsx
 msgid "Seções da página"
 msgstr ""
 

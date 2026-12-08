@@ -172,7 +172,7 @@ export function RefineView({ refine, addonList }: { refine: NonNullable<ItemDeta
   );
 }
 
-type MatEntry = { id: number; item: ItemRef | null; amount?: number };
+type MatEntry = { id: number; item: ItemRef | null; amount?: number; extra?: ReactNode };
 
 /** Lista de itens em cartões (ícone, nome e quantidade), como os materiais de uma receita. */
 export function MatList({ label, items, current }: { label: string; items: MatEntry[]; current?: number }) {
@@ -183,6 +183,7 @@ export function MatList({ label, items, current }: { label: string; items: MatEn
         <li key={i} aria-current={m.id === current ? 'true' : undefined} className={m.id === current ? 'is-current' : undefined}>
           <ItemLink item={m.item} id={m.id} />
           {m.amount ? <span className="mat-qty">×{num(m.amount, locale)}</span> : null}
+          {m.extra}
         </li>
       ))}
     </ul>

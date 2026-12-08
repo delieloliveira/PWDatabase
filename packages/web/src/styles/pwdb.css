@@ -84,6 +84,9 @@ th[aria-sort] .sort-link { color: var(--color-accent); }
 .item-columns { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
 .item-card { padding: 24px; gap: 20px; min-width: 0; }
 .item-stats { flex: 1 1 340px; }
+.recipe-makes { flex: 1 1 320px; }
+.recipe-materials { flex: 2 1 480px; }
+.recipe-services { margin: 0; }
 .item-get { flex: 2 1 520px; gap: 16px; }
 .item-card h2 { margin: 0; font-size: 20px; line-height: 1.2; }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
