@@ -6,7 +6,7 @@ import { itemDetail } from '../repo/item.js';
 import { ItemDetailSchema } from './detail.schemas.js';
 import type { DatasetRepo } from '../repo/repo.js';
 import type { DatasetInfo } from '../datasets/registry.js';
-import { DatabaseError, NotFoundError } from './datasets.routes.js';
+import { NotFoundError, read } from './datasets.routes.js';
 import { ErrorSchema, NotFoundSchema, page, PagingQuery } from './schemas.js';
 
 export type ContentOptions = { datasets: DatasetInfo[]; repo: (key: string) => DatasetRepo };
@@ -25,21 +25,7 @@ export function repoFor(opts: ContentOptions) {
   };
 }
 
-/** Erro vindo do mysql2 (consulta ou conexão), e não do nosso código. */
-function isDatabaseError(err: unknown): boolean {
-  const e = err as { sqlState?: unknown; code?: unknown } | null;
-  return !!e && (typeof e.sqlState === 'string' || (typeof e.code === 'string' && /^(ER_|ECONN|PROTOCOL_|ETIMEDOUT|EHOSTUNREACH|ENOTFOUND)/.test(e.code)));
-}
-
-/** Falhas do banco viram DATABASE_ERROR; NotFoundError e erros do nosso código (INTERNAL_ERROR) passam adiante. */
-export async function read<T>(fn: () => Promise<T>): Promise<T> {
-  try {
-    return await fn();
-  } catch (err) {
-    if (isDatabaseError(err)) throw new DatabaseError('database', { cause: err });
-    throw err;
-  }
-}
+export { read };
 
 export const ItemListRowSchema = z.object({
   id: z.number().int(),

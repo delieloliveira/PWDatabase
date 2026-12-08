@@ -51,6 +51,28 @@ export class NotFoundError extends Error {
   }
 }
 
+/**
+ * Erro vindo do mysql2 (consulta ou conexão), e não do nosso código: tem sqlState, um código de erro do MySQL ou
+ * de rede, é fatal, ou é uma das mensagens que o pool cria sem código ("Pool is closed.", "Queue limit reached.").
+ */
+export function isDatabaseError(err: unknown): boolean {
+  const e = err as { sqlState?: unknown; code?: unknown; fatal?: unknown; message?: unknown } | null;
+  if (!e || typeof e !== 'object') return false;
+  if (typeof e.sqlState === 'string' || e.fatal === true) return true;
+  if (typeof e.code === 'string' && /^(ER_|ECONN|PROTOCOL_|ETIMEDOUT|EHOSTUNREACH|ENETUNREACH|ENOTFOUND|EPIPE|EAI_AGAIN)/.test(e.code)) return true;
+  return typeof e.message === 'string' && /^(Pool is closed|Queue limit reached)/.test(e.message);
+}
+
+/** Falhas do banco viram DATABASE_ERROR; NotFoundError e erros do nosso código (INTERNAL_ERROR) passam adiante. */
+export async function read<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (isDatabaseError(err)) throw new DatabaseError('database', { cause: err });
+    throw err;
+  }
+}
+
 export async function datasetRoutes(
   fastify: FastifyInstance,
   opts: { datasets: DatasetInfo[]; reader: (key: string) => DatasetReader }
@@ -63,15 +85,6 @@ export async function datasetRoutes(
     const dataset = byKey.get(ds);
     if (!dataset) throw new NotFoundError('dataset', ds);
     return dataset;
-  }
-
-  /** Falha do banco vira DatabaseError, respondida como 500 DATABASE_ERROR pelo tratador do app. */
-  async function read<T>(fn: () => Promise<T>): Promise<T> {
-    try {
-      return await fn();
-    } catch (err) {
-      throw new DatabaseError('database', { cause: err });
-    }
   }
 
   app.get(

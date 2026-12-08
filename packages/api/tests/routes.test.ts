@@ -99,7 +99,8 @@ describe('GET /:ds/home', () => {
     await start(
       fakeReader({
         homeCounts: async () => {
-          throw new Error('ER_ACCESS_DENIED_ERROR: senha x');
+          // como o mysql2: mensagem com detalhes do servidor e o código do MySQL
+          throw Object.assign(new Error("Access denied for user 'x' (using password: YES)"), { code: 'ER_ACCESS_DENIED_ERROR' });
         },
       })
     );
@@ -183,4 +184,47 @@ test('erro de programação não é rotulado como erro do banco', async () => {
   const res = await app.inject('/pw155/items/tree?g=weapons');
   expect(res.statusCode).toBe(500);
   expect(res.json()).toEqual({ code: 'INTERNAL_ERROR' });
+});
+
+describe('erro do banco × erro do código em /home e /meta', () => {
+  const fails = (err: unknown) => fakeReader({ homeCounts: async () => Promise.reject(err) });
+  test.each([
+    ['sqlState', Object.assign(new Error('x'), { sqlState: '42S02' })],
+    ['EPIPE', Object.assign(new Error('write EPIPE'), { code: 'EPIPE' })],
+    ['EAI_AGAIN', Object.assign(new Error('dns'), { code: 'EAI_AGAIN' })],
+    ['ENETUNREACH', Object.assign(new Error('net'), { code: 'ENETUNREACH' })],
+    ['fatal do mysql2', Object.assign(new Error('Connection lost'), { fatal: true })],
+    ['pool fechado (sem code)', new Error('Pool is closed.')],
+    ['fila do pool cheia (sem code)', new Error('Queue limit reached.')],
+  ])('%s → DATABASE_ERROR', async (_n, err) => {
+    await app.close();
+    await start(fails(err));
+    const res = await app.inject('/pw155/home');
+    expect(res.statusCode).toBe(500);
+    expect(res.json()).toEqual({ code: 'DATABASE_ERROR' });
+  });
+  test('erro de programação → INTERNAL_ERROR', async () => {
+    await app.close();
+    await start(fails(new TypeError("Cannot read properties of undefined (reading 'n')")));
+    const res = await app.inject('/pw155/home');
+    expect(res.json()).toEqual({ code: 'INTERNAL_ERROR' });
+  });
+});
+
+describe('erro do banco nas rotas de conteúdo (read)', () => {
+  /** Repo em que toda consulta falha com `err`. */
+  const failingRepo = (err: unknown) => new Proxy({}, { get: () => () => Promise.reject(err) }) as never;
+  test.each([
+    ['EPIPE', Object.assign(new Error('write EPIPE'), { code: 'EPIPE' })],
+    ['EAI_AGAIN', Object.assign(new Error('dns'), { code: 'EAI_AGAIN' })],
+    ['ENETUNREACH', Object.assign(new Error('net'), { code: 'ENETUNREACH' })],
+    ['fatal do mysql2', Object.assign(new Error('Connection lost'), { fatal: true })],
+    ['pool fechado (sem code)', new Error('Pool is closed.')],
+    ['fila do pool cheia (sem code)', new Error('Queue limit reached.')],
+  ])('%s → DATABASE_ERROR', async (_n, err) => {
+    await app.close();
+    app = await buildApp({ datasets: [PW155], reader: () => fakeReader(), repo: () => failingRepo(err), logger: false });
+    const res = await app.inject('/pw155/items/tree?g=weapons');
+    expect(res.json()).toEqual({ code: 'DATABASE_ERROR' });
+  });
 });
