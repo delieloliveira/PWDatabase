@@ -155,3 +155,20 @@ const fetchRecipeDetail = (ds: string, id: number) => unwrap(api.GET('/{ds}/reci
 /** O detalhe como a tela recebe (inferido da chamada, não do schema). */
 export type RecipeDetail = Awaited<ReturnType<typeof fetchRecipeDetail>>;
 export type Locations = MonsterDetail['locations'];
+
+export const questsQuery = (ds: string, q: Paging & { q?: string; lv?: string; all?: boolean }) =>
+  queryOptions({
+    queryKey: ['quests', ds, q],
+    queryFn: () => unwrap(api.GET('/{ds}/quests', { params: { path: { ds }, query: { ...paging(q), q: q.q, lv: q.lv, all: q.all } } })),
+  });
+const fetchQuestDetail = (ds: string, id: number) => unwrap(api.GET('/{ds}/quests/{id}', { params: { path: { ds, id } } }));
+export type QuestDetail = Awaited<ReturnType<typeof fetchQuestDetail>>;
+export const questQuery = (ds: string, id: number) => queryOptions({ queryKey: ['quest', ds, id], queryFn: () => fetchQuestDetail(ds, id) });
+
+export const mapsListQuery = (ds: string) =>
+  queryOptions({ queryKey: ['maps-list', ds], queryFn: () => unwrap(api.GET('/{ds}/maps', { params: { path: { ds } } })) });
+const fetchMapDetail = (ds: string, path: string, tab?: string) =>
+  unwrap(api.GET('/{ds}/maps/{path}', { params: { path: { ds, path }, query: { tab } } }));
+export type MapDetail = Awaited<ReturnType<typeof fetchMapDetail>>;
+export const mapQuery = (ds: string, path: string, tab?: string) =>
+  queryOptions({ queryKey: ['map', ds, path, tab ?? 'mon'], queryFn: () => fetchMapDetail(ds, path, tab) });

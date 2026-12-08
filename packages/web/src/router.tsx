@@ -12,9 +12,9 @@ import { RecordScreen } from './screens/RecordScreen';
 import { SearchScreen } from './screens/SearchScreen';
 import { MonstersScreen, NpcsScreen, RecipesScreen, ResourcesScreen } from './screens/EntityLists';
 import { MonsterScreen, NpcScreen, RecipeScreen, ResourceScreen } from './screens/EntityDetails';
+import { MapScreen, MapsScreen, QuestScreen, QuestsScreen } from './screens/QuestsMaps';
 import { ErrorScreen, NoDatasetsScreen } from './screens/ErrorScreen';
 import { NotFoundScreen } from './screens/NotFoundScreen';
-import { PlaceholderScreen } from './screens/PlaceholderScreen';
 
 export interface RouterContext {
   queryClient: QueryClient;
@@ -60,8 +60,6 @@ export const versionRoute = createRoute({
 
 const homeRoute = createRoute({ getParentRoute: () => versionRoute, path: '/', component: HomeScreen });
 
-const SECTIONS = ['quests', 'mapas'] as const;
-const sectionRoutes = SECTIONS.map((path) => createRoute({ getParentRoute: () => versionRoute, path, component: PlaceholderScreen }));
 
 // Páginas de detalhe que chegam nas fases 4 e 5: por enquanto "Em construção".
 const detailRoutes = [
@@ -69,8 +67,14 @@ const detailRoutes = [
   createRoute({ getParentRoute: () => versionRoute, path: 'npcs/$id', component: NpcScreen }),
   createRoute({ getParentRoute: () => versionRoute, path: 'recursos/$id', component: ResourceScreen }),
   createRoute({ getParentRoute: () => versionRoute, path: 'receitas/$id', component: RecipeScreen }),
-  createRoute({ getParentRoute: () => versionRoute, path: 'quests/$id', component: PlaceholderScreen }),
-  createRoute({ getParentRoute: () => versionRoute, path: 'mapas/$path', component: PlaceholderScreen }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'quests/$id', component: QuestScreen }),
+  createRoute({
+    getParentRoute: () => versionRoute,
+    path: 'mapas/$path',
+    validateSearch: (search) => z.object({ aba: z.enum(['mon', 'npc', 'res']).optional().catch(undefined) }).parse(search),
+    component: MapScreen,
+  }),
+  createRoute({ getParentRoute: () => versionRoute, path: 'mapas', component: MapsScreen }),
 ] as const;
 
 const optionalInt = z.coerce.number().int().optional().catch(undefined);
@@ -115,6 +119,12 @@ const entityRoutes = [
     validateSearch: (search) => z.object({ q: text, maj: text, sub: text, all: flag, ...Paging }).parse(search),
     component: RecipesScreen,
   }),
+  createRoute({
+    getParentRoute: () => versionRoute,
+    path: 'quests',
+    validateSearch: (search) => z.object({ q: text, lv: text, all: flag, ...Paging }).parse(search),
+    component: QuestsScreen,
+  }),
 ] as const;
 const itemRoute = createRoute({ getParentRoute: () => versionRoute, path: 'itens/$id', component: ItemScreen });
 const recordRoute = createRoute({ getParentRoute: () => versionRoute, path: 'registros/$list/$id', component: RecordScreen });
@@ -130,5 +140,5 @@ const searchRoute = createRoute({
 
 export const routeTree = rootRoute.addChildren([
   indexRoute,
-  versionRoute.addChildren([homeRoute, itemsRoute, itemRoute, recordRoute, ...entityRoutes, ...sectionRoutes, ...detailRoutes, searchRoute]),
+  versionRoute.addChildren([homeRoute, itemsRoute, itemRoute, recordRoute, ...entityRoutes, ...detailRoutes, searchRoute]),
 ]);

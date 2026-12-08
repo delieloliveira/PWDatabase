@@ -93,6 +93,10 @@ msgstr ""
 msgid "{chance} de chance"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "{count} passos"
+msgstr ""
+
 #: src/screens/ItemsScreen.tsx
 msgid "{crumb} · PW Database"
 msgstr ""
@@ -109,6 +113,10 @@ msgstr ""
 msgid "{shown, plural, one {# preenchido de {total}} other {# preenchidos de {total}}}"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "{size} km"
+msgstr ""
+
 #: src/screens/EntityDetails.tsx
 msgid "{skill} nível {level}"
 msgstr ""
@@ -117,6 +125,7 @@ msgstr ""
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
 #: src/screens/ItemScreen.tsx
+#: src/screens/QuestsMaps.tsx
 #: src/screens/RecordScreen.tsx
 msgid "{title} · PW Database"
 msgstr ""
@@ -190,6 +199,10 @@ msgstr ""
 msgid "element.water"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Ainda não pronta"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "stats.attackRange"
@@ -212,6 +225,15 @@ msgstr ""
 
 #: src/screens/EntityDetails.tsx
 msgid "andando {walk} · correndo {run} m/s"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "talk.deliver"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Ao concluir"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -401,6 +423,10 @@ msgstr ""
 msgid "Coletado de"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "coletar"
+msgstr ""
+
 #: src/screens/EntityDetails.tsx
 msgid "Coletores ao mesmo tempo"
 msgstr ""
@@ -449,6 +475,10 @@ msgstr ""
 
 #: src/layout/Shell.tsx
 msgid "Conteúdo do jogo disponível só em português."
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Contribuição de"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -530,7 +560,16 @@ msgstr ""
 msgid "Deixado por"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Derrotar"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Desbloqueia"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Descrição"
 msgstr ""
 
@@ -551,6 +590,10 @@ msgstr ""
 
 #: src/screens/ItemScreen.tsx
 msgid "Detalhes do item"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Diálogos de NPC"
 msgstr ""
 
 #: src/screens/SearchScreen.tsx
@@ -595,16 +638,17 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
+msgid "talk.progress"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
 msgid "addonSlot.armor"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "addonSlot.weapon"
-msgstr ""
-
-#: src/screens/PlaceholderScreen.tsx
-msgid "Em construção"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -622,9 +666,22 @@ msgstr ""
 msgid "service.cross_server"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Entrega"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "talk.deliver_item"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.task_out"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Entregar"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -637,7 +694,12 @@ msgstr ""
 msgid "list.GOBLIN_EQUIP_ESSENCE"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Escolha {n}"
+msgstr ""
+
 #: src/screens/EntityDetails.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Espírito"
 msgstr ""
 
@@ -661,17 +723,27 @@ msgstr ""
 msgid "stats.evasion"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Exclui"
+msgstr ""
+
 #: src/screens/EntityLists.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Exp"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Experiência"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "mstat.exp"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Fala"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -719,6 +791,7 @@ msgid "Ficha do recurso"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Filtrar"
 msgstr ""
 
@@ -827,6 +900,7 @@ msgstr ""
 #: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/ItemsScreen.tsx
+#: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "ID"
 msgstr ""
@@ -860,12 +934,24 @@ msgstr ""
 msgid "incluir recursos sem nome ou fora dos mapas"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "incluir subquests"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
 msgid "Inicia quest"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
 msgid "Inicia quests"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Iniciada ao usar"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Início"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -882,6 +968,7 @@ msgid "list.TASKMATTER_ESSENCE"
 msgstr ""
 
 #: src/layout/Shell.tsx
+#: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Itens"
 msgstr ""
@@ -943,11 +1030,13 @@ msgid "Mais"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Mapa"
 msgstr ""
 
 #: src/layout/Shell.tsx
 #: src/screens/HomeScreen.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Mapas"
 msgstr ""
 
@@ -985,6 +1074,10 @@ msgstr ""
 msgid "class.9"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Moedas"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "mstat.coins"
@@ -1015,6 +1108,7 @@ msgstr ""
 #: src/layout/Shell.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Monstros"
 msgstr ""
 
@@ -1059,6 +1153,7 @@ msgstr ""
 #: src/screens/HomeScreen.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/ItemsScreen.tsx
+#: src/screens/QuestsMaps.tsx
 #: src/screens/RecordScreen.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Não foi possível carregar os dados. Tente de novo em alguns instantes."
@@ -1072,9 +1167,17 @@ msgstr ""
 msgid "Necessário"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Necessário para aceitar"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "quest.use.prem_item"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Nenhum npcgen.data foi importado para esta versão."
 msgstr ""
 
 #: src/ui/ClassChips.tsx
@@ -1089,6 +1192,7 @@ msgstr ""
 #: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 #: src/screens/ItemsScreen.tsx
+#: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Nível"
 msgstr ""
@@ -1099,7 +1203,16 @@ msgid "mstat.level"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Nível {b}"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Nível {lv}"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "nível {n}"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -1112,8 +1225,13 @@ msgid "Nível exigido"
 msgstr ""
 
 #: src/screens/ItemsScreen.tsx
+#: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Nome"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Nome da quest"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
@@ -1165,7 +1283,20 @@ msgstr ""
 #: src/layout/Shell.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "NPCs"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "O minimapa mostra {s} de {tt} pontos (amostra uniforme)."
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Objetivos"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Obter de jogadores"
 msgstr ""
 
 #: src/screens/ItemScreen.tsx
@@ -1185,6 +1316,10 @@ msgstr ""
 #: src/screens/EntityLists.tsx
 #: src/screens/ItemScreen.tsx
 msgid "Onde"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Opção"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1225,6 +1360,14 @@ msgstr ""
 msgid "passo"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Pasta"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Pasta do mapa {path} · {spawns} pontos de spawn"
+msgstr ""
+
 #: src/ui/ItemParts.tsx
 msgid "Peças"
 msgstr ""
@@ -1232,6 +1375,26 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/domain.ts
 msgid "list.ELEMENT_ESSENCE"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "reward.variant.event"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "reward.variant.ratio"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "reward.variant.carrier"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "reward.variant.items"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -1256,10 +1419,23 @@ msgstr ""
 msgid "Pode invocar ao coletar"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Pontos"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Pontos de spawn"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Pontos de spawn do npcgen.data de cada mapa. As coordenadas aparecem como o jogo as mostra."
+msgstr ""
+
 #: src/ui/MiniMap.tsx
 msgid "Pontos de spawn em {name}"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
 #: src/ui/Locations.tsx
 msgid "Posição"
 msgstr ""
@@ -1287,6 +1463,10 @@ msgstr ""
 msgid "list.PROJECTILE_ESSENCE"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Próxima"
+msgstr ""
+
 #: src/ui/Pager.tsx
 msgid "Próxima página"
 msgstr ""
@@ -1305,6 +1485,7 @@ msgid "Qualquer mapa"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Qualquer nível"
 msgstr ""
 
@@ -1321,6 +1502,7 @@ msgid "Quando"
 msgstr ""
 
 #: src/screens/ItemScreen.tsx
+#: src/screens/QuestsMaps.tsx
 #: src/ui/Locations.tsx
 msgid "Quantidade"
 msgstr ""
@@ -1331,13 +1513,31 @@ msgstr ""
 
 #: src/screens/EntityDetails.tsx
 #: src/screens/ItemScreen.tsx
+#: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Quest"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Quest · ID {qid}"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Quest #{id}"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Quest #{id} não encontrada"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Quest #{qid}"
 msgstr ""
 
 #: src/layout/Shell.tsx
 #: src/screens/EntityDetails.tsx
 #: src/screens/HomeScreen.tsx
+#: src/screens/QuestsMaps.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Quests"
 msgstr ""
@@ -1350,6 +1550,10 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.task_in"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Recebido ao aceitar"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
@@ -1380,8 +1584,21 @@ msgstr ""
 msgid "Receitas"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "talk.award"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
 msgid "Recompensa de quest"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Recompensas"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Recompensas de ranking"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
@@ -1409,6 +1626,7 @@ msgstr ""
 #: src/layout/Shell.tsx
 #: src/screens/EntityLists.tsx
 #: src/screens/HomeScreen.tsx
+#: src/screens/QuestsMaps.tsx
 msgid "Recursos"
 msgstr ""
 
@@ -1445,9 +1663,17 @@ msgstr ""
 msgid "relation.mine"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Reputação"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "req.reputation"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Requer"
 msgstr ""
 
 #: src/ui/ItemParts.tsx
@@ -1506,6 +1732,15 @@ msgstr ""
 msgid "Seções"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Segue"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/i18n/vocab.ts
+msgid "talk.unqualified"
+msgstr ""
+
 #: src/screens/EntityDetails.tsx
 msgid "Serviço:"
 msgstr ""
@@ -1530,8 +1765,16 @@ msgstr ""
 msgid "Stats"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Subquests"
+msgstr ""
+
 #: src/screens/EntityLists.tsx
 msgid "Subtipo"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Também dá {count} título(s): {list}"
 msgstr ""
 
 #: src/layout/Footer.tsx
@@ -1569,6 +1812,10 @@ msgstr ""
 msgid "Tempo de criação"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Tempo limite {limit}"
+msgstr ""
+
 #: src/screens/ErrorScreen.tsx
 msgid "Tentar de novo"
 msgstr ""
@@ -1576,6 +1823,10 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "element.earth"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Textos"
 msgstr ""
 
 #: src/screens/EntityLists.tsx
@@ -1593,8 +1844,20 @@ msgstr ""
 msgid "Tipos de item"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Tipos de spawn"
+msgstr ""
+
 #: src/ui/ClassChips.tsx
 msgid "Todas as classes"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Todas as configurações"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Todo valor escalar do tasks.data diferente do padrão (nomes do Universal Data Editor)."
 msgstr ""
 
 #: src/ui/FieldsTable.tsx
@@ -1635,8 +1898,16 @@ msgstr ""
 msgid "service.transport"
 msgstr ""
 
+#: src/screens/QuestsMaps.tsx
+msgid "Tributo"
+msgstr ""
+
 #: src/ui/Pager.tsx
 msgid "Última página"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Um destes (sorteado)"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -1699,6 +1970,10 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.equipbind"
+msgstr ""
+
+#: src/screens/QuestsMaps.tsx
+msgid "Visão geral"
 msgstr ""
 
 #. js-lingui-explicit-id

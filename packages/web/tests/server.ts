@@ -18,6 +18,14 @@ import resourceTypes from './fixtures/resource-types.json';
 import recipes from './fixtures/recipes.json';
 import recipe4983 from './fixtures/recipe-4983.json';
 import recipeTypes from './fixtures/recipe-types.json';
+import quests from './fixtures/quests.json';
+import quest1467 from './fixtures/quest-1467.json';
+import quest1518 from './fixtures/quest-1518.json';
+import quest21999 from './fixtures/quest-21999.json';
+import quest436 from './fixtures/quest-436.json';
+import mapsList from './fixtures/maps-list.json';
+import mapA44Mon from './fixtures/map-a44-mon.json';
+import mapA44Res from './fixtures/map-a44-res.json';
 
 /** Lista: a página da fixture; um filtro que não bate nada devolve vazio. */
 const list = (data: { rows: unknown[] }) => ({ request }: { request: Request }) => {
@@ -63,6 +71,13 @@ export const handlers = [
   http.get('*/api/:ds/recipes', list(recipes)),
   http.get('*/api/:ds/recipes/:id', one({ '4983': recipe4983 }, 'recipe')),
   http.get('*/api/:ds/filters/recipe-types', () => HttpResponse.json(recipeTypes)),
+  http.get('*/api/:ds/quests', list(quests)),
+  http.get('*/api/:ds/quests/:id', one({ '1467': quest1467, '1518': quest1518, '21999': quest21999, '436': quest436 }, 'quest')),
+  http.get('*/api/:ds/maps', () => HttpResponse.json(mapsList)),
+  http.get('*/api/:ds/maps/:path', ({ params, request }) => {
+    if (params.path !== 'a44') return notFound('map', String(params.path));
+    return HttpResponse.json(new URL(request.url).searchParams.get('tab') === 'res' ? mapA44Res : mapA44Mon);
+  }),
   http.get('*/api/:ds/items/:id', ({ params }) => {
     const id = String(params.id);
     return id in ITEMS ? HttpResponse.json(ITEMS[id]) : notFound('item', id);

@@ -139,3 +139,16 @@ const SERVICES: Record<string, MessageDescriptor> = {
 export const monsterStatLabel = pick(MONSTER_STATS);
 /** Serviço do NPC pelo nome do campo (sell, make, task_out…); sem tradução, o nome do campo legível. */
 export const serviceLabel = (i18n: I18n, core: string) => (SERVICES[core] ? i18n._(SERVICES[core]) : humanizeField(core));
+
+const QUEST_VOCAB: Record<string, MessageDescriptor> = {
+  ratio: msg({ id: 'reward.variant.ratio', message: 'Pela proporção de conclusão' }),
+  items: msg({ id: 'reward.variant.items', message: 'Pelos itens entregues' }),
+  event: msg({ id: 'reward.variant.event', message: 'Pela pontuação do evento' }),
+  carrier: msg({ id: 'reward.variant.carrier', message: 'Pelo HP da escolta' }),
+  deliver: msg({ id: 'talk.deliver', message: 'Ao aceitar' }),
+  unqualified: msg({ id: 'talk.unqualified', message: 'Sem os requisitos' }),
+  deliver_item: msg({ id: 'talk.deliver_item', message: 'Entrega de item' }),
+  progress: msg({ id: 'talk.progress', message: 'Em andamento' }),
+  award: msg({ id: 'talk.award', message: 'Recompensa' }),
+};
+export const questVocab = pick(QUEST_VOCAB);

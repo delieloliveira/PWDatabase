@@ -8603,6 +8603,2043 @@
           }
         }
       }
+    },
+    "/{ds}/quests": {
+      "get": {
+        "summary": "Quests (só as de topo, salvo all=1) com filtros de nome e faixa de nível",
+        "tags": [
+          "Quests"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "in": "query",
+            "name": "q",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "in": "query",
+            "name": "lv",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "in": "query",
+            "name": "all",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 1
+            },
+            "in": "query",
+            "name": "page",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "in": "query",
+            "name": "sort",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "asc"
+            },
+            "in": "query",
+            "name": "dir",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "ds",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "lvlMin": {
+                            "type": "integer"
+                          },
+                          "lvlMax": {
+                            "type": "integer"
+                          },
+                          "exp": {
+                            "type": "number"
+                          },
+                          "gold": {
+                            "type": "number"
+                          },
+                          "subCount": {
+                            "type": "integer"
+                          },
+                          "startNpc": {
+                            "type": "object",
+                            "properties": {
+                              "list": {
+                                "type": "integer"
+                              },
+                              "listName": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "item",
+                                  "monster",
+                                  "npc",
+                                  "recipe",
+                                  "resource",
+                                  "record"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "list",
+                              "listName",
+                              "id",
+                              "name",
+                              "kind"
+                            ],
+                            "additionalProperties": false,
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "lvlMin",
+                          "lvlMax",
+                          "exp",
+                          "gold",
+                          "subCount",
+                          "startNpc"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "perPage": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "rows",
+                    "total",
+                    "page",
+                    "perPage"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_FOUND"
+                      ]
+                    },
+                    "entity": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "entity",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{ds}/quests/{id}": {
+      "get": {
+        "summary": "Quest: cadeia, overview, objetivos, recompensas, subquests, textos, diálogos e configurações",
+        "tags": [
+          "Quests"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "ds",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "quest": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "plainName": {
+                          "type": "string"
+                        },
+                        "lvlMin": {
+                          "type": "integer"
+                        },
+                        "lvlMax": {
+                          "type": "integer"
+                        },
+                        "timeLimit": {
+                          "type": "number"
+                        },
+                        "type": {
+                          "type": "integer"
+                        },
+                        "parent": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "plainName",
+                        "lvlMin",
+                        "lvlMax",
+                        "timeLimit",
+                        "type",
+                        "parent"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "chain": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "lvlMin": {
+                            "type": "integer"
+                          },
+                          "lvlMax": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "lvlMin",
+                          "lvlMax"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "overview": {
+                      "type": "object",
+                      "properties": {
+                        "givers": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "npc": {
+                                "type": "object",
+                                "properties": {
+                                  "list": {
+                                    "type": "integer"
+                                  },
+                                  "listName": {
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "item",
+                                      "monster",
+                                      "npc",
+                                      "recipe",
+                                      "resource",
+                                      "record"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "list",
+                                  "listName",
+                                  "id",
+                                  "name",
+                                  "kind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "where": {
+                                "type": "object",
+                                "properties": {
+                                  "maps": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "path": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "points": {
+                                          "type": "integer"
+                                        },
+                                        "at": {
+                                          "type": "object",
+                                          "properties": {
+                                            "x": {
+                                              "type": "integer"
+                                            },
+                                            "y": {
+                                              "type": "integer"
+                                            },
+                                            "h": {
+                                              "type": "integer"
+                                            }
+                                          },
+                                          "required": [
+                                            "x",
+                                            "y",
+                                            "h"
+                                          ],
+                                          "additionalProperties": false,
+                                          "nullable": true
+                                        }
+                                      },
+                                      "required": [
+                                        "path",
+                                        "name",
+                                        "points",
+                                        "at"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "more": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "maps",
+                                  "more"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "npc",
+                              "where"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "starterItems": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "icon": {
+                                "type": "integer"
+                              },
+                              "color": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "icon",
+                              "color"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "takers": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "npc": {
+                                "type": "object",
+                                "properties": {
+                                  "list": {
+                                    "type": "integer"
+                                  },
+                                  "listName": {
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "item",
+                                      "monster",
+                                      "npc",
+                                      "recipe",
+                                      "resource",
+                                      "record"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "list",
+                                  "listName",
+                                  "id",
+                                  "name",
+                                  "kind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "where": {
+                                "type": "object",
+                                "properties": {
+                                  "maps": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "path": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "points": {
+                                          "type": "integer"
+                                        },
+                                        "at": {
+                                          "type": "object",
+                                          "properties": {
+                                            "x": {
+                                              "type": "integer"
+                                            },
+                                            "y": {
+                                              "type": "integer"
+                                            },
+                                            "h": {
+                                              "type": "integer"
+                                            }
+                                          },
+                                          "required": [
+                                            "x",
+                                            "y",
+                                            "h"
+                                          ],
+                                          "additionalProperties": false,
+                                          "nullable": true
+                                        }
+                                      },
+                                      "required": [
+                                        "path",
+                                        "name",
+                                        "points",
+                                        "at"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "more": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "maps",
+                                  "more"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "npc",
+                              "where"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "follows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "lvlMin": {
+                                "type": "integer"
+                              },
+                              "lvlMax": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "lvlMin",
+                              "lvlMax"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "requires": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "quest": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "lvlMin": {
+                                    "type": "integer"
+                                  },
+                                  "lvlMax": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "lvlMin",
+                                  "lvlMax"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "quest"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "excludes": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "quest": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "lvlMin": {
+                                    "type": "integer"
+                                  },
+                                  "lvlMax": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "lvlMin",
+                                  "lvlMax"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "quest"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "next": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "quest": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "lvlMin": {
+                                    "type": "integer"
+                                  },
+                                  "lvlMax": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "lvlMin",
+                                  "lvlMax"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "quest"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "unlocks": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer"
+                            },
+                            "rows": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "lvlMin": {
+                                    "type": "integer"
+                                  },
+                                  "lvlMax": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "lvlMin",
+                                  "lvlMax"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "total",
+                            "rows"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "givers",
+                        "starterItems",
+                        "takers",
+                        "follows",
+                        "requires",
+                        "excludes",
+                        "next",
+                        "unlocks"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "objectives": {
+                      "type": "object",
+                      "properties": {
+                        "kill": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "monster": {
+                                "type": "object",
+                                "properties": {
+                                  "list": {
+                                    "type": "integer"
+                                  },
+                                  "listName": {
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "item",
+                                      "monster",
+                                      "npc",
+                                      "recipe",
+                                      "resource",
+                                      "record"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "list",
+                                  "listName",
+                                  "id",
+                                  "name",
+                                  "kind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "amount": {
+                                "type": "integer"
+                              },
+                              "where": {
+                                "type": "object",
+                                "properties": {
+                                  "maps": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "path": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "points": {
+                                          "type": "integer"
+                                        },
+                                        "at": {
+                                          "type": "object",
+                                          "properties": {
+                                            "x": {
+                                              "type": "integer"
+                                            },
+                                            "y": {
+                                              "type": "integer"
+                                            },
+                                            "h": {
+                                              "type": "integer"
+                                            }
+                                          },
+                                          "required": [
+                                            "x",
+                                            "y",
+                                            "h"
+                                          ],
+                                          "additionalProperties": false,
+                                          "nullable": true
+                                        }
+                                      },
+                                      "required": [
+                                        "path",
+                                        "name",
+                                        "points",
+                                        "at"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "more": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "maps",
+                                  "more"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "collect": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "item": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "integer"
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "icon": {
+                                        "type": "integer"
+                                      },
+                                      "color": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "name",
+                                      "icon",
+                                      "color"
+                                    ],
+                                    "additionalProperties": false,
+                                    "nullable": true
+                                  },
+                                  "amount": {
+                                    "type": "integer"
+                                  },
+                                  "prob": {
+                                    "type": "number",
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "item",
+                                  "amount",
+                                  "prob"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "monster",
+                              "amount",
+                              "where",
+                              "collect"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "wantItem": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "item": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "icon": {
+                                    "type": "integer"
+                                  },
+                                  "color": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "icon",
+                                  "color"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              },
+                              "amount": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "item",
+                              "amount"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pkItem": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "item": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "icon": {
+                                    "type": "integer"
+                                  },
+                                  "color": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "icon",
+                                  "color"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              },
+                              "amount": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "item",
+                              "amount"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "premItem": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "item": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "icon": {
+                                    "type": "integer"
+                                  },
+                                  "color": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "icon",
+                                  "color"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              },
+                              "amount": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "item",
+                              "amount"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "given": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "item": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "icon": {
+                                    "type": "integer"
+                                  },
+                                  "color": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "icon",
+                                  "color"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              },
+                              "amount": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "item",
+                              "amount"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "contrib": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "list": {
+                                "type": "integer"
+                              },
+                              "listName": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "item",
+                                  "monster",
+                                  "npc",
+                                  "recipe",
+                                  "resource",
+                                  "record"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "list",
+                              "listName",
+                              "id",
+                              "name",
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "kill",
+                        "wantItem",
+                        "pkItem",
+                        "premItem",
+                        "given",
+                        "contrib"
+                      ],
+                      "additionalProperties": false,
+                      "nullable": true
+                    },
+                    "rewards": {
+                      "type": "object",
+                      "properties": {
+                        "exp": {
+                          "type": "number"
+                        },
+                        "sp": {
+                          "type": "number"
+                        },
+                        "gold": {
+                          "type": "number"
+                        },
+                        "rep": {
+                          "type": "number"
+                        },
+                        "groups": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "variant": {
+                                "type": "string"
+                              },
+                              "tier": {
+                                "type": "integer"
+                              },
+                              "tierCount": {
+                                "type": "integer"
+                              },
+                              "pools": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "pool": {
+                                      "type": "integer"
+                                    },
+                                    "random": {
+                                      "type": "boolean"
+                                    },
+                                    "rows": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "integer"
+                                          },
+                                          "item": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "integer"
+                                              },
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "icon": {
+                                                "type": "integer"
+                                              },
+                                              "color": {
+                                                "type": "integer"
+                                              }
+                                            },
+                                            "required": [
+                                              "id",
+                                              "name",
+                                              "icon",
+                                              "color"
+                                            ],
+                                            "additionalProperties": false,
+                                            "nullable": true
+                                          },
+                                          "amount": {
+                                            "type": "integer"
+                                          },
+                                          "prob": {
+                                            "type": "number",
+                                            "nullable": true
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "item",
+                                          "amount",
+                                          "prob"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "pool",
+                                    "random",
+                                    "rows"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "variant",
+                              "tier",
+                              "tierCount",
+                              "pools"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pqAward": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "item": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "icon": {
+                                    "type": "integer"
+                                  },
+                                  "color": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "icon",
+                                  "color"
+                                ],
+                                "additionalProperties": false,
+                                "nullable": true
+                              },
+                              "amount": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "item",
+                              "amount"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "titles": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        }
+                      },
+                      "required": [
+                        "exp",
+                        "sp",
+                        "gold",
+                        "rep",
+                        "groups",
+                        "pqAward",
+                        "titles"
+                      ],
+                      "additionalProperties": false,
+                      "nullable": true
+                    },
+                    "subquests": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "quest": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "lvlMin": {
+                                "type": "integer"
+                              },
+                              "lvlMax": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "lvlMin",
+                              "lvlMax"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "subCount": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "quest",
+                          "subCount"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "texts": {
+                      "type": "object",
+                      "properties": {
+                        "descr": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "okText": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "noText": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "tribute": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "descr",
+                        "okText",
+                        "noText",
+                        "tribute"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "talk": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string"
+                          },
+                          "windows": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "options": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "text",
+                                "options"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "windows"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "props": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "quest",
+                    "chain",
+                    "overview",
+                    "objectives",
+                    "rewards",
+                    "subquests",
+                    "texts",
+                    "talk",
+                    "props"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_FOUND"
+                      ]
+                    },
+                    "entity": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "entity",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{ds}/maps": {
+      "get": {
+        "summary": "Mapas com contagens de monstros, NPCs e recursos",
+        "tags": [
+          "Mapas"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "ds",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "monsters": {
+                        "type": "integer"
+                      },
+                      "npcs": {
+                        "type": "integer"
+                      },
+                      "resources": {
+                        "type": "integer"
+                      },
+                      "spawns": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "name",
+                      "monsters",
+                      "npcs",
+                      "resources",
+                      "spawns"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_FOUND"
+                      ]
+                    },
+                    "entity": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "entity",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{ds}/maps/{path}": {
+      "get": {
+        "summary": "Mapa: aba (mon, npc, res), tabela e até 2.500 pontos para o minimapa",
+        "tags": [
+          "Mapas"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "in": "query",
+            "name": "tab",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "path",
+            "name": "ds",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "in": "path",
+            "name": "path",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "map": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "spawns": {
+                          "type": "integer"
+                        },
+                        "rows": {
+                          "type": "integer"
+                        },
+                        "cols": {
+                          "type": "integer"
+                        },
+                        "image": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "name",
+                        "spawns",
+                        "rows",
+                        "cols",
+                        "image"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "tab": {
+                      "type": "string",
+                      "enum": [
+                        "mon",
+                        "npc",
+                        "res"
+                      ]
+                    },
+                    "counts": {
+                      "type": "object",
+                      "properties": {
+                        "mon": {
+                          "type": "integer"
+                        },
+                        "npc": {
+                          "type": "integer"
+                        },
+                        "res": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "mon",
+                        "npc",
+                        "res"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "record": {
+                            "type": "object",
+                            "properties": {
+                              "list": {
+                                "type": "integer"
+                              },
+                              "listName": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "item",
+                                  "monster",
+                                  "npc",
+                                  "recipe",
+                                  "resource",
+                                  "record"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "list",
+                              "listName",
+                              "id",
+                              "name",
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "level": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "points": {
+                            "type": "integer"
+                          },
+                          "num": {
+                            "type": "integer"
+                          },
+                          "at": {
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "integer"
+                              },
+                              "y": {
+                                "type": "integer"
+                              },
+                              "h": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "x",
+                              "y",
+                              "h"
+                            ],
+                            "additionalProperties": false,
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "record",
+                          "level",
+                          "points",
+                          "num",
+                          "at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "type": "integer"
+                          },
+                          "y": {
+                            "type": "integer"
+                          },
+                          "extX": {
+                            "type": "number"
+                          },
+                          "extZ": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "extX",
+                          "extZ"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "totalPoints": {
+                      "type": "integer"
+                    },
+                    "bounds": {
+                      "type": "array",
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "items": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "integer"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "map",
+                    "tab",
+                    "counts",
+                    "rows",
+                    "points",
+                    "totalPoints",
+                    "bounds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "NOT_FOUND"
+                      ]
+                    },
+                    "entity": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "entity",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "servers": [

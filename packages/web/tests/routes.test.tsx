@@ -9,7 +9,7 @@ test('/ redireciona para a Versão padrão', async () => {
 
 test('/pw155/mapas mostra a seção, não a home (prefixo opcional sem ambiguidade)', async () => {
   renderAt('/pw155/mapas');
-  expect(await screen.findByText('Em construção')).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: 'Mapas' })).toBeInTheDocument();
   expect(screen.queryByRole('heading', { level: 1, name: 'PW 1.5.5' })).toBeNull();
 });
 

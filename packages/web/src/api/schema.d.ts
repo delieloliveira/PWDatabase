@@ -2848,6 +2848,649 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{ds}/quests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quests (só as de topo, salvo all=1) com filtros de nome e faixa de nível */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    lv?: string;
+                    all?: boolean;
+                    page?: number;
+                    sort?: string;
+                    dir?: "asc" | "desc";
+                };
+                header?: never;
+                path: {
+                    ds: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            rows: {
+                                id: number;
+                                name: string;
+                                lvlMin: number;
+                                lvlMax: number;
+                                exp: number;
+                                gold: number;
+                                subCount: number;
+                                startNpc: {
+                                    list: number;
+                                    listName: string;
+                                    id: number;
+                                    name: string | null;
+                                    /** @enum {string} */
+                                    kind: "item" | "monster" | "npc" | "recipe" | "resource" | "record";
+                                } | null;
+                            }[];
+                            total: number;
+                            page: number;
+                            perPage: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            code: "NOT_FOUND";
+                            entity: string;
+                            id: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{ds}/quests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quest: cadeia, overview, objetivos, recompensas, subquests, textos, diálogos e configurações */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    ds: string;
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            quest: {
+                                id: number;
+                                name: string;
+                                plainName: string;
+                                lvlMin: number;
+                                lvlMax: number;
+                                timeLimit: number;
+                                type: number;
+                                parent: number;
+                            };
+                            chain: {
+                                id: number;
+                                name: string;
+                                lvlMin: number;
+                                lvlMax: number;
+                            }[];
+                            overview: {
+                                givers: {
+                                    npc: {
+                                        list: number;
+                                        listName: string;
+                                        id: number;
+                                        name: string | null;
+                                        /** @enum {string} */
+                                        kind: "item" | "monster" | "npc" | "recipe" | "resource" | "record";
+                                    };
+                                    where: {
+                                        maps: {
+                                            path: string;
+                                            name: string;
+                                            points: number;
+                                            at: {
+                                                x: number;
+                                                y: number;
+                                                h: number;
+                                            } | null;
+                                        }[];
+                                        more: number;
+                                    };
+                                }[];
+                                starterItems: {
+                                    id: number;
+                                    name: string;
+                                    icon: number;
+                                    color: number;
+                                }[];
+                                takers: {
+                                    npc: {
+                                        list: number;
+                                        listName: string;
+                                        id: number;
+                                        name: string | null;
+                                        /** @enum {string} */
+                                        kind: "item" | "monster" | "npc" | "recipe" | "resource" | "record";
+                                    };
+                                    where: {
+                                        maps: {
+                                            path: string;
+                                            name: string;
+                                            points: number;
+                                            at: {
+                                                x: number;
+                                                y: number;
+                                                h: number;
+                                            } | null;
+                                        }[];
+                                        more: number;
+                                    };
+                                }[];
+                                follows: {
+                                    id: number;
+                                    name: string;
+                                    lvlMin: number;
+                                    lvlMax: number;
+                                }[];
+                                requires: {
+                                    id: number;
+                                    quest: {
+                                        id: number;
+                                        name: string;
+                                        lvlMin: number;
+                                        lvlMax: number;
+                                    } | null;
+                                }[];
+                                excludes: {
+                                    id: number;
+                                    quest: {
+                                        id: number;
+                                        name: string;
+                                        lvlMin: number;
+                                        lvlMax: number;
+                                    } | null;
+                                }[];
+                                next: {
+                                    id: number;
+                                    quest: {
+                                        id: number;
+                                        name: string;
+                                        lvlMin: number;
+                                        lvlMax: number;
+                                    } | null;
+                                }[];
+                                unlocks: {
+                                    total: number;
+                                    rows: {
+                                        id: number;
+                                        name: string;
+                                        lvlMin: number;
+                                        lvlMax: number;
+                                    }[];
+                                };
+                            };
+                            objectives: {
+                                kill: {
+                                    monster: {
+                                        list: number;
+                                        listName: string;
+                                        id: number;
+                                        name: string | null;
+                                        /** @enum {string} */
+                                        kind: "item" | "monster" | "npc" | "recipe" | "resource" | "record";
+                                    };
+                                    amount: number;
+                                    where: {
+                                        maps: {
+                                            path: string;
+                                            name: string;
+                                            points: number;
+                                            at: {
+                                                x: number;
+                                                y: number;
+                                                h: number;
+                                            } | null;
+                                        }[];
+                                        more: number;
+                                    };
+                                    collect: {
+                                        id: number;
+                                        item: {
+                                            id: number;
+                                            name: string;
+                                            icon: number;
+                                            color: number;
+                                        } | null;
+                                        amount: number;
+                                        prob: number | null;
+                                    } | null;
+                                }[];
+                                wantItem: {
+                                    id: number;
+                                    item: {
+                                        id: number;
+                                        name: string;
+                                        icon: number;
+                                        color: number;
+                                    } | null;
+                                    amount: number;
+                                }[];
+                                pkItem: {
+                                    id: number;
+                                    item: {
+                                        id: number;
+                                        name: string;
+                                        icon: number;
+                                        color: number;
+                                    } | null;
+                                    amount: number;
+                                }[];
+                                premItem: {
+                                    id: number;
+                                    item: {
+                                        id: number;
+                                        name: string;
+                                        icon: number;
+                                        color: number;
+                                    } | null;
+                                    amount: number;
+                                }[];
+                                given: {
+                                    id: number;
+                                    item: {
+                                        id: number;
+                                        name: string;
+                                        icon: number;
+                                        color: number;
+                                    } | null;
+                                    amount: number;
+                                }[];
+                                contrib: {
+                                    list: number;
+                                    listName: string;
+                                    id: number;
+                                    name: string | null;
+                                    /** @enum {string} */
+                                    kind: "item" | "monster" | "npc" | "recipe" | "resource" | "record";
+                                }[];
+                            } | null;
+                            rewards: {
+                                exp: number;
+                                sp: number;
+                                gold: number;
+                                rep: number;
+                                groups: {
+                                    variant: string;
+                                    tier: number;
+                                    tierCount: number;
+                                    pools: {
+                                        pool: number;
+                                        random: boolean;
+                                        rows: {
+                                            id: number;
+                                            item: {
+                                                id: number;
+                                                name: string;
+                                                icon: number;
+                                                color: number;
+                                            } | null;
+                                            amount: number;
+                                            prob: number | null;
+                                        }[];
+                                    }[];
+                                }[];
+                                pqAward: {
+                                    id: number;
+                                    item: {
+                                        id: number;
+                                        name: string;
+                                        icon: number;
+                                        color: number;
+                                    } | null;
+                                    amount: number;
+                                }[];
+                                titles: number[];
+                            } | null;
+                            subquests: {
+                                quest: {
+                                    id: number;
+                                    name: string;
+                                    lvlMin: number;
+                                    lvlMax: number;
+                                };
+                                subCount: number;
+                            }[];
+                            texts: {
+                                descr: string | null;
+                                okText: string | null;
+                                noText: string | null;
+                                tribute: string | null;
+                            };
+                            talk: {
+                                kind: string;
+                                windows: {
+                                    text: string;
+                                    options: string[];
+                                }[];
+                            }[];
+                            props: {
+                                key: string;
+                                value: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            code: "NOT_FOUND";
+                            entity: string;
+                            id: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{ds}/maps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mapas com contagens de monstros, NPCs e recursos */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    ds: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            path: string;
+                            name: string;
+                            monsters: number;
+                            npcs: number;
+                            resources: number;
+                            spawns: number;
+                        }[];
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            code: "NOT_FOUND";
+                            entity: string;
+                            id: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{ds}/maps/{path}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mapa: aba (mon, npc, res), tabela e até 2.500 pontos para o minimapa */
+        get: {
+            parameters: {
+                query?: {
+                    tab?: string;
+                };
+                header?: never;
+                path: {
+                    ds: string;
+                    path: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            map: {
+                                path: string;
+                                name: string;
+                                spawns: number;
+                                rows: number;
+                                cols: number;
+                                image: string | null;
+                            };
+                            /** @enum {string} */
+                            tab: "mon" | "npc" | "res";
+                            counts: {
+                                mon: number;
+                                npc: number;
+                                res: number;
+                            };
+                            rows: {
+                                record: {
+                                    list: number;
+                                    listName: string;
+                                    id: number;
+                                    name: string | null;
+                                    /** @enum {string} */
+                                    kind: "item" | "monster" | "npc" | "recipe" | "resource" | "record";
+                                };
+                                level: number | null;
+                                points: number;
+                                num: number;
+                                at: {
+                                    x: number;
+                                    y: number;
+                                    h: number;
+                                } | null;
+                            }[];
+                            points: {
+                                x: number;
+                                y: number;
+                                extX: number;
+                                extZ: number;
+                            }[];
+                            totalPoints: number;
+                            bounds: [
+                                number,
+                                number,
+                                number,
+                                number
+                            ];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            code: "NOT_FOUND";
+                            entity: string;
+                            id: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
