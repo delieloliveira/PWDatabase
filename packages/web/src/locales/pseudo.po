@@ -439,24 +439,8 @@ msgstr ""
 msgid "Busca: {q} · PW Database"
 msgstr ""
 
-#: src/screens/HomeScreen.tsx
-msgid "Buscar"
-msgstr ""
-
-#: src/screens/HomeScreen.tsx
-msgid "Buscar {totalItems} itens, {totalQuests} quests, NPCs e monstros"
-msgstr ""
-
 #: src/layout/Shell.tsx
 msgid "Buscar itens, monstros, NPCs, quests ou ID"
-msgstr ""
-
-#: src/screens/HomeScreen.tsx
-msgid "Buscar nesta Versão"
-msgstr ""
-
-#: src/screens/HomeScreen.tsx
-msgid "Buscar no banco de dados"
 msgstr ""
 
 #: src/layout/Shell.tsx

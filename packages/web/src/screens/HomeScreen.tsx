@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate, useParams, useRouteContext } from '@tanstack/react-router';
+import { Link, useParams, useRouteContext } from '@tanstack/react-router';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { plural } from '@lingui/core/macro';
 import { homeQuery, type HomeCounts } from '../api/client';
@@ -9,13 +9,12 @@ import { formatInteger } from '../ui/format';
 
 type SectionPath = 'monstros' | 'npcs' | 'recursos' | 'receitas' | 'mapas' | 'quests';
 
-/** Página inicial: busca grande e um cartão por Grupo e por seção, com as contagens (site/pages/home.php). */
+/** Página inicial: um cartão por Grupo e por seção, com as contagens (site/pages/home.php); a busca fica na navbar. */
 export function HomeScreen() {
   const { t, i18n } = useLingui();
   const { dataset, locale } = useRouteContext({ from: '/{-$lang}/$version' });
   const { lang, version } = useParams({ from: '/{-$lang}/$version' });
   const home = useQuery(homeQuery(dataset.key));
-  const navigate = useNavigate();
 
   const title = dataset.title;
   useEffect(() => {
@@ -31,8 +30,6 @@ export function HomeScreen() {
   }
   const h: HomeCounts | undefined = home.data;
   const n = (value: number) => formatInteger(value, locale);
-  const totalItems = h ? n(h.groups.reduce((sum, g) => sum + g.count, 0)) : '';
-  const totalQuests = h ? n(h.quests) : '';
 
   const sections: { path: SectionPath; title: string; meta: string; show: boolean }[] = h
     ? [
@@ -47,31 +44,8 @@ export function HomeScreen() {
 
   return (
     <>
-      <header className="page-header">
-        <h1>{dataset.title}</h1>
-      </header>
-      <form
-        role="search"
-        aria-label={t`Buscar nesta Versão`}
-        className="search-form home-search"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const q = String(new FormData(e.currentTarget).get('q') ?? '').trim();
-          void navigate({ to: '/{-$lang}/$version/busca', params: { lang, version }, search: { q } });
-        }}
-      >
-        <input
-          type="search"
-          name="q"
-          className="input"
-          autoFocus
-          aria-label={t`Buscar no banco de dados`}
-          placeholder={h ? t`Buscar ${totalItems} itens, ${totalQuests} quests, NPCs e monstros` : undefined}
-        />
-        <button type="submit" className="btn btn-primary">
-          <Trans>Buscar</Trans>
-        </button>
-      </form>
+      {/* título e busca estão na navbar; o h1 continua para quem usa leitor de tela */}
+      <h1 className="sr-only">{dataset.title}</h1>
       <section className="home-cards" aria-busy={home.isPending}>
         {h?.groups
           .filter((g) => g.count > 0)

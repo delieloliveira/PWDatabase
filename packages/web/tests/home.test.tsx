@@ -12,10 +12,10 @@ test('home mostra o título e os cartões em pt-BR', async () => {
   expect(armas).toHaveAttribute('href', '/pw155/itens?g=weapons');
   expect(screen.getByRole('link', { name: /Monstros.*7\.746 monstros/ })).toHaveAttribute('href', '/pw155/monstros');
   expect(screen.getByRole('link', { name: /Quests.*13\.951 quests/ })).toHaveAttribute('href', '/pw155/quests');
-  expect(screen.getByRole('searchbox', { name: 'Buscar no banco de dados' })).toHaveAttribute(
-    'placeholder',
-    'Buscar 5.126 itens, 13.951 quests, NPCs e monstros'
-  );
+  // título e busca ficam na navbar: na home só os cartões (o h1 é só para leitor de tela)
+  expect(screen.getByRole('heading', { level: 1, name: 'PW 1.5.5' })).toHaveClass('sr-only');
+  expect(screen.getAllByRole('searchbox')).toHaveLength(1);
+  expect(screen.queryByRole('button', { name: 'Buscar' })).toBeNull();
   await waitFor(() => expect(document.title).toBe('PW 1.5.5 · PW Database'));
 });
 

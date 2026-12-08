@@ -22,8 +22,6 @@
 .tab:hover { color: var(--color-text); }
 .tab.is-active { color: var(--color-text); border-bottom-color: var(--color-accent); }
 .tab-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
-.home-search { margin: 8px 0 20px; }
-.home-search .input { width: min(640px, 100%); font-size: 16px; }
 .home-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .home-card { color: inherit; text-decoration: none; border: 1px solid var(--color-divider); }
 .home-card:hover, .home-card:focus-visible { border-color: var(--color-accent); }
