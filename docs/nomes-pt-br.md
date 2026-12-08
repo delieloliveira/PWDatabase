@@ -1,4 +1,6 @@
-# Nomes em pt-BR dos grupos e das listas de itens — proposta para revisão
+# Nomes em pt-BR dos grupos e das listas de itens
+
+> **Aplicado em 2026-12-08** (`packages/web/src/i18n/domain.ts` e `src/locales/pt-BR.po`). Para mudar um nome agora, edite o `msgstr` no catálogo; a coluna "Hoje" abaixo é o estado de antes.
 
 Os nomes aparecem na home (cartões dos grupos), na árvore da lista de itens e no caminho do item ("Arma › Acha › Lança"). Hoje existem nomes em pt-BR para 29 listas; as **47 marcadas com ⚠** aparecem com o rótulo em inglês do importador ("Autohp", "Townscroll"…).
 
