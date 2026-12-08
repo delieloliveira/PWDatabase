@@ -46,9 +46,9 @@ test('rodapé com versões e data da importação', async () => {
   expect(footer).toHaveTextContent(/07\/12\/2026/);
 });
 
-test('seção atual marcada na sidebar', async () => {
+test('seção atual marcada nas abas', async () => {
   renderAt('/pw155/monstros');
-  const nav = await screen.findByRole('navigation', { name: 'Seções' });
+  const nav = await screen.findByRole('navigation', { name: 'Principal' });
   expect(await within(nav).findByRole('link', { name: 'Monstros', current: 'page' })).toBeInTheDocument();
   expect(within(nav).getByRole('link', { name: 'Itens' })).not.toHaveAttribute('aria-current');
 });

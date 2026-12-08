@@ -30,7 +30,8 @@ describe('listas', () => {
   test('receitas: trocar o tipo limpa o subtipo', async () => {
     const app = renderAt('/pw155/receitas?maj=Novos%20Itens&sub=X');
     const type = await screen.findByRole('combobox', { name: 'Tipo' });
-    await waitFor(() => expect(within(type).getAllByRole('option').length).toBeGreaterThan(1));
+    // o valor da URL já é uma opção antes de os tipos chegarem: espera a opção que vai ser escolhida
+    await within(type).findByRole('option', { name: '+Chance de Refino' });
     await userEvent.selectOptions(type, '+Chance de Refino');
     await waitFor(() => expect(app.router.state.location.search).toEqual({ maj: '+Chance de Refino' }));
   });
@@ -80,7 +81,8 @@ describe('regressões da revisão', () => {
   test('receitas: trocar o tipo e depois Filtrar mantém o tipo novo e sem subtipo', async () => {
     const app = renderAt('/pw155/receitas?maj=Novos%20Itens&sub=X');
     const type = await screen.findByRole('combobox', { name: 'Tipo' });
-    await waitFor(() => expect(within(type).getAllByRole('option').length).toBeGreaterThan(1));
+    // o valor da URL já é uma opção antes de os tipos chegarem: espera a opção que vai ser escolhida
+    await within(type).findByRole('option', { name: '+Chance de Refino' });
     await userEvent.selectOptions(type, '+Chance de Refino');
     await waitFor(() => expect(app.router.state.location.search).toEqual({ maj: '+Chance de Refino' }));
     await waitFor(() => expect(screen.getByRole('combobox', { name: 'Tipo' })).toHaveValue('+Chance de Refino'));

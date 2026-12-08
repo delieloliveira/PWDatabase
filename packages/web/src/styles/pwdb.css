@@ -1,7 +1,27 @@
 /* Peças próprias do PW Database, sobre os tokens do Cubo do Destino. */
 .brand-link { color: inherit; text-decoration: none; }
-.site-search { margin-bottom: 20px; }
-.site-search .input { width: min(480px, 100%); }
+/* Cabeçalho em duas camadas: marca, busca e Versão; abaixo, as abas das seções (template "Nav 2") */
+.shell { display: block; }
+.content { box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 28px 44px 60px; }
+@media (max-width: 700px) { .content { padding: 20px 16px 48px; } }
+.topbar { background: var(--color-surface); box-shadow: 0 1px 0 var(--color-divider); }
+.topbar-inner { box-sizing: border-box; max-width: 1328px; margin: 0 auto; padding: 14px 28px 0; display: flex; flex-direction: column; gap: 10px; }
+.topbar-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.topbar .brand { gap: 10px; }
+.topbar .brand-mark { width: 36px; height: 36px; font-size: 16px; }
+.topbar .brand-name { font-size: 18px; }
+.topbar-search { flex: 1 1 320px; max-width: 560px; margin: 0 auto; position: relative; }
+.topbar-search .input { width: 100%; min-height: 42px; background: var(--color-bg); padding: 6px 56px 6px 18px; }
+.topbar-search kbd { position: absolute; right: 12px; top: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--color-neutral-700); border: 1px solid var(--color-divider); border-radius: 6px; padding: 0 7px; }
+.topbar-version { display: flex; align-items: center; gap: 8px; }
+.topbar-version label { font-size: 12px; color: var(--color-neutral-700); }
+.topbar-version .input { width: auto; min-height: 38px; background: var(--color-bg); padding: 6px 14px; }
+.topbar-tabs { overflow-x: auto; }
+.topbar-tabs ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; width: max-content; }
+.tab { display: flex; align-items: center; gap: 8px; padding: 12px 4px 11px; color: var(--color-neutral-700); font-size: 14px; font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; }
+.tab:hover { color: var(--color-text); }
+.tab.is-active { color: var(--color-text); border-bottom-color: var(--color-accent); }
+.tab-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
 .home-search { margin: 8px 0 20px; }
 .home-search .input { width: min(640px, 100%); font-size: 16px; }
 .home-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }

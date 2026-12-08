@@ -1751,6 +1751,10 @@ msgstr ""
 msgid "Primeira página"
 msgstr ""
 
+#: src/layout/Shell.tsx
+msgid "Principal"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.proxy"
@@ -2056,10 +2060,6 @@ msgstr ""
 
 #: src/screens/EntityDetails.tsx
 msgid "Saudação"
-msgstr ""
-
-#: src/layout/Shell.tsx
-msgid "Seções"
 msgstr ""
 
 #: src/screens/ItemScreen.tsx

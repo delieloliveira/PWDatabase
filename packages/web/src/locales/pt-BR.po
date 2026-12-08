@@ -1751,6 +1751,10 @@ msgstr "Preço venda / compra"
 msgid "Primeira página"
 msgstr "Primeira página"
 
+#: src/layout/Shell.tsx
+msgid "Principal"
+msgstr "Principal"
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "service.proxy"
@@ -2057,10 +2061,6 @@ msgstr "Sacerdote"
 #: src/screens/EntityDetails.tsx
 msgid "Saudação"
 msgstr "Saudação"
-
-#: src/layout/Shell.tsx
-msgid "Seções"
-msgstr "Seções"
 
 #: src/screens/ItemScreen.tsx
 msgid "Seções da página"
