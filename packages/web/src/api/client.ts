@@ -1,4 +1,4 @@
-import { queryOptions } from '@tanstack/react-query';
+import { keepPreviousData, queryOptions } from '@tanstack/react-query';
 import createClient from 'openapi-fetch';
 import type { paths } from './schema';
 
@@ -69,6 +69,8 @@ export const treeQuery = (ds: string, g: string) =>
 export const itemsQuery = (ds: string, q: ItemsQuery) =>
   queryOptions({
     queryKey: ['items', ds, q],
+    // ao trocar de página, filtro ou aba, a tela anterior fica até a nova chegar
+    placeholderData: keepPreviousData,
     queryFn: () => unwrap(api.GET('/{ds}/items', { params: { path: { ds }, query: { page: 1, dir: 'asc', ...q } } })),
   });
 
@@ -78,6 +80,8 @@ export const itemQuery = (ds: string, id: number) =>
 export const searchQuery = (ds: string, q: { q: string; page?: number; sort?: string; dir?: 'asc' | 'desc' }) =>
   queryOptions({
     queryKey: ['search', ds, q],
+    // ao trocar de página, filtro ou aba, a tela anterior fica até a nova chegar
+    placeholderData: keepPreviousData,
     queryFn: () => unwrap(api.GET('/{ds}/search', { params: { path: { ds }, query: { page: 1, dir: 'asc', ...q } } })),
   });
 
@@ -99,6 +103,8 @@ const detail = <T>(key: string, ds: string, id: number, fn: () => Promise<T>) =>
 export const monstersQuery = (ds: string, q: Paging & { q?: string; lv?: string; t?: string; all?: boolean }) =>
   queryOptions({
     queryKey: ['monsters', ds, q],
+    // ao trocar de página, filtro ou aba, a tela anterior fica até a nova chegar
+    placeholderData: keepPreviousData,
     queryFn: () => unwrap(api.GET('/{ds}/monsters', { params: { path: { ds }, query: { ...paging(q), q: q.q, lv: q.lv, t: q.t, all: q.all } } })),
   });
 export const monsterQuery = (ds: string, id: number) =>
@@ -109,6 +115,8 @@ export const monsterTypesQuery = (ds: string) =>
 export const npcsQuery = (ds: string, q: Paging & { q?: string; m?: string; all?: boolean }) =>
   queryOptions({
     queryKey: ['npcs', ds, q],
+    // ao trocar de página, filtro ou aba, a tela anterior fica até a nova chegar
+    placeholderData: keepPreviousData,
     queryFn: () => unwrap(api.GET('/{ds}/npcs', { params: { path: { ds }, query: { ...paging(q), q: q.q, m: q.m, all: q.all } } })),
   });
 export const npcQuery = (ds: string, id: number) => detail('npc', ds, id, () => fetchNpcDetail(ds, id));
@@ -118,6 +126,8 @@ export const mapsQuery = (ds: string) =>
 export const resourcesQuery = (ds: string, q: Paging & { q?: string; t?: string; all?: boolean }) =>
   queryOptions({
     queryKey: ['resources', ds, q],
+    // ao trocar de página, filtro ou aba, a tela anterior fica até a nova chegar
+    placeholderData: keepPreviousData,
     queryFn: () => unwrap(api.GET('/{ds}/resources', { params: { path: { ds }, query: { ...paging(q), q: q.q, t: q.t, all: q.all } } })),
   });
 export const resourceQuery = (ds: string, id: number) =>
@@ -128,6 +138,8 @@ export const resourceTypesQuery = (ds: string) =>
 export const recipesQuery = (ds: string, q: Paging & { q?: string; maj?: string; sub?: string; all?: boolean }) =>
   queryOptions({
     queryKey: ['recipes', ds, q],
+    // ao trocar de página, filtro ou aba, a tela anterior fica até a nova chegar
+    placeholderData: keepPreviousData,
     queryFn: () => unwrap(api.GET('/{ds}/recipes', { params: { path: { ds }, query: { ...paging(q), q: q.q, maj: q.maj, sub: q.sub, all: q.all } } })),
   });
 export const recipeQuery = (ds: string, id: number) =>
@@ -159,6 +171,8 @@ export type Locations = MonsterDetail['locations'];
 export const questsQuery = (ds: string, q: Paging & { q?: string; lv?: string; all?: boolean }) =>
   queryOptions({
     queryKey: ['quests', ds, q],
+    // ao trocar de página, filtro ou aba, a tela anterior fica até a nova chegar
+    placeholderData: keepPreviousData,
     queryFn: () => unwrap(api.GET('/{ds}/quests', { params: { path: { ds }, query: { ...paging(q), q: q.q, lv: q.lv, all: q.all } } })),
   });
 const fetchQuestDetail = (ds: string, id: number) => unwrap(api.GET('/{ds}/quests/{id}', { params: { path: { ds, id } } }));
@@ -171,4 +185,6 @@ const fetchMapDetail = (ds: string, path: string, tab?: string) =>
   unwrap(api.GET('/{ds}/maps/{path}', { params: { path: { ds, path }, query: { tab } } }));
 export type MapDetail = Awaited<ReturnType<typeof fetchMapDetail>>;
 export const mapQuery = (ds: string, path: string, tab?: string) =>
-  queryOptions({ queryKey: ['map', ds, path, tab ?? 'mon'], queryFn: () => fetchMapDetail(ds, path, tab) });
+  queryOptions({ queryKey: ['map', ds, path, tab ?? 'mon'],
+    // ao trocar de página, filtro ou aba, a tela anterior fica até a nova chegar
+    placeholderData: keepPreviousData, queryFn: () => fetchMapDetail(ds, path, tab) });

@@ -407,6 +407,10 @@ msgstr "Cada item dropado é escolhido pela chance abaixo."
 msgid "Capturado como"
 msgstr "Capturado como"
 
+#: src/screens/EntityLists.tsx
+msgid "Carregando…"
+msgstr "Carregando…"
+
 #: src/screens/ItemScreen.tsx
 msgid "Chance"
 msgstr "Chance"
@@ -795,6 +799,10 @@ msgstr "Ficha do recurso"
 msgid "Filtrar"
 msgstr "Filtrar"
 
+#: src/screens/EntityLists.tsx
+msgid "Filtro inválido: use textos de até 200 caracteres."
+msgstr "Filtro inválido: use textos de até 200 caracteres."
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "element.fire"
@@ -1158,6 +1166,10 @@ msgstr "Não está em nenhum mapa do npcgen.data (pode ser invocado, de script o
 #: src/screens/SearchScreen.tsx
 msgid "Não foi possível carregar os dados. Tente de novo em alguns instantes."
 msgstr "Não foi possível carregar os dados. Tente de novo em alguns instantes."
+
+#: src/screens/ItemsScreen.tsx
+msgid "Não foi possível carregar os tipos de item. A lista continua abaixo."
+msgstr "Não foi possível carregar os tipos de item. A lista continua abaixo."
 
 #: src/ui/Locations.tsx
 msgid "não nasce no início"

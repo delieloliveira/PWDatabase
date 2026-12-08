@@ -114,7 +114,7 @@ const itemsRoute = createRoute({
   component: ItemsScreen,
 });
 const text = z.union([z.string(), z.number()]).transform(String).optional().catch(undefined);
-const flag = z.union([z.boolean(), z.literal('1'), z.literal(1)]).transform(Boolean).optional().catch(undefined);
+const flag = z.union([z.boolean(), z.literal('1'), z.literal('true'), z.literal(1)]).transform(Boolean).optional().catch(undefined);
 const entityRoutes = [
   createRoute({
     getParentRoute: () => versionRoute,

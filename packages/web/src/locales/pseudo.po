@@ -407,6 +407,10 @@ msgstr ""
 msgid "Capturado como"
 msgstr ""
 
+#: src/screens/EntityLists.tsx
+msgid "Carregando…"
+msgstr ""
+
 #: src/screens/ItemScreen.tsx
 msgid "Chance"
 msgstr ""
@@ -795,6 +799,10 @@ msgstr ""
 msgid "Filtrar"
 msgstr ""
 
+#: src/screens/EntityLists.tsx
+msgid "Filtro inválido: use textos de até 200 caracteres."
+msgstr ""
+
 #. js-lingui-explicit-id
 #: src/i18n/vocab.ts
 msgid "element.fire"
@@ -1157,6 +1165,10 @@ msgstr ""
 #: src/screens/RecordScreen.tsx
 #: src/screens/SearchScreen.tsx
 msgid "Não foi possível carregar os dados. Tente de novo em alguns instantes."
+msgstr ""
+
+#: src/screens/ItemsScreen.tsx
+msgid "Não foi possível carregar os tipos de item. A lista continua abaixo."
 msgstr ""
 
 #: src/ui/Locations.tsx

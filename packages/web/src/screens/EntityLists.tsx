@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
+  ApiError,
   mapsQuery,
   monsterTypesQuery,
   monstersQuery,
@@ -25,11 +26,12 @@ const LEVEL_BANDS = ['1-9', '10-19', '20-29', '30-39', '40-49', '50-59', '60-69'
 type Search = Record<string, string | number | boolean | undefined>;
 
 /** Título, estado de erro, pager e tabela de uma lista de entidade. */
-function ListPage({ title, filters, page, error, head, children }: {
+function ListPage({ title, filters, page, error, loading, head, children }: {
   title: string;
   filters: ReactNode;
   page: { page: number; total: number; perPage: number } | undefined;
-  error: boolean;
+  error: unknown;
+  loading: boolean;
   head: ReactNode;
   children: ReactNode;
 }) {
@@ -44,7 +46,11 @@ function ListPage({ title, filters, page, error, head, children }: {
         <h1>{title}</h1>
       </header>
       {filters}
-      {error ? (
+      {error instanceof ApiError && error.code === 'BAD_REQUEST' ? (
+        <p className="notice-card" role="alert">
+          <Trans>Filtro inválido: use textos de até 200 caracteres.</Trans>
+        </p>
+      ) : error ? (
         <p className="notice-card" role="alert">
           <Trans>Não foi possível carregar os dados. Tente de novo em alguns instantes.</Trans>
         </p>
@@ -52,11 +58,21 @@ function ListPage({ title, filters, page, error, head, children }: {
         <>
           {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} />}
           <div className="table-card">
-            <table className="table">
+            <table className="table" aria-busy={loading}>
               <thead>
                 <tr>{head}</tr>
               </thead>
-              <tbody>{children}</tbody>
+              <tbody>
+                {loading ? (
+                  <tr>
+                    <td colSpan={99} className="muted">
+                      <Trans>Carregando…</Trans>
+                    </td>
+                  </tr>
+                ) : (
+                  children
+                )}
+              </tbody>
             </table>
           </div>
           {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} />}
@@ -104,7 +120,8 @@ export function MonstersScreen() {
   return (
     <ListPage
       title={t`Monstros`}
-      error={q.isError}
+      error={q.error}
+      loading={q.isPending}
       page={q.data}
       filters={
         <form className="filter-bar" onSubmit={f.submit}>
@@ -179,7 +196,8 @@ export function NpcsScreen() {
   return (
     <ListPage
       title={t`NPCs`}
-      error={q.isError}
+      error={q.error}
+      loading={q.isPending}
       page={q.data}
       filters={
         <form className="filter-bar" onSubmit={f.submit}>
@@ -235,7 +253,8 @@ export function ResourcesScreen() {
   return (
     <ListPage
       title={t`Recursos`}
-      error={q.isError}
+      error={q.error}
+      loading={q.isPending}
       page={q.data}
       filters={
         <form className="filter-bar" onSubmit={f.submit}>
@@ -300,7 +319,8 @@ export function RecipesScreen() {
   return (
     <ListPage
       title={t`Receitas`}
-      error={q.isError}
+      error={q.error}
+      loading={q.isPending}
       page={q.data}
       filters={
         <form className="filter-bar" onSubmit={f.submit}>

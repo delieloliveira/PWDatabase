@@ -10,7 +10,7 @@ test('lista de quests: faixas de nível e filtros na URL', async () => {
   await userEvent.selectOptions(level, '30-39');
   await userEvent.click(screen.getByRole('checkbox', { name: /subquests/ }));
   await userEvent.click(screen.getByRole('button', { name: 'Filtrar' }));
-  await waitFor(() => expect(app.router.state.location.search).toEqual({ lv: '30-39', all: true }));
+  await waitFor(() => expect(app.router.state.location.search).toEqual({ lv: '30-39', all: 'true' }));
 });
 
 test('quest com grupos aleatórios: overview, recompensas e diálogos', async () => {

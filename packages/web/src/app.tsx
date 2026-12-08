@@ -23,7 +23,20 @@ export function createApp({ history }: AppOptions = {}) {
       },
     },
   });
-  const router = createRouter({ routeTree, history, context: { queryClient }, defaultPreload: 'intent' });
+  const router = createRouter({
+    routeTree,
+    history,
+    context: { queryClient },
+    defaultPreload: 'intent',
+    // a busca da URL é texto cru (o padrão leria ?q=1e1 como o número 10 e ?q=true como booleano)
+    parseSearch: (str) => Object.fromEntries(new URLSearchParams(str.startsWith('?') ? str.slice(1) : str)),
+    stringifySearch: (search) => {
+      const params = new URLSearchParams();
+      for (const [k, v] of Object.entries(search)) if (v !== undefined && v !== null && v !== false && v !== '') params.set(k, String(v));
+      const qs = params.toString();
+      return qs ? `?${qs}` : '';
+    },
+  });
   return { router, queryClient };
 }
 

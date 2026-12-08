@@ -13,7 +13,7 @@ describe('listas', () => {
     await userEvent.selectOptions(level, '30-39');
     await userEvent.click(screen.getByRole('checkbox', { name: /fora dos mapas/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Filtrar' }));
-    await waitFor(() => expect(app.router.state.location.search).toEqual({ q: 'Aranha', lv: '30-39', all: true }));
+    await waitFor(() => expect(app.router.state.location.search).toEqual({ q: 'Aranha', lv: '30-39', all: 'true' }));
   });
 
   test('NPCs: filtro de mapa', async () => {

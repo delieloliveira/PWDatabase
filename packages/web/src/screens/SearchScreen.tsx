@@ -63,7 +63,7 @@ export function SearchScreen() {
       <h1>
         <Trans>Busca: {q}</Trans>
       </h1>
-      {result && result.items.rows.length > 0 && (
+      {result && result.items.total > 0 && (
         <Panel title={t`Itens`} count={n(result.items.total)}>
           <Pager page={result.items.page} total={result.items.total} perPage={result.items.perPage} locale={locale} />
           <div className="table-card">

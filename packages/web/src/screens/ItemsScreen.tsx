@@ -58,6 +58,11 @@ export function ItemsScreen() {
       </header>
       <div className="browse">
         {data && <Tree tree={data} groupName={glabel} search={search} />}
+        {tree.isError && !invalid && (
+          <p className="notice-card" role="alert">
+            <Trans>Não foi possível carregar os tipos de item. A lista continua abaixo.</Trans>
+          </p>
+        )}
         <section className="browse-list">
           {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} />}
           <div className="table-card">
