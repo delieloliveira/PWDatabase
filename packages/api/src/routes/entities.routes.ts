@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { z } from 'zod';
 import { monsterDetail, monsterPage, monsterTypes } from '../repo/monsters.js';
+import { npcDetail, npcMaps, npcPage } from '../repo/npcs.js';
 import { FieldsTableSchema } from './detail.schemas.js';
 import { DsParams, read, repoFor, type ContentOptions } from './items.routes.js';
 import { ErrorSchema, ItemRefSchema, NotFoundSchema, page, PagingQuery, QuestRefSchema, RecordRefSchema, WhereSchema } from './schemas.js';
@@ -98,6 +99,41 @@ const MonsterDetailSchema = z.object({
   fields: FieldsTableSchema,
 });
 
+const NpcRowSchema = z.object({ id: int, name: z.string(), typeName: z.string().nullable(), where: WhereSchema });
+
+const NpcDetailSchema = z.object({
+  npc: z.object({ id: int, name: z.string(), typeName: z.string().nullable(), list: int }),
+  where: WhereSchema,
+  basedOn: RecordRefSchema.nullable(),
+  hello: z.string().nullable(),
+  services: z.array(
+    z.object({
+      field: z.string(),
+      core: z.string(),
+      id: int,
+      service: RecordRefSchema.nullable(),
+      pages: z.array(
+        z.object({
+          n: int,
+          title: z.string().nullable(),
+          entries: z.array(
+            z.object({
+              id: int,
+              item: ItemRefSchema.nullable().optional(),
+              recipe: RecordRefSchema.optional(),
+              makes: z.array(z.object({ id: int, item: ItemRefSchema.nullable() })).optional(),
+            })
+          ),
+        })
+      ),
+      skills: z.array(z.object({ id: int, name: z.string().nullable() })),
+    })
+  ),
+  quests: z.object({ starts: QuestListSchema, completes: QuestListSchema }),
+  locations: LocationsSchema,
+  fields: FieldsTableSchema,
+});
+
 export async function entitiesRoutes(fastify: FastifyInstance, opts: ContentOptions) {
   const app = fastify.withTypeProvider<ZodTypeProvider>();
   const repo = repoFor(opts);
@@ -141,6 +177,55 @@ export async function entitiesRoutes(fastify: FastifyInstance, opts: ContentOpti
     async (req) => {
       const r = repo(req.params.ds);
       return read(() => monsterTypes(r));
+    }
+  );
+
+  app.get(
+    '/:ds/npcs',
+    {
+      schema: {
+        tags: ['NPCs'],
+        summary: 'NPCs com filtros (nome, mapa; só os com nome e em algum mapa, salvo all=1)',
+        params: DsParams,
+        querystring: z.object({ q: text, m: text, all: flag, ...PagingQuery }),
+        response: { 200: page(NpcRowSchema), ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => npcPage(r, req.query));
+    }
+  );
+
+  app.get(
+    '/:ds/npcs/:id',
+    {
+      schema: {
+        tags: ['NPCs'],
+        summary: 'NPC: saudação, serviços (lojas, criação, habilidades), quests, localizações e campos',
+        params: IdParams,
+        response: { 200: NpcDetailSchema, ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => npcDetail(r, req.params.id));
+    }
+  );
+
+  app.get(
+    '/:ds/filters/maps',
+    {
+      schema: {
+        tags: ['NPCs'],
+        summary: 'Mapas para filtros (o mundo primeiro)',
+        params: DsParams,
+        response: { 200: z.array(z.object({ path: z.string(), name: z.string() })), ...errors },
+      },
+    },
+    async (req) => {
+      const r = repo(req.params.ds);
+      return read(() => npcMaps(r));
     }
   );
 }

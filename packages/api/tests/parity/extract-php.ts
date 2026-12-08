@@ -344,7 +344,51 @@ async function monsters() {
   };
 }
 
-const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record, locations, monsters };
+async function npcDetail(id: number) {
+  const $ = await html(`p=npc&id=${id}`);
+  return {
+    id,
+    ...entityHead($),
+    services: $('section.panel')
+      .filter((_, s) => /:/.test($(s).find('h2').first().text()))
+      .map((_, s) => ({
+        title: $(s).find('h2').first().text().replace(/\s+/g, ' ').trim(),
+        pages: $(s)
+          .find('h3')
+          .map((__, h) => ({
+            title: $(h).clone().children().remove().end().text().trim(),
+            count: number($(h).find('.n').text()),
+            ids: $(h)
+              .next('.mats')
+              .find('.mat a')
+              .map((___, a) => linkId($(a).attr('href')))
+              .get(),
+          }))
+          .get(),
+        skills: $(s)
+          .find('ul li')
+          .map((__, li) => $(li).text().replace(/\s+/g, ' ').trim())
+          .get(),
+      }))
+      .get(),
+    starts: questIds($, 'Starts quests'),
+    completes: questIds($, 'Completes quests'),
+    fieldsSummary: $('section.panel details summary h2 .n').last().text().trim(),
+  };
+}
+
+async function npcs() {
+  return {
+    lists: [
+      await entityList('p=npcs', 'npc'),
+      await entityList('p=npcs&m=world&sort=type&dir=desc&pg=2', 'npc'),
+      await entityList('p=npcs&q=Ferreiro&all=1', 'npc'),
+    ],
+    details: await Promise.all([2161, 2177].map(npcDetail)),
+  };
+}
+
+const pages: Record<string, () => Promise<unknown>> = { home, items, item, search, record, locations, monsters, npcs };
 const name = process.argv[2] ?? '';
 if (!pages[name]) throw new Error(`Página desconhecida: "${name}". Use uma de: ${Object.keys(pages).join(', ')}`);
 const target = join(here, 'reference', `${name}.${DS}.json`);

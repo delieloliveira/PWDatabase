@@ -93,6 +93,17 @@ withDb('rota do detalhe do item', () => {
   test('GET /pw155/monsters/99999999 → 404 monster', async () =>
     expect((await app.inject('/pw155/monsters/99999999')).json().entity).toBe('monster'));
   test('GET /pw155/filters/monster-types', async () => expect((await app.inject('/pw155/filters/monster-types')).statusCode).toBe(200));
+  test('GET /pw155/npcs?m=world', async () => {
+    const res = await app.inject('/pw155/npcs?m=world&sort=type&dir=desc&page=2');
+    expect(res.statusCode).toBe(200);
+    expect(res.json().total).toBe(2164);
+  });
+  test('GET /pw155/npcs/2161 passa pelo schema', async () => {
+    const res = await app.inject('/pw155/npcs/2161');
+    expect(res.statusCode).toBe(200);
+    expect(res.json().services.find((s: { core: string }) => s.core === 'make').pages.length).toBe(8);
+  });
+  test('GET /pw155/filters/maps', async () => expect((await app.inject('/pw155/filters/maps')).json()[0].path).toBe('world'));
   test('GET /pw155/classes: as 12 classes do Data set com o nome do banco', async () => {
     const res = await app.inject('/pw155/classes');
     expect(res.json()).toHaveLength(12);
