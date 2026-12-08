@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -91,7 +91,7 @@ export function ItemsScreen() {
               </tbody>
             </table>
           </div>
-          {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} />}
+          {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} bottom />}
         </section>
       </div>
     </>
@@ -100,20 +100,40 @@ export function ItemsScreen() {
 
 type ItemsSearch = { g?: string; l?: number; maj?: number; sub?: number };
 
+/** A lista tem subtipos a mostrar (um único tipo sem nome não aparece, como no PHP). */
+function hasSubtypes(l: ItemTree['lists'][number]): boolean {
+  return l.majors.some((m) => !(m.id < 0 && l.majors.length === 1 && m.subs.length === 1 && m.subs[0].id < 0));
+}
+
 /** A árvore do Grupo, com as mesmas regras de exibição do PHP (tipo único sem nome não aparece). */
 function Tree({ tree, groupName, search }: { tree: ItemTree; groupName: string; search: ItemsSearch }) {
   const { t, i18n } = useLingui();
   const { params, locale } = useVersion();
   const g = tree.group.key;
   const n = (v: number) => formatInteger(v, locale);
+  // a lista ativa abre sozinha; as outras abrem e fecham pelo botão, sem sair da página
+  const [toggled, setToggled] = useState<Record<number, boolean>>({});
+  const subtypesLabel = (list: string) => t`Subtipos de ${list}`;
   return (
     <nav className="browse-tree" aria-label={t`Tipos de item`}>
       <Link to="/{-$lang}/$version/itens" params={params} search={{ g }} className={search.l === undefined ? 'is-active' : undefined}>
         <Trans>Todos: {groupName}</Trans>
       </Link>
       {tree.lists.map((l) => (
-        <details key={l.idx} open={l.idx === search.l}>
-          <summary>
+        // sem <details>: um link dentro de <summary> é controle interativo aninhado (axe); o botão abre os subtipos
+        <div key={l.idx} className="browse-list-item">
+          <div>
+            {hasSubtypes(l) && (
+              <button
+                type="button"
+                className="tree-toggle"
+                aria-expanded={toggled[l.idx] ?? l.idx === search.l}
+                aria-label={subtypesLabel(listLabel(i18n, l.name, l.label))}
+                onClick={() => setToggled((prev) => ({ ...prev, [l.idx]: !(prev[l.idx] ?? l.idx === search.l) }))}
+              >
+                {(toggled[l.idx] ?? l.idx === search.l) ? '▾' : '▸'}
+              </button>
+            )}
             <Link
               to="/{-$lang}/$version/itens"
               params={params}
@@ -123,8 +143,8 @@ function Tree({ tree, groupName, search }: { tree: ItemTree; groupName: string; 
               {listLabel(i18n, l.name, l.label)}
             </Link>{' '}
             <span className="tag tag-neutral">{n(l.count)}</span>
-          </summary>
-          {l.majors.map((m) => {
+          </div>
+          {(toggled[l.idx] ?? l.idx === search.l) && l.majors.map((m) => {
             if (m.id < 0 && l.majors.length === 1 && m.subs.length === 1 && m.subs[0].id < 0) return null;
             const showSubs = m.subs.length > 1 || !m.subs.some((s) => s.id < 0);
             return (
@@ -156,7 +176,7 @@ function Tree({ tree, groupName, search }: { tree: ItemTree; groupName: string; 
               </div>
             );
           })}
-        </details>
+        </div>
       ))}
     </nav>
   );

@@ -106,9 +106,9 @@ export function StatsView({ stats, locale }: { stats: Stats; locale: Locale }) {
       {stats.stats.length > 0 && <Rows rows={stats.stats.map((s) => [statLabel(i18n, s.key), value(s)])} />}
       {stats.requirements.length > 0 && (
         <>
-          <h3>
+          <h2 className="stats-heading">
             <Trans>Requisitos</Trans>
-          </h3>
+          </h2>
           <Rows rows={stats.requirements.map((r) => [requirementLabel(i18n, r.key), num(r.value, locale)])} />
         </>
       )}

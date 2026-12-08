@@ -401,7 +401,15 @@ msgid "Buscar itens, monstros, NPCs, quests ou ID"
 msgstr ""
 
 #: src/screens/HomeScreen.tsx
+msgid "Buscar nesta Versão"
+msgstr ""
+
+#: src/screens/HomeScreen.tsx
 msgid "Buscar no banco de dados"
+msgstr ""
+
+#: src/layout/Shell.tsx
+msgid "Buscar no site"
 msgstr ""
 
 #: src/screens/EntityDetails.tsx
@@ -1385,6 +1393,10 @@ msgstr ""
 msgid "Paginação"
 msgstr ""
 
+#: src/ui/Pager.tsx
+msgid "Paginação, fim da lista"
+msgstr ""
+
 #: src/screens/EntityDetails.tsx
 msgid "Passivo"
 msgstr ""
@@ -1808,6 +1820,10 @@ msgstr ""
 
 #: src/screens/EntityLists.tsx
 msgid "Subtipo"
+msgstr ""
+
+#: src/screens/ItemsScreen.tsx
+msgid "Subtipos de {list}"
 msgstr ""
 
 #: src/layout/Footer.tsx

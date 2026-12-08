@@ -86,7 +86,8 @@ function Head({ icon, letter, name, path, where, sheet, sheetLabel, children }: 
         </div>
       </div>
       {sheet.length > 0 && (
-        <dl className="sheet-grid" role="group" aria-label={sheetLabel}>
+        <div role="group" aria-label={sheetLabel}>
+        <dl className="sheet-grid">
           {sheet.map(([k, v]) => (
             <div key={k} className="sheet-field">
               <dt>{k}</dt>
@@ -94,6 +95,7 @@ function Head({ icon, letter, name, path, where, sheet, sheetLabel, children }: 
             </div>
           ))}
         </dl>
+        </div>
       )}
       {children}
     </div>

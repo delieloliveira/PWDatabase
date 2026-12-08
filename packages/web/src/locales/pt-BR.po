@@ -401,8 +401,16 @@ msgid "Buscar itens, monstros, NPCs, quests ou ID"
 msgstr "Buscar itens, monstros, NPCs, quests ou ID"
 
 #: src/screens/HomeScreen.tsx
+msgid "Buscar nesta Versão"
+msgstr "Buscar nesta Versão"
+
+#: src/screens/HomeScreen.tsx
 msgid "Buscar no banco de dados"
 msgstr "Buscar no banco de dados"
+
+#: src/layout/Shell.tsx
+msgid "Buscar no site"
+msgstr "Buscar no site"
 
 #: src/screens/EntityDetails.tsx
 msgid "Cada item coletado é escolhido pelas chances mostradas."
@@ -1385,6 +1393,10 @@ msgstr "Página não encontrada · PW Database"
 msgid "Paginação"
 msgstr "Paginação"
 
+#: src/ui/Pager.tsx
+msgid "Paginação, fim da lista"
+msgstr "Paginação, fim da lista"
+
 #: src/screens/EntityDetails.tsx
 msgid "Passivo"
 msgstr "Passivo"
@@ -1809,6 +1821,10 @@ msgstr "Subquests"
 #: src/screens/EntityLists.tsx
 msgid "Subtipo"
 msgstr "Subtipo"
+
+#: src/screens/ItemsScreen.tsx
+msgid "Subtipos de {list}"
+msgstr "Subtipos de {list}"
 
 #: src/layout/Footer.tsx
 msgid "tasks.data v{tasksVersion}"

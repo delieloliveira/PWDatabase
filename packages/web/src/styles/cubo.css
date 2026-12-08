@@ -57,4 +57,12 @@
 /* O Organic usa o fundo claro como texto dos botões de acento; aqui o texto é branco, como no design system. */
 :root .btn-primary {
   color: #ffffff;
+  /* o acento 500 dá só 3,2:1 com o branco; o 400 passa do AA (4,5:1). No hover e no clique o fundo escurece. */
+  background: var(--color-accent-400);
+}
+:root .btn-primary:hover {
+  background: var(--color-accent-300);
+}
+:root .btn-primary:active {
+  background: var(--color-accent-200);
 }

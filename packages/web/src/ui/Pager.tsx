@@ -6,7 +6,8 @@ import { formatInteger } from './format';
 type SearchUpdate = (prev: Record<string, unknown>) => Record<string, unknown>;
 
 /** « ‹ › » e "página X de Y · N no total"; a página fica na URL (`page`, omitida na 1). */
-export function Pager({ page, total, perPage, locale }: { page: number; total: number; perPage: number; locale: Locale }) {
+/** `bottom`: o segundo pager da página, com outro rótulo (dois landmarks com o mesmo nome confundem o leitor de tela). */
+export function Pager({ page, total, perPage, locale, bottom = false }: { page: number; total: number; perPage: number; locale: Locale; bottom?: boolean }) {
   const { t } = useLingui();
   const pages = Math.max(1, Math.ceil(total / perPage));
   if (pages <= 1) return null;
@@ -19,7 +20,7 @@ export function Pager({ page, total, perPage, locale }: { page: number; total: n
   ];
   const totalText = formatInteger(total, locale);
   return (
-    <nav className="pager" aria-label={t`Paginação`}>
+    <nav className="pager" aria-label={bottom ? t`Paginação, fim da lista` : t`Paginação`}>
       {steps.map(([p, symbol, label]) =>
         p < 1 || p > pages || p === page ? (
           <span key={label} className="btn btn-secondary is-disabled" aria-hidden="true">

@@ -77,7 +77,8 @@ function ItemView({ d }: { d: ItemDetail }) {
               <div className="muted">{path}</div>
             </div>
           </div>
-          <dl className="sheet-grid" role="group" aria-label={t`Ficha do item`}>
+          <div role="group" aria-label={t`Ficha do item`}>
+        <dl className="sheet-grid">
             {it.reqLevel ? <Field label={t`Nível exigido`}>{it.reqLevel}</Field> : null}
             {d.classes && (
               <Field label={t`Usado por`}>
@@ -108,6 +109,7 @@ function ItemView({ d }: { d: ItemDetail }) {
             )}
             <Field label={t`ID`}>{it.id}</Field>
           </dl>
+        </div>
           {it.descr && <GameText text={it.descr} label={t`Descrição`} />}
         </div>
         <Tabs label={t`Detalhes do item`} tabs={tabs} />

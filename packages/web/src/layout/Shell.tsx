@@ -74,6 +74,7 @@ export function Shell() {
       <div className="content">
         <form
           role="search"
+          aria-label={t`Buscar no site`}
           className="search-form site-search"
           onSubmit={(e) => {
             e.preventDefault();

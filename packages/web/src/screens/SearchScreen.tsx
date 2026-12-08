@@ -92,7 +92,7 @@ export function SearchScreen() {
               </tbody>
             </table>
           </div>
-          <Pager page={result.items.page} total={result.items.total} perPage={result.items.perPage} locale={locale} />
+          <Pager page={result.items.page} total={result.items.total} perPage={result.items.perPage} locale={locale} bottom />
         </Panel>
       )}
       {result && result.quests.rows.length > 0 && (

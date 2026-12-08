@@ -8,6 +8,10 @@ test('lista de itens: título do Grupo, árvore com contagens e pager', async ()
   const tree = screen.getByRole('navigation', { name: 'Tipos de item' });
   expect(within(tree).getByRole('link', { name: 'Todos: Armas' })).toHaveAttribute('href', '/pw155/itens?g=weapons');
   expect(await within(tree).findByRole('link', { name: 'Arma' })).toHaveAttribute('href', '/pw155/itens?g=weapons&l=3');
+  // subtipos fechados até abrir pelo botão (a lista não está ativa)
+  expect(within(tree).queryByRole('link', { name: /Espada Longa/ })).toBeNull();
+  await userEvent.click(within(tree).getByRole('button', { name: 'Subtipos de Arma' }));
+  expect(within(tree).getByRole('button', { name: 'Subtipos de Arma' })).toHaveAttribute('aria-expanded', 'true');
   expect(within(tree).getByRole('link', { name: /Espada Longa/ })).toHaveAttribute('href', '/pw155/itens?g=weapons&l=3&maj=13&sub=96');
   expect((await screen.findAllByText('página 2 de 53 · 2.611 no total'))[0]).toBeInTheDocument();
 });

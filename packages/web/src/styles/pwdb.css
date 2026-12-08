@@ -15,7 +15,9 @@
 .browse-tree { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .browse-tree a { color: inherit; text-decoration: none; }
 .browse-tree a:hover, .browse-tree a.is-active { color: var(--color-accent); }
-.browse-tree summary { cursor: pointer; padding: 2px 0; }
+.browse-list-item > div { padding: 2px 0; }
+.tree-toggle { background: none; border: 0; color: inherit; cursor: pointer; padding: 0 4px 0 0; font: inherit; }
+.stats-heading { font-size: 15px; margin: 12px 0 6px; }
 .browse-major { display: flex; flex-direction: column; gap: 2px; padding-left: 14px; }
 .browse-sub { padding-left: 12px; }
 .browse-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }

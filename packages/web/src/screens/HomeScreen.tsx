@@ -52,6 +52,7 @@ export function HomeScreen() {
       </header>
       <form
         role="search"
+        aria-label={t`Buscar nesta Versão`}
         className="search-form home-search"
         onSubmit={(e) => {
           e.preventDefault();

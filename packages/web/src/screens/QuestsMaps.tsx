@@ -115,7 +115,7 @@ export function QuestsScreen() {
               </tbody>
             </table>
           </div>
-          {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} />}
+          {page && <Pager page={page.page} total={page.total} perPage={page.perPage} locale={locale} bottom />}
         </>
       )}
     </>
